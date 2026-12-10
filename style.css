@@ -21,6 +21,7 @@
   --white: #FFFFFF;
   --line: rgba(147, 205, 214, 0.16);
   --radius: 18px;
+  --d1: 0px; --d2: 0px; --d3: 0px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 104px;   overflow-y: scroll;
@@ -29,14 +30,54 @@ html { scroll-behavior: smooth; scroll-padding-top: 104px;   overflow-y: scroll;
 body {
   margin: 0; color: var(--ice);
   background:
-    radial-gradient(58% 26% at 30% 0%, rgba(195,212,222,.10) 0%, rgba(195,212,222,0) 70%),
-    radial-gradient(66% 28% at 72% -4%, rgba(75,171,187,.14) 0%, rgba(75,171,187,0) 72%),
-    linear-gradient(104deg, rgba(195,212,222,0) 8%, rgba(195,212,222,.035) 14%, rgba(195,212,222,0) 22%),
     radial-gradient(120% 70% at 50% -10%, #206584 0%, #12405F 42%, #0B1A24 78%) no-repeat,
     #0B1A24;
   background-attachment: fixed;
   font-family: "Montserrat Arabic", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16.5px; line-height: 1.85; -webkit-text-size-adjust: 100%;
+}
+/* the sea light: the ground's own glow, drifting slowly, never static */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(58% 26% at 30% 0%, rgba(195,212,222,.10) 0%, rgba(195,212,222,0) 70%),
+    radial-gradient(66% 28% at 72% -4%, rgba(75,171,187,.14) 0%, rgba(75,171,187,0) 72%),
+    linear-gradient(104deg, rgba(195,212,222,0) 8%, rgba(195,212,222,.035) 14%, rgba(195,212,222,0) 22%);
+  animation: sea-drift 48s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sea-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(7vw, 11vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+body::before { translate: 0 var(--d1); }
+/* suspended particles: the middle depth */
+body::after {
+  content: ""; position: fixed; inset: -10% 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(195,212,222,.13) 0.9px, rgba(195,212,222,0) 1.7px),
+    radial-gradient(circle, rgba(147,205,214,.10) 1.5px, rgba(147,205,214,0) 2.5px);
+  background-size: 46px 46px, 92px 92px;
+  background-position: 0 0, 23px 31px;
+  translate: 0 var(--d2);
+  animation: sea-particles 90s linear infinite;
+  will-change: transform, translate;
+}
+@keyframes sea-particles {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-46px, -46px, 0); }
+}
+/* the near water: moves most with the scroll */
+html::before {
+  content: ""; position: fixed; inset: -8% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 68% at 50% 106%, rgba(32,101,132,.20) 0%, rgba(32,101,132,0) 62%);
+  translate: 0 var(--d3);
+  will-change: translate;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, .bleed-top::before, .pagehead::before, body::after { animation: none; }
+  body::before, body::after, html::before { translate: 0 0; }
 }
 img, svg { max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -88,7 +129,11 @@ a { color: inherit; text-decoration: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
 
 /* page head (inner pages) */
-.pagehead { text-align: center; padding: 112px 0 10px; background: radial-gradient(120% 100% at 50% 0%, #16323F 0%, #0B1A24 70%); }
+.pagehead { position: relative; overflow: hidden; text-align: center; padding: 112px 0 10px; background: #0B1A24; }
+.pagehead::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 0%, #16323F 0%, #0B1A24 70%);
+  animation: sea-drift 48s ease-in-out infinite; will-change: transform; }
+.pagehead > * { position: relative; z-index: 1; }
 .pagehead-in { padding-bottom: 34px; }
 .pagehead h1 { margin: 12px 0 0; font-size: clamp(28px, 6vw, 48px); font-weight: 800; color: var(--white); line-height: 1.25; }
 .pagehead p { margin: 14px auto 0; max-width: 36em; color: var(--ice); }
@@ -634,9 +679,10 @@ bdi { unicode-bidi: isolate; }
 }
 
 /* ---------- v16: type behind the figure, figure in front, rising from the bottom ---------- */
-.bleed-top { position: relative; min-height: 100svh; overflow: hidden;
-  background: radial-gradient(92% 66% at 50% 64%, #16323F 0%, #060a48 48%, #0B1A24 100%); }
-.bleed-top::before { content: none; display: none; }
+.bleed-top { position: relative; min-height: 100svh; overflow: hidden; background: #0B1A24; }
+.bleed-top::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(92% 66% at 50% 64%, #16323F 0%, #060a48 48%, #0B1A24 100%);
+  animation: sea-drift 48s ease-in-out infinite; will-change: transform; }
 .bleed-top .hero { position: relative; z-index: 1; background: none; min-height: 100svh; padding: 116px 0 26px; }
 .bleed-top .hero .wrap { position: relative; z-index: 1; }
 /* v18: the wave is back behind the hero, as in the earlier build */
