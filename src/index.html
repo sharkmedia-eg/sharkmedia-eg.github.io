@@ -112,7 +112,7 @@
         <h3>{{shared.svc_buying}}</h3>
         <p>{{after-hero.service6.p}}</p>
         <a class="more" href="services.html">{{after-hero.service6.more}}</a>
-      </article>
+        </article>
       </div>
     </div>
   </section>
@@ -146,29 +146,68 @@
 
     <div class="price-group">
       <h3 class="price-group-title"><span>{{prices.price-group1.span}}</span></h3>
-      <div class="price-grid">
+      <div class="price-grid cols-3">
         <article class="price-card">
           <h4 class="price-name">{{prices.price-card1.price-name}}</h4>
           <p class="price-value"><bdi dir="ltr">{{prices.price-card1.bdi}}</bdi><span class="price-cur">{{prices.price-card1.price-cur}}</span></p>
           <p class="price-was">{{prices.price-card1.price-was}}<s><bdi dir="ltr">{{prices.price-card1.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card1.cur-sm}}</span></p>
+                  <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-reel">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-reel" hidden><p>ساعة تصوير تقريبًا ومونتاج. ده حد أدنى لشغل صغير، مش سعر يوم.</p></div>
         </article>
         <article class="price-card">
           <h4 class="price-name">{{prices.price-card2.price-name}}</h4>
           <p class="price-value"><bdi dir="ltr">{{prices.price-card2.bdi}}</bdi><span class="price-cur">{{prices.price-card2.price-cur}}</span></p>
           <p class="price-was">{{prices.price-card2.price-was}}<s><bdi dir="ltr">{{prices.price-card2.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card2.cur-sm}}</span></p>
+                  <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-day">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-day" hidden><p>اليوم 8 ساعات، والعميل بياخد اللي اتصوّر فيه. مفيش عدد فيديوهات محدد، ومفيش مونتاج في السعر ده.</p></div>
         </article>
         <article class="price-card">
           <h4 class="price-name">{{prices.price-card3.price-name}}</h4>
           <p class="price-value"><bdi dir="ltr">{{prices.price-card3.bdi}}</bdi><span class="price-cur">{{prices.price-card3.price-cur}}</span></p>
           <p class="price-was">{{prices.price-card3.price-was}}<s><bdi dir="ltr">{{prices.price-card3.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card3.cur-sm}}</span></p>
+                  <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-edit">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-edit" hidden><p>250 للريل، من غير حد أقصى للعدد. على مادة التصوير أو على مادة العميل.</p></div>
         </article>
         <article class="price-card">
           <h4 class="price-name">{{prices.price-card4.price-name}}</h4>
           <p class="price-value is-text">{{prices.price-card4.price-value}}<span class="price-suffix">{{prices.price-card4.price-suffix}}</span></p>
+                  <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-long">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-long" hidden><p>بيتسعّر لوحده: يوم تصوير زايد مونتاج أطول. مش داخل في أي سعر فوق.</p></div>
         </article>
-        <article class="price-card is-wide">
+                <article class="price-card">
+          <h4 class="price-name">{{prices.price-web.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-web.bdi}}</bdi><span class="price-cur">{{prices.price-web.price-cur}}</span></p>
+          <p class="price-was">{{prices.price-web.price-was}}<s><bdi dir="ltr">{{prices.price-web.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-web.cur-sm}}</span></p>
+          <p class="price-line">{{prices.price-web.p}}</p>
+          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-web-price">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-web-price" hidden>
+            <ul><li>{{prices.price-web.li1}}</li><li>{{prices.price-web.li2}}</li><li>{{prices.price-web.li3}}</li><li>{{prices.price-web.li4}}</li><li>{{prices.price-web.li5}}</li></ul>
+            <p class="pd-note">{{prices.price-web.note}}</p>
+          </div>
+        </article>
+<article class="price-card">
           <h4 class="price-name">{{shared.svc_buying}}</h4>
           <p class="price-value is-text">{{prices.price-card5.price-value}}</p>
+                  <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-media">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-media" hidden><p>نسبة من ميزانية الإعلان، بنتفق عليها قبل ما نبدأ. مفيش رقم ثابت ومفيش نسبة معلنة، وميزانية الإعلان نفسها بتتدفع لميتا من حسابك انت.</p></div>
         </article>
       </div>
     </div>
@@ -287,6 +326,7 @@
         <li><a href="services.html">{{shared.svc_graphic}}</a></li>
         <li><a href="services.html">{{shared.svc_social}}</a></li>
         <li><a href="services.html">{{shared.svc_buying}}</a></li>
+        <li><a href="services.html">{{shared.svc_web}}</a></li>
       </ul>
     </div>
     <div>
