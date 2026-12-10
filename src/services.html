@@ -90,6 +90,21 @@
       <ul><li>{{services_s2.li21.li}}</li><li>{{services_s2.li22.li}}</li><li>{{services_s2.li23.li}}</li><li>{{services_s2.li24.li}}</li></ul>
       <button class="btn btn-line btn-sm svc-add" type="button" aria-pressed="false">{{services_s2.svc-card6.btn}}</button>
     </article>
+    <article class="svc-card">
+      <div class="service-icon"><img src="img/web.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+      <h3>{{shared.svc_web}}</h3>
+      <p>{{prices.price-web.p}}</p>
+      <p class="price-line">{{prices.price-web.bdi}} {{prices.price-web.price-cur}} · كان <s>{{prices.price-web.bdi_2}}</s> {{prices.price-web.cur-sm}}</p>
+      <button class="btn btn-line btn-sm svc-add" type="button" aria-pressed="false">{{services_s2.svc-card7.btn}}</button>
+      <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-web">
+        <span class="sr-only">تفاصيل الخدمة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="price-detail" id="pd-web" hidden>
+        <ul><li>{{prices.price-web.li1}}</li><li>{{prices.price-web.li2}}</li><li>{{prices.price-web.li3}}</li><li>{{prices.price-web.li4}}</li><li>{{prices.price-web.li5}}</li></ul>
+        <p class="pd-note">{{prices.price-web.note}}</p>
+      </div>
+    </article>
     </div>
     </div>
   </section>
@@ -212,6 +227,7 @@
         <li><a href="services.html">{{shared.svc_graphic}}</a></li>
         <li><a href="services.html">{{shared.svc_social}}</a></li>
         <li><a href="services.html">{{shared.svc_buying}}</a></li>
+        <li><a href="services.html">{{shared.svc_web}}</a></li>
       </ul>
     </div>
     <div>
@@ -348,6 +364,21 @@
     if (btns[0]) { btns[0].focus({ preventScroll: true }); }
   });
   render();
+
+  var more = [].slice.call(document.querySelectorAll('.price-more'));
+  more.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      more.forEach(function (b) {
+        var q = document.getElementById(b.getAttribute('aria-controls'));
+        b.setAttribute('aria-expanded', 'false');
+        if (q) { q.hidden = true; }
+      });
+      if (!open) { btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
+    });
+  });
 })();
 </script>
 </body>
