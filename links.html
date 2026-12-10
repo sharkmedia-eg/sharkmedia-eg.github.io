@@ -111,6 +111,14 @@
     .lk-tile, .lk-wa, .lk-tile svg.ico { transition: none; }
   }
 
+  /* --- entry intro: same as the main site (shark, wordmark builds in, then the page) --- */
+  html.intro-on .lk-wrap { opacity: 0; transform: translateY(14px); }
+  html.intro-done .lk-wrap { opacity: 1; transform: none;
+    transition: transform 1.15s cubic-bezier(.16,.84,.28,1) .05s, opacity .75s ease .05s; }
+  @media (prefers-reduced-motion: reduce) {
+    html.intro-on .lk-wrap { opacity: 1; transform: none; }
+  }
+
   .lk-foot { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
   .lk-foot p { margin: 0; }
   .lk-tag { color: var(--ice); }
@@ -119,6 +127,13 @@
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-glow"></div>
+  <div class="intro-lock">
+    <img class="intro-mark" src="img/shark-mark-white.svg" alt="">
+    <span class="intro-word"><img src="img/wordmark-white.svg" alt=""></span>
+  </div>
+</div>
 <main class="lk-wrap">
   <header class="lk-head">
     <img class="lk-word" src="img/logo-horizontal-white.svg" alt="SHARK MEDIA" width="268" height="59">
@@ -203,5 +218,6 @@
   });
 })();
 </script>
+<script src="intro.js" defer></script>
 </body>
 </html>
