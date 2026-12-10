@@ -90,6 +90,21 @@
       <ul><li>حملات فيسبوك وإنستجرام</li><li>استهداف الجمهور</li><li>تجربة إعلانات</li><li>متابعة النتائج</li></ul>
       <button class="btn btn-line btn-sm svc-add" type="button" aria-pressed="false">اطلب الخدمة</button>
     </article>
+    <article class="svc-card">
+      <div class="service-icon"><img src="img/web.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+      <h3>موقع احترافي</h3>
+      <p>موقع يخلي اللي بيدور على شغلك يلاقيك ويثق فيك.</p>
+      <p class="price-line">15,000 ج.م · كان <s>30,000</s> ج.م</p>
+      <button class="btn btn-line btn-sm svc-add" type="button" aria-pressed="false">اطلب الخدمة</button>
+      <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-web">
+        <span class="sr-only">تفاصيل الخدمة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="price-detail" id="pd-web" hidden>
+        <ul><li>تصميم على هوية شركتك، مش قالب جاهز</li><li>لحد 5 صفحات: الرئيسية، الخدمات، مين إحنا، شغلنا، تواصل</li><li>عربي الأول، ومظبوط على الموبايل</li><li>زرار واتساب ونموذج طلب يوصلك على طول</li><li>تسليم في أسبوعين، والدومين والاستضافة باسمك</li></ul>
+        <p class="pd-note">محتاج صفحات أكتر أو حركة وسلة طلبات زي موقعنا؟ الموقع الكامل من 25,000 ج.م.</p>
+      </div>
+    </article>
     </div>
     </div>
   </section>
@@ -212,6 +227,7 @@
         <li><a href="services.html">جرافيك وموشن جرافيك</a></li>
         <li><a href="services.html">إدارة سوشيال ميديا</a></li>
         <li><a href="services.html">ميديا بايينج</a></li>
+        <li><a href="services.html">موقع احترافي</a></li>
       </ul>
     </div>
     <div>
@@ -348,6 +364,21 @@
     if (btns[0]) { btns[0].focus({ preventScroll: true }); }
   });
   render();
+
+  var more = [].slice.call(document.querySelectorAll('.price-more'));
+  more.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      more.forEach(function (b) {
+        var q = document.getElementById(b.getAttribute('aria-controls'));
+        b.setAttribute('aria-expanded', 'false');
+        if (q) { q.hidden = true; }
+      });
+      if (!open) { btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
+    });
+  });
 })();
 </script>
 </body>
