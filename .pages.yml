@@ -1,0 +1,2116 @@
+# لوحة تعديل نصوص موقع شارك ميديا
+# كل ملف هنا قسم من الموقع. عدّل النص واحفظ، والموقع بيتحدّث لوحده.
+
+media:
+  input: img
+  output: /img
+
+content:
+  - name: "group-index"
+    label: "الصفحة الرئيسية"
+    type: group
+    items:
+      - name: "index-meta_index"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_index.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: text
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: text
+      - name: "index-index_s1"
+        label: "أول شاشة (الهيرو)"
+        type: file
+        path: content/index_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "hr"
+              label: "الجزء الأول من العنوان"
+              type: string
+            - name: "hl"
+              label: "الجزء الثاني من العنوان"
+              type: string
+            - name: "hr_2"
+              label: "الجزء الأول من العنوان"
+              type: string
+            - name: "hl_2"
+              label: "الجزء الثاني من العنوان"
+              type: string
+            - name: "hr_3"
+              label: "الجزء الأول من العنوان"
+              type: string
+            - name: "hl_3"
+              label: "الجزء الثاني من العنوان"
+              type: string
+            - name: "lr"
+              label: "الجزء الأول"
+              type: string
+            - name: "ll"
+              label: "الجزء الثاني"
+              type: string
+            - name: "btn"
+              label: "نص الزر"
+              type: string
+            - name: "btn_2"
+              label: "نص الزر"
+              type: string
+      - name: "index-ribbons"
+        label: "الشريط المتحرك"
+        type: file
+        path: content/ribbons.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "w"
+              label: "كلمة"
+              type: string
+            - name: "w_2"
+              label: "كلمة"
+              type: string
+            - name: "w_3"
+              label: "كلمة"
+              type: string
+            - name: "w_4"
+              label: "كلمة"
+              type: string
+            - name: "w_5"
+              label: "كلمة"
+              type: string
+            - name: "w_6"
+              label: "كلمة"
+              type: string
+            - name: "w_7"
+              label: "كلمة"
+              type: string
+            - name: "w_8"
+              label: "كلمة"
+              type: string
+            - name: "w_9"
+              label: "كلمة"
+              type: string
+            - name: "w_10"
+              label: "كلمة"
+              type: string
+            - name: "w_11"
+              label: "كلمة"
+              type: string
+            - name: "w_12"
+              label: "كلمة"
+              type: string
+            - name: "w_13"
+              label: "كلمة"
+              type: string
+            - name: "w_14"
+              label: "كلمة"
+              type: string
+            - name: "w_15"
+              label: "كلمة"
+              type: string
+            - name: "w_16"
+              label: "كلمة"
+              type: string
+            - name: "w_17"
+              label: "كلمة"
+              type: string
+            - name: "w_18"
+              label: "كلمة"
+              type: string
+            - name: "w_19"
+              label: "كلمة"
+              type: string
+            - name: "w_20"
+              label: "كلمة"
+              type: string
+            - name: "w_21"
+              label: "كلمة"
+              type: string
+            - name: "w_22"
+              label: "كلمة"
+              type: string
+            - name: "w_23"
+              label: "كلمة"
+              type: string
+            - name: "w_24"
+              label: "كلمة"
+              type: string
+            - name: "w_25"
+              label: "كلمة"
+              type: string
+            - name: "w_26"
+              label: "كلمة"
+              type: string
+            - name: "w_27"
+              label: "كلمة"
+              type: string
+            - name: "w_28"
+              label: "كلمة"
+              type: string
+            - name: "w_29"
+              label: "كلمة"
+              type: string
+            - name: "w_30"
+              label: "كلمة"
+              type: string
+            - name: "w_31"
+              label: "كلمة"
+              type: string
+            - name: "w_32"
+              label: "كلمة"
+              type: string
+            - name: "w_33"
+              label: "كلمة"
+              type: string
+            - name: "w_34"
+              label: "كلمة"
+              type: string
+            - name: "w_35"
+              label: "كلمة"
+              type: string
+            - name: "w_36"
+              label: "كلمة"
+              type: string
+            - name: "w_37"
+              label: "كلمة"
+              type: string
+            - name: "w_38"
+              label: "كلمة"
+              type: string
+            - name: "w_39"
+              label: "كلمة"
+              type: string
+            - name: "w_40"
+              label: "كلمة"
+              type: string
+            - name: "w_41"
+              label: "كلمة"
+              type: string
+            - name: "w_42"
+              label: "كلمة"
+              type: string
+            - name: "w_43"
+              label: "كلمة"
+              type: string
+            - name: "w_44"
+              label: "كلمة"
+              type: string
+            - name: "w_45"
+              label: "كلمة"
+              type: string
+            - name: "w_46"
+              label: "كلمة"
+              type: string
+            - name: "w_47"
+              label: "كلمة"
+              type: string
+            - name: "w_48"
+              label: "كلمة"
+              type: string
+            - name: "w_49"
+              label: "كلمة"
+              type: string
+            - name: "w_50"
+              label: "كلمة"
+              type: string
+            - name: "w_51"
+              label: "كلمة"
+              type: string
+            - name: "w_52"
+              label: "كلمة"
+              type: string
+            - name: "w_53"
+              label: "كلمة"
+              type: string
+            - name: "w_54"
+              label: "كلمة"
+              type: string
+            - name: "w_55"
+              label: "كلمة"
+              type: string
+            - name: "w_56"
+              label: "كلمة"
+              type: string
+            - name: "w_57"
+              label: "كلمة"
+              type: string
+            - name: "w_58"
+              label: "كلمة"
+              type: string
+            - name: "w_59"
+              label: "كلمة"
+              type: string
+            - name: "w_60"
+              label: "كلمة"
+              type: string
+            - name: "w_61"
+              label: "كلمة"
+              type: string
+            - name: "w_62"
+              label: "كلمة"
+              type: string
+            - name: "w_63"
+              label: "كلمة"
+              type: string
+            - name: "w_64"
+              label: "كلمة"
+              type: string
+            - name: "w_65"
+              label: "كلمة"
+              type: string
+            - name: "w_66"
+              label: "كلمة"
+              type: string
+            - name: "w_67"
+              label: "كلمة"
+              type: string
+            - name: "w_68"
+              label: "كلمة"
+              type: string
+            - name: "w_69"
+              label: "كلمة"
+              type: string
+            - name: "w_70"
+              label: "كلمة"
+              type: string
+            - name: "w_71"
+              label: "كلمة"
+              type: string
+            - name: "w_72"
+              label: "كلمة"
+              type: string
+            - name: "w_73"
+              label: "كلمة"
+              type: string
+            - name: "w_74"
+              label: "كلمة"
+              type: string
+            - name: "w_75"
+              label: "كلمة"
+              type: string
+            - name: "w_76"
+              label: "كلمة"
+              type: string
+            - name: "w_77"
+              label: "كلمة"
+              type: string
+            - name: "w_78"
+              label: "كلمة"
+              type: string
+            - name: "w_79"
+              label: "كلمة"
+              type: string
+            - name: "w_80"
+              label: "كلمة"
+              type: string
+            - name: "w_81"
+              label: "كلمة"
+              type: string
+            - name: "w_82"
+              label: "كلمة"
+              type: string
+            - name: "w_83"
+              label: "كلمة"
+              type: string
+            - name: "w_84"
+              label: "كلمة"
+              type: string
+      - name: "index-stats"
+        label: "أرقام (مخفية حاليًا)"
+        type: file
+        path: content/stats.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "empty"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "stat-label"
+              label: "التسمية"
+              type: string
+            - name: "empty_2"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "stat-label_2"
+              label: "التسمية"
+              type: string
+            - name: "empty_3"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "stat-label_3"
+              label: "التسمية"
+              type: string
+            - name: "empty_4"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "stat-label_4"
+              label: "التسمية"
+              type: string
+      - name: "index-after-hero"
+        label: "الخدمات على الرئيسية"
+        type: file
+        path: content/after-hero.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+            - name: "service1"
+              label: "service1"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+            - name: "service2"
+              label: "service2"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+            - name: "service3"
+              label: "service3"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+            - name: "service4"
+              label: "service4"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+            - name: "service5"
+              label: "service5"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+            - name: "service6"
+              label: "service6"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "more"
+                  label: "رابط «اعرف أكتر»"
+                  type: string
+      - name: "index-index_s5"
+        label: "ليه شارك ميديا"
+        type: file
+        path: content/index_s5.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "pillar-icon1"
+              label: "الأيقونة 1"
+              type: object
+              fields:
+                - name: "pillar-icon"
+                  label: "الأيقونة"
+                  type: string
+            - name: "pillar1"
+              label: "ميزة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "pillar-icon2"
+              label: "الأيقونة 2"
+              type: object
+              fields:
+                - name: "pillar-icon"
+                  label: "الأيقونة"
+                  type: string
+            - name: "pillar2"
+              label: "ميزة 2"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "pillar-icon3"
+              label: "الأيقونة 3"
+              type: object
+              fields:
+                - name: "pillar-icon"
+                  label: "الأيقونة"
+                  type: string
+            - name: "pillar3"
+              label: "ميزة 3"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "why-stat1"
+              label: "إحصائية 1"
+              type: object
+              fields:
+                - name: "empty"
+                  label: "نص مؤقت (فراغ)"
+                  type: string
+                - name: "stat-label"
+                  label: "التسمية"
+                  type: string
+            - name: "why-stat2"
+              label: "إحصائية 2"
+              type: object
+              fields:
+                - name: "empty"
+                  label: "نص مؤقت (فراغ)"
+                  type: string
+                - name: "stat-label"
+                  label: "التسمية"
+                  type: string
+            - name: "why-stat3"
+              label: "إحصائية 3"
+              type: object
+              fields:
+                - name: "empty"
+                  label: "نص مؤقت (فراغ)"
+                  type: string
+                - name: "stat-label"
+                  label: "التسمية"
+                  type: string
+            - name: "why-stat4"
+              label: "إحصائية 4"
+              type: object
+              fields:
+                - name: "empty"
+                  label: "نص مؤقت (فراغ)"
+                  type: string
+                - name: "stat-label"
+                  label: "التسمية"
+                  type: string
+      - name: "index-prices"
+        label: "أسعار واضحة من الأول"
+        type: file
+        path: content/prices.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+            - name: "price-offer"
+              label: "سطر العرض"
+              type: string
+            - name: "price-group1"
+              label: "مجموعة 1"
+              type: object
+              fields:
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "price-card1"
+              label: "بطاقة سعر 1"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-card2"
+              label: "بطاقة سعر 2"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-card3"
+              label: "بطاقة سعر 3"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-card4"
+              label: "بطاقة سعر 4"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "price-value"
+                  label: "السعر"
+                  type: string
+                - name: "price-suffix"
+                  label: "بعد السعر"
+                  type: string
+            - name: "price-card5"
+              label: "بطاقة سعر 5"
+              type: object
+              fields:
+                - name: "price-value"
+                  label: "السعر"
+                  type: string
+            - name: "price-group2"
+              label: "مجموعة 2"
+              type: object
+              fields:
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "price-card6"
+              label: "بطاقة سعر 6"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-suffix"
+                  label: "بعد السعر"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-card7"
+              label: "بطاقة سعر 7"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-suffix"
+                  label: "بعد السعر"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-card8"
+              label: "بطاقة سعر 8"
+              type: object
+              fields:
+                - name: "price-name"
+                  label: "اسم الخدمة"
+                  type: string
+                - name: "bdi"
+                  label: "الرقم"
+                  type: string
+                - name: "price-cur"
+                  label: "العملة"
+                  type: string
+                - name: "price-suffix"
+                  label: "بعد السعر"
+                  type: string
+                - name: "price-was"
+                  label: "السعر قبل الخصم"
+                  type: string
+                - name: "bdi_2"
+                  label: "الرقم"
+                  type: string
+                - name: "cur-sm"
+                  label: "العملة"
+                  type: string
+            - name: "price-foot1"
+              label: "price-foot1"
+              type: object
+              fields:
+                - name: "price-note"
+                  label: "ملاحظة الأسعار"
+                  type: string
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+      - name: "index-index_s7"
+        label: "عملاء بنشتغل معاهم"
+        type: file
+        path: content/index_s7.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "logo-slot"
+              label: "اسم الشعار"
+              type: string
+            - name: "logo-slot_2"
+              label: "اسم الشعار"
+              type: string
+            - name: "logo-slot_3"
+              label: "اسم الشعار"
+              type: string
+            - name: "logo-slot_4"
+              label: "اسم الشعار"
+              type: string
+            - name: "logo-slot_5"
+              label: "اسم الشعار"
+              type: string
+      - name: "index-index_s8"
+        label: "شعارات العملاء"
+        type: file
+        path: content/index_s8.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "empty"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_2"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_3"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_4"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_5"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_6"
+              label: "نص مؤقت (فراغ)"
+              type: string
+      - name: "index-index_s9"
+        label: "دعوة للتواصل"
+        type: file
+        path: content/index_s9.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+  - name: "group-services"
+    label: "صفحة خدماتنا"
+    type: group
+    items:
+      - name: "services-meta_services"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_services.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "services-services_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/services_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h1"
+              label: "العنوان الرئيسي"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "services-services_s2"
+        label: "الخدمات الست بالتفصيل"
+        type: file
+        path: content/services_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "svc-card1"
+              label: "خدمة 1"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li1"
+              label: "سطر 1"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li2"
+              label: "سطر 2"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li3"
+              label: "سطر 3"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li4"
+              label: "سطر 4"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "svc-card2"
+              label: "خدمة 2"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li5"
+              label: "سطر 5"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li6"
+              label: "سطر 6"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li7"
+              label: "سطر 7"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li8"
+              label: "سطر 8"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "svc-card3"
+              label: "خدمة 3"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li9"
+              label: "سطر 9"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li10"
+              label: "سطر 10"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li11"
+              label: "سطر 11"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li12"
+              label: "سطر 12"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "svc-card4"
+              label: "خدمة 4"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li13"
+              label: "سطر 13"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li14"
+              label: "سطر 14"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li15"
+              label: "سطر 15"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li16"
+              label: "سطر 16"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "svc-card5"
+              label: "خدمة 5"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li17"
+              label: "سطر 17"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li18"
+              label: "سطر 18"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li19"
+              label: "سطر 19"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li20"
+              label: "سطر 20"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "svc-card6"
+              label: "خدمة 6"
+              type: object
+              fields:
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+            - name: "li21"
+              label: "سطر 21"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li22"
+              label: "سطر 22"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li23"
+              label: "سطر 23"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li24"
+              label: "سطر 24"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+      - name: "services-services_s3"
+        label: "بنشتغل إزاي"
+        type: file
+        path: content/services_s3.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "li1"
+              label: "سطر 1"
+              type: object
+              fields:
+                - name: "num"
+                  label: "الرقم"
+                  type: string
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "li2"
+              label: "سطر 2"
+              type: object
+              fields:
+                - name: "num"
+                  label: "الرقم"
+                  type: string
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "li3"
+              label: "سطر 3"
+              type: object
+              fields:
+                - name: "num"
+                  label: "الرقم"
+                  type: string
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "li4"
+              label: "سطر 4"
+              type: object
+              fields:
+                - name: "num"
+                  label: "الرقم"
+                  type: string
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "kicker_2"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2_2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+            - name: "p_2"
+              label: "النص"
+              type: text
+            - name: "btn"
+              label: "نص الزر"
+              type: string
+      - name: "services-faq"
+        label: "اللي بيتسأل قبل ما نبدأ"
+        type: file
+        path: content/faq.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "faq1"
+              label: "سؤال 1"
+              type: object
+              fields:
+                - name: "summary"
+                  label: "السؤال"
+                  type: text
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "ph-line"
+                  label: "سطر الفراغ"
+                  type: string
+                - name: "ph"
+                  label: "فراغ للتعبئة"
+                  type: text
+                - name: "ph-line_2"
+                  label: "سطر الفراغ"
+                  type: string
+                - name: "summary_2"
+                  label: "السؤال"
+                  type: text
+                - name: "p_2"
+                  label: "النص"
+                  type: text
+                - name: "summary_3"
+                  label: "السؤال"
+                  type: text
+                - name: "p_3"
+                  label: "النص"
+                  type: text
+                - name: "summary_4"
+                  label: "السؤال"
+                  type: text
+                - name: "p_4"
+                  label: "النص"
+                  type: text
+                - name: "summary_5"
+                  label: "السؤال"
+                  type: text
+                - name: "p_5"
+                  label: "النص"
+                  type: text
+                - name: "ph-line_3"
+                  label: "سطر الفراغ"
+                  type: string
+                - name: "ph_2"
+                  label: "فراغ للتعبئة"
+                  type: text
+                - name: "summary_6"
+                  label: "السؤال"
+                  type: text
+                - name: "p_6"
+                  label: "النص"
+                  type: text
+                - name: "ph-line_4"
+                  label: "سطر الفراغ"
+                  type: string
+                - name: "ph_3"
+                  label: "فراغ للتعبئة"
+                  type: text
+                - name: "ph-line_5"
+                  label: "سطر الفراغ"
+                  type: string
+                - name: "ph_4"
+                  label: "فراغ للتعبئة"
+                  type: text
+                - name: "ph-line_6"
+                  label: "سطر الفراغ"
+                  type: string
+      - name: "services-services_s5"
+        label: "إيه اللي بيفرقنا"
+        type: file
+        path: content/services_s5.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "value1"
+              label: "قيمة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value2"
+              label: "قيمة 2"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value3"
+              label: "قيمة 3"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "empty"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "stat-label"
+              label: "التسمية"
+              type: string
+      - name: "services-services_s6"
+        label: "دعوة للتواصل"
+        type: file
+        path: content/services_s6.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+  - name: "group-about"
+    label: "صفحة مين إحنا"
+    type: group
+    items:
+      - name: "about-meta_about"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_about.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "about-about_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/about_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h1"
+              label: "العنوان الرئيسي"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "about-about_s2"
+        label: "مين إحنا"
+        type: file
+        path: content/about_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+            - name: "p_2"
+              label: "النص"
+              type: text
+            - name: "p_3"
+              label: "النص"
+              type: text
+            - name: "card1"
+              label: "بطاقة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "h3_2"
+                  label: "العنوان"
+                  type: string
+            - name: "li1"
+              label: "سطر 1"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li2"
+              label: "سطر 2"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li3"
+              label: "سطر 3"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li4"
+              label: "سطر 4"
+              type: object
+              fields:
+                - name: "li"
+                  label: "سطر"
+                  type: text
+            - name: "li5"
+              label: "سطر 5"
+              type: object
+              fields:
+                - name: "b"
+                  label: "نص"
+                  type: string
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "li6"
+              label: "سطر 6"
+              type: object
+              fields:
+                - name: "b"
+                  label: "نص"
+                  type: string
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "li7"
+              label: "سطر 7"
+              type: object
+              fields:
+                - name: "b"
+                  label: "نص"
+                  type: string
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "li8"
+              label: "سطر 8"
+              type: object
+              fields:
+                - name: "b"
+                  label: "نص"
+                  type: string
+                - name: "span"
+                  label: "نص"
+                  type: string
+      - name: "about-about_s3"
+        label: "رسالتنا ورؤيتنا"
+        type: file
+        path: content/about_s3.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "card1"
+              label: "بطاقة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card2"
+              label: "بطاقة 2"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+      - name: "about-about_s4"
+        label: "قيمنا"
+        type: file
+        path: content/about_s4.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "value1"
+              label: "قيمة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value2"
+              label: "قيمة 2"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value3"
+              label: "قيمة 3"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value4"
+              label: "قيمة 4"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "value5"
+              label: "قيمة 5"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+      - name: "about-about_s5"
+        label: "الفريق"
+        type: file
+        path: content/about_s5.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "empty"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_2"
+              label: "نص مؤقت (فراغ)"
+              type: string
+            - name: "empty_3"
+              label: "نص مؤقت (فراغ)"
+              type: string
+      - name: "about-about_s6"
+        label: "دعوة للتواصل"
+        type: file
+        path: content/about_s6.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+  - name: "group-work"
+    label: "صفحة شغلنا"
+    type: group
+    items:
+      - name: "work-meta_work"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_work.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "work-work_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/work_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h1"
+              label: "العنوان الرئيسي"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "work-work_s2"
+        label: "التصنيفات"
+        type: file
+        path: content/work_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "span"
+              label: "نص"
+              type: string
+            - name: "div"
+              label: "نص"
+              type: string
+            - name: "span_2"
+              label: "نص"
+              type: string
+            - name: "div_2"
+              label: "نص"
+              type: string
+            - name: "span_3"
+              label: "نص"
+              type: string
+            - name: "div_3"
+              label: "نص"
+              type: string
+            - name: "span_4"
+              label: "نص"
+              type: string
+            - name: "div_4"
+              label: "نص"
+              type: string
+            - name: "span_5"
+              label: "نص"
+              type: string
+            - name: "div_5"
+              label: "نص"
+              type: string
+            - name: "span_6"
+              label: "نص"
+              type: string
+            - name: "div_6"
+              label: "نص"
+              type: string
+            - name: "btn"
+              label: "نص الزر"
+              type: string
+      - name: "work-work_s3"
+        label: "دعوة للتواصل"
+        type: file
+        path: content/work_s3.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h2"
+              label: "العنوان"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+  - name: "group-contact"
+    label: "صفحة تواصل"
+    type: group
+    items:
+      - name: "contact-meta_contact"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_contact.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "contact-contact_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/contact_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "h1"
+              label: "العنوان الرئيسي"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "contact-contact_s2"
+        label: "بيانات التواصل ونموذج الرسالة"
+        type: file
+        path: content/contact_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "card1"
+              label: "بطاقة 1"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+                - name: "label"
+                  label: "التسمية"
+                  type: string
+                - name: "label_2"
+                  label: "التسمية"
+                  type: string
+                - name: "label_3"
+                  label: "التسمية"
+                  type: string
+                - name: "label_4"
+                  label: "التسمية"
+                  type: string
+                - name: "btn"
+                  label: "نص الزر"
+                  type: string
+                - name: "hint"
+                  label: "ملاحظة"
+                  type: string
+            - name: "card2"
+              label: "بطاقة 2"
+              type: object
+              fields:
+                - name: "h3"
+                  label: "العنوان"
+                  type: string
+            - name: "li1"
+              label: "سطر 1"
+              type: object
+              fields:
+                - name: "span"
+                  label: "نص"
+                  type: string
+            - name: "li3"
+              label: "سطر 3"
+              type: object
+              fields:
+                - name: "span"
+                  label: "نص"
+                  type: string
+  - name: "group-privacy"
+    label: "سياسة الخصوصية"
+    type: group
+    items:
+      - name: "privacy-meta_privacy"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_privacy.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "privacy-privacy_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/privacy_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "privacy-privacy_s2"
+        label: "نص السياسة"
+        type: file
+        path: content/privacy_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "card1"
+              label: "بطاقة 1"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "p_2"
+                  label: "النص"
+                  type: text
+            - name: "card2"
+              label: "بطاقة 2"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card3"
+              label: "بطاقة 3"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card4"
+              label: "بطاقة 4"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card5"
+              label: "بطاقة 5"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card6"
+              label: "بطاقة 6"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "p_2"
+                  label: "النص"
+                  type: text
+                - name: "p_3"
+                  label: "النص"
+                  type: text
+            - name: "updated"
+              label: "تاريخ آخر تحديث"
+              type: string
+  - name: "group-terms"
+    label: "الشروط والأحكام"
+    type: group
+    items:
+      - name: "terms-meta_terms"
+        label: "بيانات الصفحة (العنوان والوصف)"
+        type: file
+        path: content/meta_terms.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "title"
+              label: "عنوان الصفحة (تاب المتصفح)"
+              type: string
+            - name: "description"
+              label: "وصف الصفحة لمحركات البحث"
+              type: string
+            - name: "og_title"
+              label: "عنوان المشاركة على واتساب"
+              type: string
+            - name: "og_description"
+              label: "وصف المشاركة على واتساب"
+              type: string
+      - name: "terms-terms_s1"
+        label: "مقدمة الصفحة"
+        type: file
+        path: content/terms_s1.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "kicker"
+              label: "العنوان الصغير"
+              type: string
+            - name: "p"
+              label: "النص"
+              type: text
+      - name: "terms-terms_s2"
+        label: "نص الشروط"
+        type: file
+        path: content/terms_s2.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "card1"
+              label: "بطاقة 1"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card2"
+              label: "بطاقة 2"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+                - name: "a"
+                  label: "نص الرابط"
+                  type: string
+                - name: "p_2"
+                  label: "النص"
+                  type: text
+            - name: "card3"
+              label: "بطاقة 3"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card4"
+              label: "بطاقة 4"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card5"
+              label: "بطاقة 5"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card6"
+              label: "بطاقة 6"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "card7"
+              label: "بطاقة 7"
+              type: object
+              fields:
+                - name: "h2"
+                  label: "العنوان"
+                  type: string
+                - name: "p"
+                  label: "النص"
+                  type: text
+            - name: "updated"
+              label: "تاريخ آخر تحديث"
+              type: string
+  - name: "group-_shared"
+    label: "ثابت في كل الصفحات"
+    type: group
+    items:
+      - name: "shared"
+        label: "نصوص مشتركة بين كل الصفحات"
+        type: file
+        path: content/shared.json
+        operations:
+          create: false
+          delete: false
+        fields:
+            - name: "nav_home"
+              label: "nav_home"
+              type: string
+            - name: "foot_services"
+              label: "foot_services"
+              type: string
+            - name: "nav_about"
+              label: "nav_about"
+              type: string
+            - name: "nav_work"
+              label: "nav_work"
+              type: string
+            - name: "foot_contact"
+              label: "foot_contact"
+              type: string
+            - name: "cta_whatsapp"
+              label: "cta_whatsapp"
+              type: string
+            - name: "lang_ar"
+              label: "lang_ar"
+              type: string
+            - name: "lang_sep"
+              label: "lang_sep"
+              type: string
+            - name: "lang_en"
+              label: "lang_en"
+              type: string
+            - name: "foot_quick"
+              label: "foot_quick"
+              type: string
+            - name: "svc_script"
+              label: "svc_script"
+              type: string
+            - name: "svc_shoot"
+              label: "svc_shoot"
+              type: string
+            - name: "svc_edit"
+              label: "svc_edit"
+              type: string
+            - name: "svc_graphic"
+              label: "svc_graphic"
+              type: string
+            - name: "svc_social"
+              label: "svc_social"
+              type: string
+            - name: "svc_buying"
+              label: "svc_buying"
+              type: string
+            - name: "phone"
+              label: "phone"
+              type: string
+            - name: "city"
+              label: "city"
+              type: string
+            - name: "whatsapp"
+              label: "whatsapp"
+              type: string
+            - name: "call"
+              label: "call"
+              type: string
+            - name: "tagline"
+              label: "tagline"
+              type: string
+            - name: "copyright"
+              label: "copyright"
+              type: string
+            - name: "legal_privacy"
+              label: "legal_privacy"
+              type: string
+            - name: "legal_terms"
+              label: "legal_terms"
+              type: string
+            - name: "kicker_first"
+              label: "kicker_first"
+              type: string

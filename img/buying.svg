@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="116 108 596 376" role="img" aria-label="Media buying">
+  
+  <line x1="130" y1="470" x2="670" y2="470" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="160" y="350" width="76" height="120" rx="12" fill="#66B3FF" fill-opacity="0.16"/>
+  <rect x="276" y="290" width="76" height="180" rx="12" fill="#66B3FF" fill-opacity="0.72"/>
+  <rect x="392" y="220" width="76" height="250" rx="12" fill="#66B3FF" fill-opacity="0.85"/>
+  <rect x="508" y="150" width="76" height="320" rx="12" fill="#66B3FF"/>
+  <circle cx="640" cy="180" r="58" fill="none" stroke="#66B3FF" stroke-width="7"/>
+  <circle cx="640" cy="180" r="18" fill="#66B3FF"/>
+</svg>

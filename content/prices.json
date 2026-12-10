@@ -1,0 +1,75 @@
+{
+  "kicker": "الأسعار",
+  "h2": "أسعار واضحة من الأول",
+  "p": "الخدمة الواحدة بسعرها، والباقات الشهرية، وكل الأسعار بعد الخصم.",
+  "price-offer": "خصم 50% لأول 3 عملاء",
+  "price-group1": {
+    "span": "خدمة واحدة"
+  },
+  "price-card1": {
+    "price-name": "ريل واحد",
+    "bdi": "1,500",
+    "price-cur": "ج.م",
+    "price-was": "كان ",
+    "bdi_2": "3,000",
+    "cur-sm": "ج.م"
+  },
+  "price-card2": {
+    "price-name": "يوم تصوير كامل",
+    "bdi": "6,000",
+    "price-cur": "ج.م",
+    "price-was": "كان ",
+    "bdi_2": "12,000",
+    "cur-sm": "ج.م"
+  },
+  "price-card3": {
+    "price-name": "مونتاج بس",
+    "bdi": "250",
+    "price-cur": "ج.م",
+    "price-was": "كان ",
+    "bdi_2": "500",
+    "cur-sm": "ج.م"
+  },
+  "price-card4": {
+    "price-name": "فيديو طويل",
+    "price-value": "عرض سعر",
+    "price-suffix": "حسب الطول"
+  },
+  "price-card5": {
+    "price-value": "نسبة من ميزانية الإعلان"
+  },
+  "price-group2": {
+    "span": "باقات شهرية"
+  },
+  "price-card6": {
+    "price-name": "باقة المحتوى",
+    "bdi": "3,250",
+    "price-cur": "ج.م",
+    "price-suffix": "في الشهر",
+    "price-was": "كان ",
+    "bdi_2": "6,500",
+    "cur-sm": "ج.م"
+  },
+  "price-card7": {
+    "price-name": "باقة النمو",
+    "bdi": "6,000",
+    "price-cur": "ج.م",
+    "price-suffix": "في الشهر",
+    "price-was": "كان ",
+    "bdi_2": "12,000",
+    "cur-sm": "ج.م"
+  },
+  "price-card8": {
+    "price-name": "باقة الشريك",
+    "bdi": "10,000",
+    "price-cur": "ج.م",
+    "price-suffix": "في الشهر",
+    "price-was": "كان ",
+    "bdi_2": "20,000",
+    "cur-sm": "ج.م"
+  },
+  "price-foot1": {
+    "price-note": "الأسعار بالجنيه المصري، والعرض لأول 3 عملاء.",
+    "btn": "كلمنا على واتساب ←"
+  }
+}

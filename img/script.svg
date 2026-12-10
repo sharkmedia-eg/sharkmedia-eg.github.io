@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="236 96 328 408" role="img" aria-label="Script writing">
+  
+  <rect x="250" y="110" width="300" height="380" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="7"/>
+  <line x1="295" y1="190" x2="505" y2="190" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="9" stroke-linecap="round"/>
+  <line x1="295" y1="240" x2="470" y2="240" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="9" stroke-linecap="round"/>
+  <line x1="295" y1="290" x2="505" y2="290" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="9" stroke-linecap="round"/>
+  <line x1="295" y1="340" x2="400" y2="340" stroke="#66B3FF" stroke-width="9" stroke-linecap="round"/>
+  <line x1="412" y1="330" x2="412" y2="352" stroke="#66B3FF" stroke-width="9" stroke-linecap="round"/>
+  <line x1="295" y1="390" x2="470" y2="390" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+  <line x1="295" y1="430" x2="360" y2="430" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="156 138 488 346" role="img" aria-label="Filming">
+  
+  <rect x="170" y="205" width="460" height="265" rx="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="7"/>
+  <path d="M300 205 L332 152 L470 152 L502 205" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="400" cy="338" r="86" fill="none" stroke="#66B3FF" stroke-width="8"/>
+  <circle cx="400" cy="338" r="32" fill="#66B3FF" fill-opacity="0.85"/>
+  <circle cx="565" cy="255" r="12" fill="#66B3FF"/>
+</svg>

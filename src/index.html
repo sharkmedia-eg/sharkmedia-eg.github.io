@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_index.title}}</title>
+<style>html,body{background:#030542}</style>
+<meta name="description" content="{{meta_index.description}}">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="{{meta_index.og_title}}">
+<meta property="og:description" content="{{meta_index.og_description}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{base_url}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Shark Media">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{base_url}}/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shark-cursor.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="pillbar">
+  <div class="pill">
+    <a class="pill-mark" href="index.html" aria-label="شارك ميديا"><img src="img/shark-mark-white.svg" alt="" width="30" height="17"></a>
+    <nav class="pill-links" aria-label="القائمة الرئيسية"><a href="index.html" class="active">{{shared.nav_home}}</a><a href="services.html">{{shared.foot_services}}</a><a href="about.html">{{shared.nav_about}}</a><a href="work.html">{{shared.nav_work}}</a><a href="contact.html">{{shared.foot_contact}}</a></nav>
+    <a class="pill-cta" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a>
+    <span class="lang" aria-label="اللغة"><span class="lang-on" aria-current="true">{{shared.lang_ar}}</span><span class="lang-sep">{{shared.lang_sep}}</span><span class="lang-off" title="English version soon">{{shared.lang_en}}</span></span>
+    <a class="pill-wa" href="https://wa.me/201555033384" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-2.6-1.6 9.9 9.9 0 0 1-1.8-2.3c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.5l-1-2.3c-.2-.5-.4-.5-.6-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 13.7 13.7 0 0 0 5.3 4.7 6.2 6.2 0 0 0 3.8.6 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+    <input type="checkbox" id="pillMenu" class="pill-toggle">
+    <label for="pillMenu" class="pill-btn" aria-label="القائمة"><span></span></label>
+    <div class="pill-panel"><a href="index.html" class="active">{{shared.nav_home}}</a><a href="services.html">{{shared.foot_services}}</a><a href="about.html">{{shared.nav_about}}</a><a href="work.html">{{shared.nav_work}}</a><a href="contact.html">{{shared.foot_contact}}</a><a class="pill-cta" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="bleed-top">
+  <section class="hero">
+    <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <picture class="hero-logo"><source srcset="img/logo-horizontal-white.svg" type="image/svg+xml"><img src="img/logo-horizontal-white.png" alt="SHARK MEDIA" width="453" height="100"></picture>
+      <h1 class="hero-h1">
+        <span class="hx hx-d"><span class="hr">{{index_s1.hr}}</span><span class="hl">{{index_s1.hl}}</span></span>
+        <span class="hx hx-m"><span class="hr">{{index_s1.hr_2}}</span><span class="hl">{{index_s1.hl_2}}</span><span class="hr">{{index_s1.hr_3}}</span><span class="hl">{{index_s1.hl_3}}</span></span>
+      </h1>
+    </div>
+    <p class="lead lead-split"><span class="lr">{{index_s1.lr}}</span> <span class="ll">{{index_s1.ll}}</span></p>
+    <div class="hero-figure" aria-hidden="true"><img src="img/hero-cut.webp" alt=""></div>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="https://wa.me/201555033384">{{index_s1.btn}}</a>
+        <a class="btn btn-line" href="services.html">{{index_s1.btn_2}}</a>
+      </div>
+  </section>
+<section class="ribbons" aria-hidden="true">
+      <div class="ribbon ra"><div class="track"><div class="grp"><span class="w">{{ribbons.w}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_2}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_3}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_4}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_5}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_6}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_7}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_8}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_9}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_10}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_11}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_12}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_13}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_14}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div><div class="grp"><span class="w">{{ribbons.w_15}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_16}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_17}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_18}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_19}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_20}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_21}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_22}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_23}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_24}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_25}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_26}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_27}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_28}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div></div></div>
+      <div class="ribbon rb"><div class="track"><div class="grp"><span class="w">{{ribbons.w_29}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_30}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_31}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_32}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_33}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_34}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_35}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_36}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_37}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_38}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_39}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_40}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_41}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_42}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div><div class="grp"><span class="w">{{ribbons.w_43}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_44}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_45}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_46}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_47}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_48}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_49}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_50}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_51}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_52}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_53}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_54}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_55}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_56}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div></div></div>
+      <div class="ribbon rc"><div class="track"><div class="grp"><span class="w">{{ribbons.w_57}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_58}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_59}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_60}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_61}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_62}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_63}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_64}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_65}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_66}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_67}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_68}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_69}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_70}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div><div class="grp"><span class="w">{{ribbons.w_71}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_72}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_73}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_74}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_75}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_76}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_77}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_78}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_79}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_80}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_81}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_82}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_83}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span class="w">{{ribbons.w_84}}</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div></div></div>
+  </section>
+  </div>
+
+  <section class="stats" hidden>
+    <div class="wrap stats-grid">
+      <div><div class="empty empty-num">{{stats.empty}}</div><p class="stat-label">{{stats.stat-label}}</p></div>
+      <div><div class="empty empty-num">{{stats.empty_2}}</div><p class="stat-label">{{stats.stat-label_2}}</p></div>
+      <div><div class="empty empty-num">{{stats.empty_3}}</div><p class="stat-label">{{stats.stat-label_3}}</p></div>
+      <div><div class="empty empty-num">{{stats.empty_4}}</div><p class="stat-label">{{stats.stat-label_4}}</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="after-hero">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{{shared.foot_services}}</p>
+        <h2>{{after-hero.h2}}</h2>
+        <p>{{after-hero.p}}</p>
+      </div>
+      <div class="services">
+      <article class="service">
+        <div class="service-icon"><img src="img/script.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_script}}</h3>
+        <p>{{after-hero.service1.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service1.more}}</a>
+      </article>
+      <article class="service">
+        <div class="service-icon"><img src="img/shoot.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_shoot}}</h3>
+        <p>{{after-hero.service2.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service2.more}}</a>
+      </article>
+      <article class="service">
+        <div class="service-icon"><img src="img/edit.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_edit}}</h3>
+        <p>{{after-hero.service3.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service3.more}}</a>
+      </article>
+      <article class="service">
+        <div class="service-icon"><img src="img/graphic.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_graphic}}</h3>
+        <p>{{after-hero.service4.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service4.more}}</a>
+      </article>
+      <article class="service">
+        <div class="service-icon"><img src="img/social.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_social}}</h3>
+        <p>{{after-hero.service5.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service5.more}}</a>
+      </article>
+      <article class="service">
+        <div class="service-icon"><img src="img/buying.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+        <h3>{{shared.svc_buying}}</h3>
+        <p>{{after-hero.service6.p}}</p>
+        <a class="more" href="services.html">{{after-hero.service6.more}}</a>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap why why-solo">
+      <div>
+        <p class="kicker">{{index_s5.kicker}}</p>
+        <h2>{{index_s5.h2}}</h2>
+        <div class="pillar"><div class="pillar-icon">{{index_s5.pillar-icon1.pillar-icon}}</div><div><h3>{{index_s5.pillar1.h3}}</h3><p>{{index_s5.pillar1.p}}</p></div></div>
+        <div class="pillar"><div class="pillar-icon">{{index_s5.pillar-icon2.pillar-icon}}</div><div><h3>{{index_s5.pillar2.h3}}</h3><p>{{index_s5.pillar2.p}}</p></div></div>
+        <div class="pillar"><div class="pillar-icon">{{index_s5.pillar-icon3.pillar-icon}}</div><div><h3>{{index_s5.pillar3.h3}}</h3><p>{{index_s5.pillar3.p}}</p></div></div>
+      </div>
+      <div class="why-panel" hidden>
+        <div class="why-stat"><div class="empty empty-num">{{index_s5.why-stat1.empty}}</div><p class="stat-label">{{index_s5.why-stat1.stat-label}}</p></div>
+        <div class="why-stat"><div class="empty empty-num">{{index_s5.why-stat2.empty}}</div><p class="stat-label">{{index_s5.why-stat2.stat-label}}</p></div>
+        <div class="why-stat"><div class="empty empty-num">{{index_s5.why-stat3.empty}}</div><p class="stat-label">{{index_s5.why-stat3.stat-label}}</p></div>
+        <div class="why-stat"><div class="empty empty-num">{{index_s5.why-stat4.empty}}</div><p class="stat-label">{{index_s5.why-stat4.stat-label}}</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="section pricing" id="prices">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">{{prices.kicker}}</p>
+      <h2>{{prices.h2}}</h2>
+      <p>{{prices.p}}</p>
+      <p class="price-offer"><span class="offer-dot"></span>{{prices.price-offer}}</p>
+    </div>
+
+    <div class="price-group">
+      <h3 class="price-group-title"><span>{{prices.price-group1.span}}</span></h3>
+      <div class="price-grid">
+        <article class="price-card">
+          <h4 class="price-name">{{prices.price-card1.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card1.bdi}}</bdi><span class="price-cur">{{prices.price-card1.price-cur}}</span></p>
+          <p class="price-was">{{prices.price-card1.price-was}}<s><bdi dir="ltr">{{prices.price-card1.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card1.cur-sm}}</span></p>
+        </article>
+        <article class="price-card">
+          <h4 class="price-name">{{prices.price-card2.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card2.bdi}}</bdi><span class="price-cur">{{prices.price-card2.price-cur}}</span></p>
+          <p class="price-was">{{prices.price-card2.price-was}}<s><bdi dir="ltr">{{prices.price-card2.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card2.cur-sm}}</span></p>
+        </article>
+        <article class="price-card">
+          <h4 class="price-name">{{prices.price-card3.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card3.bdi}}</bdi><span class="price-cur">{{prices.price-card3.price-cur}}</span></p>
+          <p class="price-was">{{prices.price-card3.price-was}}<s><bdi dir="ltr">{{prices.price-card3.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card3.cur-sm}}</span></p>
+        </article>
+        <article class="price-card">
+          <h4 class="price-name">{{prices.price-card4.price-name}}</h4>
+          <p class="price-value is-text">{{prices.price-card4.price-value}}<span class="price-suffix">{{prices.price-card4.price-suffix}}</span></p>
+        </article>
+        <article class="price-card is-wide">
+          <h4 class="price-name">{{shared.svc_buying}}</h4>
+          <p class="price-value is-text">{{prices.price-card5.price-value}}</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="price-group">
+      <h3 class="price-group-title"><span>{{prices.price-group2.span}}</span></h3>
+      <div class="price-grid cols-3">
+        <article class="price-card is-pack">
+          <h4 class="price-name">{{prices.price-card6.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card6.bdi}}</bdi><span class="price-cur">{{prices.price-card6.price-cur}}</span><span class="price-suffix">{{prices.price-card6.price-suffix}}</span></p>
+          <p class="price-was">{{prices.price-card6.price-was}}<s><bdi dir="ltr">{{prices.price-card6.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card6.cur-sm}}</span></p>
+        </article>
+        <article class="price-card is-pack">
+          <h4 class="price-name">{{prices.price-card7.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card7.bdi}}</bdi><span class="price-cur">{{prices.price-card7.price-cur}}</span><span class="price-suffix">{{prices.price-card7.price-suffix}}</span></p>
+          <p class="price-was">{{prices.price-card7.price-was}}<s><bdi dir="ltr">{{prices.price-card7.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card7.cur-sm}}</span></p>
+        </article>
+        <article class="price-card is-pack">
+          <h4 class="price-name">{{prices.price-card8.price-name}}</h4>
+          <p class="price-value"><bdi dir="ltr">{{prices.price-card8.bdi}}</bdi><span class="price-cur">{{prices.price-card8.price-cur}}</span><span class="price-suffix">{{prices.price-card8.price-suffix}}</span></p>
+          <p class="price-was">{{prices.price-card8.price-was}}<s><bdi dir="ltr">{{prices.price-card8.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card8.cur-sm}}</span></p>
+        </article>
+      </div>
+    </div>
+
+    <div class="price-foot">
+      <p class="price-note">{{prices.price-foot1.price-note}}</p>
+      <a class="btn btn-white" href="https://wa.me/201555033384">{{prices.price-foot1.btn}}</a>
+    </div>
+  </div>
+</section>
+
+  <section class="section" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{{index_s7.kicker}}</p>
+      </div>
+      <div class="logos">
+        <div class="logo-slot">{{index_s7.logo-slot}}</div>
+        <div class="logo-slot">{{index_s7.logo-slot_2}}</div>
+        <div class="logo-slot">{{index_s7.logo-slot_3}}</div>
+        <div class="logo-slot">{{index_s7.logo-slot_4}}</div>
+        <div class="logo-slot">{{index_s7.logo-slot_5}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{{index_s8.kicker}}</p>
+        <h2>{{index_s8.h2}}</h2>
+      </div>
+      <div class="quotes">
+        <div class="quote"><div class="empty">{{index_s8.empty}}</div><div class="quote-meta"><div class="empty">{{index_s8.empty_2}}</div></div></div>
+        <div class="quote"><div class="empty">{{index_s8.empty_3}}</div><div class="quote-meta"><div class="empty">{{index_s8.empty_4}}</div></div></div>
+        <div class="quote"><div class="empty">{{index_s8.empty_5}}</div><div class="quote-meta"><div class="empty">{{index_s8.empty_6}}</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <p class="kicker">{{index_s9.kicker}}</p>
+      <h2>{{index_s9.h2}}</h2>
+      <p>{{index_s9.p}}</p>
+      <a class="btn btn-white" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <picture><source srcset="img/logo-horizontal-white.svg" type="image/svg+xml"><img src="img/logo-horizontal-white.png" alt="شارك ميديا" width="200" height="44"></picture>
+      <p>{{shared.tagline}}</p>
+        <ul class="social" hidden aria-label="حسابات شارك ميديا">
+          <!-- سوّشل: بيتفعّل لما يتبعت اللينكات. شيل hidden وحط اللينك في href -->
+          <li><a data-net="facebook" aria-label="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+          <li><a data-net="instagram" aria-label="إنستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+          <li><a data-net="tiktok" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+          <li><a data-net="youtube" aria-label="يوتيوب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+        </ul>
+
+    </div>
+    <div>
+      <h3>{{shared.foot_quick}}</h3>
+      <ul>
+        <li><a href="index.html">{{shared.nav_home}}</a></li>
+        <li><a href="services.html">{{shared.foot_services}}</a></li>
+        <li><a href="about.html">{{shared.nav_about}}</a></li>
+        <li><a href="work.html">{{shared.nav_work}}</a></li>
+        <li><a href="contact.html">{{shared.foot_contact}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>{{shared.foot_services}}</h3>
+      <ul>
+        <li><a href="services.html">{{shared.svc_script}}</a></li>
+        <li><a href="services.html">{{shared.svc_shoot}}</a></li>
+        <li><a href="services.html">{{shared.svc_edit}}</a></li>
+        <li><a href="services.html">{{shared.svc_graphic}}</a></li>
+        <li><a href="services.html">{{shared.svc_social}}</a></li>
+        <li><a href="services.html">{{shared.svc_buying}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>{{shared.foot_contact}}</h3>
+      <ul>
+        <li><a href="tel:+201555033384"><bdi dir="ltr">{{shared.phone}}</bdi></a></li>
+        <li><a href="https://wa.me/201555033384">{{shared.whatsapp}}</a></li>
+        <li>{{shared.city}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <span>{{shared.copyright}}</span>
+    <span class="copy-links"><a href="privacy.html">{{shared.legal_privacy}}</a><a href="terms.html">{{shared.legal_terms}}</a></span>
+    <span>{{shared.city}}</span>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/201555033384" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-2.6-1.6 9.9 9.9 0 0 1-1.8-2.3c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.5l-1-2.3c-.2-.5-.4-.5-.6-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 13.7 13.7 0 0 0 5.3 4.7 6.2 6.2 0 0 0 3.8.6 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+<script>
+(function(){
+  var c = document.getElementById('heroWave');
+  if (!c || !c.getContext) return;
+  var hero = c.parentNode;
+  var ctx = c.getContext('2d');
+  var W = 0, H = 0, dpr = 1, STEP = 6, stars = [], t = 0, raf = null, rt = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var N = 20;
+
+  var scrollNow = 0, scrollTo = 0;
+  var px = -9999, py = 0, pxTo = -9999, pyTo = 0, pull = 0, pullTo = 0;
+  var wts = [];
+
+  function size(){
+    var r = c.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    STEP = W > 700 ? 6 : 4;
+    wts = [];
+    for (var k = 0; k <= Math.ceil(W / STEP); k++) wts.push(0);
+    stars = [];
+    var n = Math.max(18, Math.round(W * H / 11500));
+    for (var i = 0; i < n; i++){
+      stars.push({ x: Math.random() * W, y: Math.random() * H,
+                   r: Math.random() * 1.05 + 0.4,
+                   p: Math.random() * 6.283,
+                   s: Math.random() * 0.32 + 0.14 });
+    }
+    scrollTo = scrollNow = (window.pageYOffset || document.documentElement.scrollTop || 0);
+  }
+
+  function strand(off, phase, amp, spread, freq, alpha, width, speed){
+    var drift = t * speed + scrollNow * 0.0030;
+    var lift  = scrollNow * 0.10;
+    var sigma = W * 0.17;
+    var pullOn = pull > 0.001 && px > -9000;
+    ctx.beginPath();
+    for (var x = 0; x <= W; x += STEP){
+      var u = x / W;
+      var env = 0.30 + 0.70 * Math.pow(Math.abs(2 * u - 1), 1.45);
+      var y = H * 0.56 + lift
+            + off * spread * (0.85 + 0.40 * Math.sin(t * 0.16 + phase * 0.6))
+            + Math.sin(x * freq + phase + drift) * amp * env
+            + Math.sin(x * freq * 0.42 + phase * 1.7 - drift * 0.62) * amp * 0.34 * env;
+      if (pullOn){
+        var d = (x - px) / sigma;
+        var w = wts[(x / STEP) | 0] = Math.exp(-d * d);
+        y += (py - y) * 0.45 * w * pull;
+      }
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(102,179,255,' + alpha + ')';
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var breathe = 0.88 + 0.12 * Math.sin(t * 0.15);
+    var amp = H * 0.125 * breathe;
+    var spread = H * 0.023;
+    var freq = 2.3 / Math.max(W, 1);
+    var i, k, j;
+    for (i = 0; i < N; i++){
+      var off = i - (N - 1) / 2;
+      var a = (0.085 + 0.115 * Math.abs(Math.sin(i * 1.7))).toFixed(3);
+      strand(off, i * 0.55, amp, spread, freq, a, 1, 0.20);
+    }
+    for (k = 0; k < 3; k++){
+      strand((k - 1) * 2.4, 1.1 + k * 2.0, amp * 1.06, spread, freq, '0.33', 1.35, 0.32);
+    }
+    for (j = 0; j < stars.length; j++){
+      var st = stars[j];
+      ctx.globalAlpha = 0.30 + 0.45 * Math.abs(Math.sin(t * st.s + st.p));
+      ctx.fillStyle = '#CCE6FF';
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function ease(){
+    scrollNow += (scrollTo - scrollNow) * 0.12;
+    if (pxTo > -9000){ px += (pxTo - px) * 0.14; py += (pyTo - py) * 0.14; }
+    pull += (pullTo - pull) * 0.07;
+  }
+
+  function loop(){ t += 0.016; ease(); draw(); raf = requestAnimationFrame(loop); }
+  function start(){ if (reduce) { draw(); return; } if (!raf) loop(); }
+  function stop(){ if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  size();
+  start();
+
+  window.addEventListener('scroll', function(){
+    scrollTo = window.pageYOffset || document.documentElement.scrollTop || 0;
+  }, { passive: true });
+
+  if (canHover){
+    hero.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      pxTo = e.clientX - r.left;
+      pyTo = e.clientY - r.top;
+      if (px < -9000){ px = pxTo; py = pyTo; }
+      pullTo = 1;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function(){ pullTo = 0; });
+  }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ size(); if (reduce) draw(); }, 120);
+  });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      if (e[0].isIntersecting) start(); else stop();
+    }, { threshold: 0 }).observe(c);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stop(); else start();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var r = document.querySelector('.ribbons');
+  if (!r || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    r.classList.toggle('paused', !e[0].isIntersecting);
+  }, { threshold: 0 }).observe(r);
+})();
+</script>
+<script>
+(function(){
+  var bar = document.querySelector('.progress span');
+  if (!bar) return;
+  var raf = 0;
+  function upd(){
+    raf = 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    bar.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+<script src="reveal.js"></script>
+<div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#030542;z-index:9000">
+  <div class="intro-glow"></div>
+  <div class="intro-lock">
+    <img class="intro-mark" src="img/shark-mark-white.svg" alt="">
+    <span class="intro-word"><img src="img/wordmark-white.svg" alt=""></span>
+  </div>
+</div>
+<script src="shark-cursor.js" defer></script>
+<script src="intro.js" defer></script>
+</body>
+</html>
