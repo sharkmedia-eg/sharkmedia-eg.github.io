@@ -132,11 +132,12 @@
 
   /* --- little cursors that "build" the page as it appears (reference behaviour, SHARK look) --- */
   .lk-bots { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
-  .lk-bot { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform; }
+  .lk-bot { position: absolute; top: 0; left: 0; z-index: 2; opacity: 0; will-change: transform; }
   .lk-bot svg { display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
   .lk-bot em { position: absolute; top: 22px; left: 16px; font: 700 11px/1 "Montserrat", system-ui, sans-serif; font-style: normal; padding: 4px 8px; border-radius: 6px; white-space: nowrap; direction: ltr; }
-  .lk-frame { position: absolute; width: 0; height: 0; border: 1.5px dashed var(--fc, #0080FF); border-radius: 14px; background: rgba(0, 128, 255, .07); transition: width .85s cubic-bezier(.65,0,.25,1), height .85s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
-  .lk-frame span { position: absolute; top: -20px; left: 0; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #66B3FF); white-space: nowrap; direction: ltr; }
+  /* the frame is sized in JS every animation frame so its edge is always exactly where the cursor is */
+  .lk-frame { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; box-sizing: border-box; border: 1.5px dashed var(--fc, #0080FF); border-radius: 14px; background: rgba(0, 128, 255, .07); transition: opacity .7s ease; }
+  .lk-frame span { position: absolute; top: 5px; left: 6px; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #66B3FF); white-space: nowrap; direction: ltr; background: rgba(3,5,66,.72); padding: 3px 6px; border-radius: 5px; }
   .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #030542; border: 1.5px solid var(--fc, #66B3FF); }
   .lk-frame::before { top: -4px; left: -4px; }
   .lk-frame::after { bottom: -4px; right: -4px; }
@@ -289,46 +290,143 @@
   function runBots(items) {
     var layer = document.getElementById('lkBots');
     if (!layer || !items.length) { items.forEach(function (el) { show(el, 0); }); return; }
+    var TIPX = 2, TIPY = 2;                                  // the arrow tip inside the 22x26 cursor svg
+    var APPROACH = 700, DRAW = 800, HOLD = 1100, FADE = 700;
+    var EASE = bez(.65, 0, .25, 1);
+    var live = [];                                           // frames on screen now, re-measured on resize / rotation / scroll
+
+    // cubic-bezier(x1,y1,x2,y2) -> y for x in 0..1
+    function bez(x1, y1, x2, y2) {
+      function at(t, a, b) { return 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t; }
+      return function (x) {
+        if (x <= 0) return 0; if (x >= 1) return 1;
+        var t = x;
+        for (var i = 0; i < 8; i++) {
+          var d = at(t, x1, x2) - x;
+          if (Math.abs(d) < 1e-4) break;
+          var k = 3 * x1 * (1 - t) * (1 - t) + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t;
+          if (Math.abs(k) < 1e-6) break;
+          t -= d / k;
+        }
+        return at(Math.max(0, Math.min(1, t)), y1, y2);
+      };
+    }
+
     var bots = BOTS.map(function (b, i) {
       var el = document.createElement('div');
       el.className = 'lk-bot';
       el.innerHTML = '<svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2l17 9.5-7.4 1.6L8 21z" fill="' + b.c + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><em style="background:' + b.c + ';color:' + b.tc + '">' + b.n + '</em>';
       layer.appendChild(el);
       var w = window.innerWidth;
-      b.el = el; b.x = i % 2 ? w - 50 : 10; b.y = 90 + i * 60;
-      el.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      b.el = el; b.tx = i % 2 ? w - 50 : 10; b.ty = 90 + i * 60;   // tx,ty = where the arrow tip points
+      put(b);
       return b;
     });
-    function mv(b, x, y, ms) {
-      b.el.style.transition = 'transform ' + ms + 'ms cubic-bezier(.65,0,.25,1), opacity .3s';
-      b.el.style.opacity = 1;
-      b.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      return wait(ms);
+    function put(b) { b.el.style.transform = 'translate(' + (b.tx - TIPX) + 'px,' + (b.ty - TIPY) + 'px)'; }
+
+    function paint(rec, p) {
+      var r = rec.el.getBoundingClientRect();
+      var w = Math.max(0, r.width * p), h = Math.max(0, r.height * p);
+      rec.fr.style.left = r.left + 'px';
+      rec.fr.style.top = r.top + 'px';
+      rec.fr.style.width = w + 'px';
+      rec.fr.style.height = h + 'px';
+      rec.fr.style.borderRadius = Math.min(14, w / 2, h / 2) + 'px';
+      rec.lb.textContent = rec.tag + ' ' + Math.round(r.width) + '\u00d7' + Math.round(r.height);
+      rec.lb.style.top = (r.height >= 24 ? 5 : -20) + 'px';        // the size label rides inside the frame, clear of the neighbouring one
+      if (rec.bot && rec.bot.target === rec.el) {                  // the cursor sits on the edge it is dragging
+        var f = rec.fr.getBoundingClientRect();                    // read back what was actually drawn, so the two can never drift
+        rec.bot.tx = f.left + f.width;
+        rec.bot.ty = f.top + f.height;
+        put(rec.bot);
+      }
     }
+
+    function approach(b) {
+      return new Promise(function (res) {
+        var x0 = b.tx, y0 = b.ty, t0 = 0;
+        function step(now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / APPROACH), e = EASE(p);
+          var r = b.target.getBoundingClientRect();
+          b.tx = x0 + (r.left - x0) * e;
+          b.ty = y0 + (r.top - y0) * e;
+          put(b);
+          if (p < 1) requestAnimationFrame(step); else res();
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function draw(rec) {
+      return new Promise(function (res) {
+        var t0 = 0;
+        function step(now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / DRAW);
+          paint(rec, EASE(p));
+          if (p < 1) requestAnimationFrame(step); else { paint(rec, 1); res(); }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // while a frame is on screen it keeps re-measuring its element every frame, so it stays exact
+    // through the element's own reveal animation, a scroll, a resize or a rotation
+    var ticking = false;
+    function tick() {
+      var more = false;
+      live.forEach(function (rec) { if (rec.follow) { paint(rec, 1); more = true; } });
+      if (more) requestAnimationFrame(tick); else ticking = false;
+    }
+    function follow(rec) {
+      rec.follow = true;
+      if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+    }
+
     var parts = bots.map(function () { return []; });
     items.forEach(function (el, i) { parts[i % bots.length].push(el); });
     var jobs = bots.map(function (b, bi) {
       return (async function () {
         for (var k = 0; k < parts[bi].length; k++) {
           var el = parts[bi][k];
-          var r = el.getBoundingClientRect();
-          await mv(b, r.left, r.top, 700);
+          b.target = el;
+          b.el.style.transition = 'opacity .3s';
+          b.el.style.opacity = 1;
+          await approach(b);
           var fr = document.createElement('div');
           fr.className = 'lk-frame';
           fr.dataset.k = tagOf(el);
-          fr.style.cssText = '--fc:' + (b.c === '#CCE6FF' ? '#66B3FF' : b.c) + ';left:' + r.left + 'px;top:' + r.top + 'px';
-          fr.innerHTML = '<span>' + tagOf(el) + ' ' + Math.round(r.width) + '\u00d7' + Math.round(r.height) + '</span>';
+          fr.style.setProperty('--fc', b.c === '#CCE6FF' ? '#66B3FF' : b.c);
+          var lb = document.createElement('span');
+          fr.appendChild(lb);
           layer.appendChild(fr);
-          requestAnimationFrame(function () { fr.style.width = r.width + 'px'; fr.style.height = r.height + 'px'; });
-          await mv(b, r.right, r.bottom, 800);
+          var rec = { el: el, fr: fr, lb: lb, bot: b, tag: tagOf(el) };
+          paint(rec, 0);
+          live.push(rec);
+          await draw(rec);
           el.classList.add('is-in');
-          setTimeout(function () { fr.style.opacity = 0; setTimeout(function () { fr.remove(); }, 800); }, 1100);
+          follow(rec);
+          setTimeout(function (r) {
+            r.fr.style.opacity = 0;
+            setTimeout(function () {
+              r.fr.remove();
+              var i = live.indexOf(r); if (i > -1) live.splice(i, 1);
+            }, FADE);
+          }, HOLD, rec);
           await wait(200);
         }
       })();
     });
     Promise.all(jobs).then(function () {
-      bots.forEach(function (b, i) { b.el.style.transform = 'translate(' + (i % 2 ? -60 : window.innerWidth + 10) + 'px,' + (b.y + 160) + 'px)'; b.el.style.opacity = 0; });
+      bots.forEach(function (b, i) {
+        b.target = null;
+        b.el.style.transition = 'transform .9s cubic-bezier(.65,0,.25,1), opacity .9s';
+        b.tx = i % 2 ? -60 : window.innerWidth + 10;
+        b.ty = b.ty + 160;
+        put(b);
+        b.el.style.opacity = 0;
+      });
       setTimeout(function () { layer.innerHTML = ''; }, 1200);
     }).catch(function () { items.forEach(function (el) { el.classList.add('is-in'); }); layer.innerHTML = ''; });
     // failsafe: nothing stays hidden if a bot stalls
