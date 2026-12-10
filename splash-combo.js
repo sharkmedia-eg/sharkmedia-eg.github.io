@@ -138,3 +138,25 @@
   setTimeout(measure, 900); setTimeout(measure, 1400); setTimeout(measure, 1620);
   setTimeout(function () { if (window.__rigT === undefined) window.__handoff(); }, 2200);
 })();
+
+
+/* sea depth: the ground layers move at different rates while the page scrolls */
+(function () {
+  try {
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (rm.matches) return;
+    var root = document.documentElement, raf = 0, last = -1;
+    function tick() {
+      raf = 0;
+      var y = window.pageYOffset || root.scrollTop || 0;
+      if (y === last) return;
+      last = y;
+      root.style.setProperty('--d1', (-y * 0.05).toFixed(1) + 'px');
+      root.style.setProperty('--d2', (-(y * 0.14) % 46).toFixed(1) + 'px');
+      root.style.setProperty('--d3', (-Math.min(y * 0.32, 260)).toFixed(1) + 'px');
+    }
+    function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tick();
+  } catch (e) {}
+})();

@@ -19,3 +19,25 @@
   window.addEventListener('wheel', out, { passive: true, once: true });
   window.addEventListener('touchstart', out, { passive: true, once: true });
 })();
+
+
+/* sea depth: the ground layers move at different rates while the page scrolls */
+(function () {
+  try {
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (rm.matches) return;
+    var root = document.documentElement, raf = 0, last = -1;
+    function tick() {
+      raf = 0;
+      var y = window.pageYOffset || root.scrollTop || 0;
+      if (y === last) return;
+      last = y;
+      root.style.setProperty('--d1', (-y * 0.05).toFixed(1) + 'px');
+      root.style.setProperty('--d2', (-(y * 0.14) % 46).toFixed(1) + 'px');
+      root.style.setProperty('--d3', (-Math.min(y * 0.32, 260)).toFixed(1) + 'px');
+    }
+    function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tick();
+  } catch (e) {}
+})();
