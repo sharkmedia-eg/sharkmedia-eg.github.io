@@ -130,6 +130,18 @@
     html.lk-rev [data-rv]:not(.is-in) { opacity: 1; transform: none; filter: none; }
   }
 
+  /* --- little cursors that "build" the page as it appears (reference behaviour, SHARK look) --- */
+  .lk-bots { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+  .lk-bot { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform; }
+  .lk-bot svg { display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+  .lk-bot em { position: absolute; top: 22px; left: 16px; font: 700 11px/1 "Montserrat", system-ui, sans-serif; font-style: normal; padding: 4px 8px; border-radius: 6px; white-space: nowrap; direction: ltr; }
+  .lk-frame { position: absolute; width: 0; height: 0; border: 1.5px dashed var(--fc, #0080FF); border-radius: 14px; background: rgba(0, 128, 255, .07); transition: width .38s cubic-bezier(.65,0,.25,1), height .38s cubic-bezier(.65,0,.25,1), opacity .4s ease; }
+  .lk-frame span { position: absolute; top: -20px; left: 0; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #66B3FF); white-space: nowrap; direction: ltr; }
+  .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #030542; border: 1.5px solid var(--fc, #66B3FF); }
+  .lk-frame::before { top: -4px; left: -4px; }
+  .lk-frame::after { bottom: -4px; right: -4px; }
+  @media (prefers-reduced-motion: reduce) { .lk-bots { display: none; } }
+
   .lk-foot { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
   .lk-foot p { margin: 0; }
   .lk-tag { color: var(--ice); }
@@ -146,6 +158,7 @@
     <span class="intro-word"><img src="img/wordmark-white.svg" alt=""></span>
   </div>
 </div>
+<div class="lk-bots" id="lkBots" aria-hidden="true"></div>
 <main class="lk-wrap">
   <header class="lk-head">
     <img class="lk-word" src="img/logo-horizontal-white.svg" alt="SHARK MEDIA" width="268" height="59">
@@ -185,7 +198,7 @@
       <span>يوتيوب<small>الشغل كامل</small></span>
     </a>
 
-    <a class="lk lk-tile" href="mailto:{{links.email}}">
+    <a data-rv class="lk lk-tile" href="mailto:{{links.email}}">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.8 2L12 12.5 19.2 7H4.8zM20 9.3l-7.4 5.4a1 1 0 0 1-1.2 0L4 9.3V17h16V9.3z"/></svg>
       <span>إيميل<small>ابعتلنا</small></span>
     </a>
@@ -246,7 +259,7 @@
 
   if (rm.matches) { root.classList.remove('lk-rev'); return; }
 
-  var sel = ['.lk-head h1', '.lk-head p', '.lk-wa', '.lk-grid .lk-tile', '.lk-foot p'];
+  var sel = ['.lk-head .lk-word', '.lk-head h1', '.lk-head p', '.lk-wa', '.lk-grid .lk-tile', '.lk-foot p'];
   var list = [];
   sel.forEach(function (s) {
     [].slice.call(document.querySelectorAll(s)).forEach(function (el) {
@@ -257,12 +270,78 @@
 
   function show(el, d) { setTimeout(function () { el.classList.add('is-in'); }, d); }
 
+  var BOTS = [
+    { n: 'Shark',  c: '#0080FF', tc: '#fff' },
+    { n: 'Video',  c: '#66B3FF', tc: '#030542' },
+    { n: 'Design', c: '#CCE6FF', tc: '#030542' },
+    { n: 'Ads',    c: '#0080FF', tc: '#fff' }
+  ];
+  function tagOf(el) {
+    if (el.classList.contains('lk-word')) return 'logo';
+    if (el.tagName === 'H1') return 'h1';
+    if (el.tagName === 'P' && el.closest('.lk-head')) return 'lead';
+    if (el.classList.contains('lk-wa')) return 'button.wa';
+    if (el.classList.contains('lk-tile')) return 'tile';
+    return 'text';
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function runBots(items) {
+    var layer = document.getElementById('lkBots');
+    if (!layer || !items.length) { items.forEach(function (el) { show(el, 0); }); return; }
+    var bots = BOTS.map(function (b, i) {
+      var el = document.createElement('div');
+      el.className = 'lk-bot';
+      el.innerHTML = '<svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2l17 9.5-7.4 1.6L8 21z" fill="' + b.c + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><em style="background:' + b.c + ';color:' + b.tc + '">' + b.n + '</em>';
+      layer.appendChild(el);
+      var w = window.innerWidth;
+      b.el = el; b.x = i % 2 ? w - 50 : 10; b.y = 90 + i * 60;
+      el.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      return b;
+    });
+    function mv(b, x, y, ms) {
+      b.el.style.transition = 'transform ' + ms + 'ms cubic-bezier(.65,0,.25,1), opacity .3s';
+      b.el.style.opacity = 1;
+      b.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      return wait(ms);
+    }
+    var parts = bots.map(function () { return []; });
+    items.forEach(function (el, i) { parts[i % bots.length].push(el); });
+    var jobs = bots.map(function (b, bi) {
+      return (async function () {
+        for (var k = 0; k < parts[bi].length; k++) {
+          var el = parts[bi][k];
+          var r = el.getBoundingClientRect();
+          await mv(b, r.left, r.top, 240);
+          var fr = document.createElement('div');
+          fr.className = 'lk-frame';
+          fr.dataset.k = tagOf(el);
+          fr.style.cssText = '--fc:' + (b.c === '#CCE6FF' ? '#66B3FF' : b.c) + ';left:' + r.left + 'px;top:' + r.top + 'px';
+          fr.innerHTML = '<span>' + tagOf(el) + ' ' + Math.round(r.width) + '\u00d7' + Math.round(r.height) + '</span>';
+          layer.appendChild(fr);
+          requestAnimationFrame(function () { fr.style.width = r.width + 'px'; fr.style.height = r.height + 'px'; });
+          await mv(b, r.right, r.bottom, 280);
+          el.classList.add('is-in');
+          setTimeout(function () { fr.style.opacity = 0; setTimeout(function () { fr.remove(); }, 450); }, 200);
+          await wait(20);
+        }
+      })();
+    });
+    Promise.all(jobs).then(function () {
+      bots.forEach(function (b, i) { b.el.style.transform = 'translate(' + (i % 2 ? -60 : window.innerWidth + 10) + 'px,' + (b.y + 160) + 'px)'; b.el.style.opacity = 0; });
+      setTimeout(function () { layer.innerHTML = ''; }, 800);
+    }).catch(function () { items.forEach(function (el) { el.classList.add('is-in'); }); layer.innerHTML = ''; });
+    // failsafe: nothing stays hidden if a bot stalls
+    setTimeout(function () { items.forEach(function (el) { el.classList.add('is-in'); }); }, 5200);
+  }
+
   function run() {
     var vh = window.innerHeight || 800;
+    var now = [];
     list.forEach(function (el, i) {
       var d = i * STEP + (el.closest('.lk-foot') ? 140 : 0);
       if (el.getBoundingClientRect().top < vh * 0.94) {
-        show(el, d);
+        now.push(el);
       } else if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); show(el, 0); } });
@@ -272,7 +351,8 @@
         show(el, d);
       }
     });
-    setTimeout(function () { root.classList.remove('lk-rev'); }, list.length * STEP + 140 + 900);
+    runBots(now);
+    setTimeout(function () { root.classList.remove('lk-rev'); }, 5600);
   }
 
   function decide() {
