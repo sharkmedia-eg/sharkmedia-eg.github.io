@@ -151,11 +151,11 @@
     var raf = 0;
     function want(y) {
       return {
-        x1: Math.sin(y / 820) * 26,
+        x1: Math.sin(y / 820) * 32,
         y1: -y * 0.05 + Math.sin(y / 900) * 7,
-        x2: Math.sin(y / 640 + 1.15) * 34,
+        x2: Math.sin(y / 640 + 1.15) * 44,
         y2: -((y * 0.14) % 46),
-        x3: Math.sin(y / 560 + 2.2) * 16,
+        x3: Math.sin(y / 560 + 2.2) * 22,
         y3: -Math.min(y * 0.32, 260) + Math.sin(y / 700 + 0.6) * 9
       };
     }
