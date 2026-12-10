@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل حاجة عن شارك ميديا | SHARK MEDIA</title>
 <meta name="description" content="لينك واحد لكل حسابات شارك ميديا — الموقع، واتساب، فيسبوك، إنستجرام، تيك توك، يوتيوب.">
-<meta name="theme-color" content="#030542">
+<meta name="theme-color" content="#0B1A24">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:title" content="SHARK MEDIA — كل اللينكات">
@@ -22,8 +22,8 @@
   html, body { min-height: 100%; }
   body {
     background:
-      radial-gradient(120% 70% at 50% 0%, #0A1870 0%, #030542 58%, #020338 100%) no-repeat,
-      #030542;
+      radial-gradient(120% 70% at 50% 0%, #16323F 0%, #0B1A24 58%, #081420 100%) no-repeat,
+      #0B1A24;
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
@@ -53,7 +53,7 @@
   .lk-tile {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
     padding: 16px 8px 13px; min-height: 104px; border-radius: 18px;
-    background: rgba(11, 21, 96, .78);
+    background: rgba(18, 41, 58, .78);
     border: 1px solid var(--line);
     color: var(--white); font-weight: 700; font-size: 13px; line-height: 1.3; text-align: center;
     transition: background .4s ease, border-color .4s ease, transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
@@ -63,7 +63,7 @@
   .lk-tile span { display: block; }
   .lk-tile small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--muted); transition: color .4s ease; }
   .lk-tile:hover, .lk-tile:focus-visible, .lk-tile.is-touched {
-    background: rgba(16, 27, 114, .95);
+    background: rgba(23, 51, 74, .95);
     border-color: rgba(75, 171, 187, .55);
     transform: translateY(-3px);
     box-shadow: 0 14px 26px -18px rgba(75, 171, 187, .9);
@@ -137,8 +137,8 @@
   .lk-bot em { position: absolute; top: 22px; left: 16px; font: 700 11px/1 "Montserrat", system-ui, sans-serif; font-style: normal; padding: 4px 8px; border-radius: 6px; white-space: nowrap; direction: ltr; }
   /* the frame is sized in JS every animation frame, so its edge is always exactly where the cursor is */
   .lk-frame { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; box-sizing: border-box; border: 1.5px dashed var(--fc, #4BABBB); border-radius: 14px; background: rgba(75, 171, 187, .07); transition: opacity .22s ease; }
-  .lk-frame span { position: absolute; top: 5px; left: 6px; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #93CDD6); white-space: nowrap; direction: ltr; background: rgba(3,5,66,.72); padding: 3px 6px; border-radius: 5px; opacity: 0; transition: opacity .25s ease; }
-  .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #030542; border: 1.5px solid var(--fc, #93CDD6); }
+  .lk-frame span { position: absolute; top: 5px; left: 6px; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #93CDD6); white-space: nowrap; direction: ltr; background: rgba(11,26,36,.72); padding: 3px 6px; border-radius: 5px; opacity: 0; transition: opacity .25s ease; }
+  .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #0B1A24; border: 1.5px solid var(--fc, #93CDD6); }
   .lk-frame::before { top: -4px; left: -4px; }
   .lk-frame::after { bottom: -4px; right: -4px; }
   @media (prefers-reduced-motion: reduce) { .lk-bots { display: none; } }
@@ -147,10 +147,49 @@
   .lk-foot p { margin: 0; }
   .lk-tag { color: var(--ice); }
   .lk-phone a { color: var(--sky); font-weight: 700; letter-spacing: .02em; }
-  .lk-copy { margin-top: 14px !important; font-size: 12.5px; color: rgba(159, 182, 232, .75); }
+  .lk-copy { margin-top: 14px !important; font-size: 12.5px; color: rgba(195, 212, 222, .75); }
 </style>
 <script>document.documentElement.classList.add('lk-rev');setTimeout(function(){document.documentElement.classList.remove('lk-rev')},11500);</script>
-</head>
+
+<style>
+  .icn { position: relative; display: grid; place-items: center; width: 34px; height: 34px;
+    transform: perspective(420px) rotateX(0deg) rotateY(0deg);
+    transition: transform .45s cubic-bezier(.2,.8,.25,1); }
+  .lk-wa .icn { width: 24px; height: 24px; }
+  .icn .glyph { color: #4BABBB; }
+  .icn .shine { pointer-events: none; }
+
+  /* board 1 — sea ground and surfaces for the link page */
+  body {
+    background:
+      radial-gradient(58% 24% at 30% 2%, rgba(195,212,222,.15) 0%, rgba(195,212,222,0) 72%),
+      radial-gradient(66% 26% at 72% -2%, rgba(75,171,187,.20) 0%, rgba(75,171,187,0) 74%),
+      linear-gradient(104deg, rgba(195,212,222,0) 8%, rgba(195,212,222,.05) 14%, rgba(195,212,222,0) 22%),
+      radial-gradient(132% 66% at 50% -10%, #206584 0%, #12405F 40%, #0B1A24 76%) no-repeat,
+      #0B1A24;
+    background-attachment: fixed;
+  }
+  .lk-head p { color: rgba(195,212,222,.88); }
+  .lk-wa {
+    background: linear-gradient(180deg, rgba(32,101,132,.46) 0%, rgba(11,26,36,.80) 100%);
+    border: 1px solid rgba(195,212,222,.26);
+    box-shadow: 0 18px 40px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(239,243,244,.16);
+    color: #EFF3F4;
+  }
+  .lk-wa:hover, .lk-wa:focus-visible { box-shadow: 0 20px 44px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(239,243,244,.22); }
+  .lk-wa .lk-t, .lk-wa .lk-t small { color: #EFF3F4; }
+  .lk-wa small { color: rgba(195,212,222,.86); }
+  .lk-wa .lk-ico { background: rgba(239,243,244,.10); border: 1px solid rgba(239,243,244,.24); color: #4BABBB; }
+  .lk-wa .lk-arrow { color: rgba(195,212,222,.88); }
+  .lk-tile { background: rgba(11,26,36,.42); border: 1px solid rgba(195,212,222,.16); }
+  .lk-tile:hover, .lk-tile:focus-visible, .lk-tile.is-touched { background: rgba(18,41,58,.85); border-color: rgba(75,171,187,.55); }
+  .lk-tile small, .lk-tile:hover small, .lk-tile:focus-visible small, .lk-tile.is-touched small { color: rgba(195,212,222,.80); }
+  .lk-foot, .lk-tag { color: rgba(195,212,222,.72); }
+  .lk-phone a { color: #C3D4DE; }
+  .lk-copy { color: rgba(195,212,222,.62); }
+
+  @media (prefers-reduced-motion: reduce) { .icn .shine { display: none; } .icn { transition: none; } }
+</style></head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-glow"></div>
@@ -168,24 +207,24 @@
   </header>
 
   <a data-rv class="lk lk-wa" href="https://wa.me/201555033384">
-    <span class="lk-ico"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-2.6-1.6 9.9 9.9 0 0 1-1.8-2.3c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.5l-1-2.3c-.2-.5-.4-.5-.6-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 13.7 13.7 0 0 0 5.3 4.7 6.2 6.2 0 0 0 3.8.6 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+    <span class="lk-ico"><span class="icn"><svg class="fi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><defs><clipPath id="sw0"><rect class="swr" x="-10" y="-3" width="5.6" height="30"/></clipPath></defs><g class="glyph"><path d="M12 3.4a8.6 8.6 0 0 0-7.4 12.9L3.4 20.6l4.4-1.1A8.6 8.6 0 1 0 12 3.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(5.7,5.7) scale(0.55)"><path d="M21 16.9v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.6-3.1 19.3 19.3 0 0 1-5.9-5.9A19.6 19.6 0 0 1 1.2 4.3 2 2 0 0 1 3.2 2.1h2.9a2 2 0 0 1 2 1.7c.1.9.3 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a15.8 15.8 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/></g></g><g class="shine" clip-path="url(#sw0)" opacity=".62"><path d="M12 3.4a8.6 8.6 0 0 0-7.4 12.9L3.4 20.6l4.4-1.1A8.6 8.6 0 1 0 12 3.4Z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(5.7,5.7) scale(0.55)"><path d="M21 16.9v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.6-3.1 19.3 19.3 0 0 1-5.9-5.9A19.6 19.6 0 0 1 1.2 4.3 2 2 0 0 1 3.2 2.1h2.9a2 2 0 0 1 2 1.7c.1.9.3 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a15.8 15.8 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/></g></g></svg></span></span>
     <span class="lk-t">واتساب<small>كلّمنا على طول</small></span>
     <svg class="lk-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
   </a>
 
   <nav class="lk-grid" aria-label="حسابات شارك ميديا">
     <a data-rv class="lk lk-tile" href="https://sharkmedia-eg.github.io/">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.7 15.7 0 0 0-1.3-3.4A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.4 2.4 1.8 3.9h-3.6c.4-1.5 1-2.8 1.8-3.9zM4.3 14a8 8 0 0 1 0-4h3a19 19 0 0 0 0 4h-3zm.8 2h2.6c.3 1.2.8 2.4 1.3 3.4A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 3.9-3.4A15.7 15.7 0 0 0 7.7 8zM12 19.9c-.8-1.1-1.4-2.4-1.8-3.9h3.6c-.4 1.5-1 2.8-1.8 3.9zM14.2 14H9.8a17 17 0 0 1 0-4h4.4a17 17 0 0 1 0 4zm.8 5.4c.5-1 1-2.2 1.3-3.4h2.6a8 8 0 0 1-3.9 3.4zM16.8 14a19 19 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
+      <span class="icn"><svg class="ico" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><clipPath id="sw1"><rect class="swr" x="-10" y="-3" width="5.6" height="30"/></clipPath></defs><g class="glyph"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="12" cy="12" rx="4" ry="8.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.9 12h16.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.4 8.2a9.6 9.6 0 0 0 13.2 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.4 15.8a9.6 9.6 0 0 1 13.2 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="shine" clip-path="url(#sw1)" opacity=".62"><circle cx="12" cy="12" r="8.3" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="12" cy="12" rx="4" ry="8.3" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.9 12h16.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.4 8.2a9.6 9.6 0 0 0 13.2 0" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.4 15.8a9.6 9.6 0 0 1 13.2 0" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></span>
       <span>الموقع<small>شغلنا وخدماتنا</small></span>
     </a>
 
     <a data-rv class="lk lk-tile" href="https://www.facebook.com/sharkmedia.eg/">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+      <span class="icn"><svg class="ico" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><clipPath id="sw2"><rect class="swr" x="-10" y="-3" width="5.6" height="30"/></clipPath></defs><g class="glyph"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 6.6h-1.7a2.9 2.9 0 0 0-2.9 2.9v8.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8.6 11.7h5.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></g><g class="shine" clip-path="url(#sw2)" opacity=".62"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 6.6h-1.7a2.9 2.9 0 0 0-2.9 2.9v8.1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8.6 11.7h5.3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></g></svg></span>
       <span>فيسبوك<small>صفحتنا</small></span>
     </a>
 
     <a data-rv class="lk lk-tile" href="https://www.instagram.com/sharkmedia.eg/">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.8.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.3-.2.7-.3 1.8-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.8.2.5.4.8.7 1.1.3.3.6.5 1.1.7.3.1.7.2 1.8.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.3.2-.7.3-1.8.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.8-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.3-.1-.7-.2-1.8-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.3-8.2a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+      <span class="icn"><svg class="ico" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><clipPath id="sw3"><rect class="swr" x="-10" y="-3" width="5.6" height="30"/></clipPath></defs><g class="glyph"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16.9" cy="7.1" r="1.05" fill="currentColor" stroke="none"/></g><g class="shine" clip-path="url(#sw3)" opacity=".62"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16.9" cy="7.1" r="1.05" fill="#fff" stroke="none"/></g></svg></span>
       <span>إنستجرام<small>أعمالنا اليومية</small></span>
     </a>
 
@@ -200,7 +239,7 @@
     </a>
 
     <a data-rv class="lk lk-tile" href="mailto:sharkmedia.eg@gmail.com">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.8 2L12 12.5 19.2 7H4.8zM20 9.3l-7.4 5.4a1 1 0 0 1-1.2 0L4 9.3V17h16V9.3z"/></svg>
+      <span class="icn"><svg class="ico" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><clipPath id="sw4"><rect class="swr" x="-10" y="-3" width="5.6" height="30"/></clipPath></defs><g class="glyph"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4.1 7.3 12 13.3l7.9-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="shine" clip-path="url(#sw4)" opacity=".62"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4.1 7.3 12 13.3l7.9-6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></span>
       <span>إيميل<small>ابعتلنا</small></span>
     </a>
   </nav>
@@ -273,8 +312,8 @@
 
   var BOTS = [
     { n: 'Shark',  c: '#4BABBB', tc: '#fff' },
-    { n: 'Video',  c: '#93CDD6', tc: '#030542' },
-    { n: 'Design', c: '#CCE6FF', tc: '#030542' },
+    { n: 'Video',  c: '#93CDD6', tc: '#0B1A24' },
+    { n: 'Design', c: '#EFF3F4', tc: '#0B1A24' },
     { n: 'Ads',    c: '#4BABBB', tc: '#fff' }
   ];
   function tagOf(el) {
@@ -398,7 +437,7 @@
           var fr = document.createElement('div');
           fr.className = 'lk-frame';
           fr.dataset.k = tagOf(el);
-          fr.style.setProperty('--fc', b.c === '#CCE6FF' ? '#66B3FF' : b.c);
+          fr.style.setProperty('--fc', b.c === '#EFF3F4' ? '#66B3FF' : b.c);
           var lb = document.createElement('span');
           fr.appendChild(lb);
           layer.appendChild(fr);
@@ -469,5 +508,40 @@
 })();
 </script>
 <script src="intro.js" defer></script>
-</body>
+
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var rects = [].slice.call(document.querySelectorAll('clipPath .swr'));
+  var CYCLE = 7500, DUR = 1200, STAG = 500, FROM = -10, TO = 26;
+  function place(ms){
+    for (var i = 0; i < rects.length; i++) {
+      var p = (ms % CYCLE) - i * STAG;
+      var x = (p < 0 || p > DUR) ? FROM : (FROM + (p / DUR) * (TO - FROM));
+      rects[i].setAttribute('x', x.toFixed(2));
+    }
+  }
+  if (rm.matches) { document.querySelectorAll('.icn .shine').forEach(function(e){ e.style.display='none'; }); return; }
+  var t0 = performance.now(), last = 0;
+  function frame(now){ if (now - last > 28) { last = now; place(now - t0); } requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  var MAX = 9;
+  function tilt(el, px, py){
+    var r = el.getBoundingClientRect();
+    var dx = Math.max(-1, Math.min(1, (px - (r.left + r.width/2)) / (r.width/2)));
+    var dy = Math.max(-1, Math.min(1, (py - (r.top + r.height/2)) / (r.height/2)));
+    el.style.transform = 'perspective(420px) rotateX(' + (-dy*MAX).toFixed(2) + 'deg) rotateY(' + (dx*MAX).toFixed(2) + 'deg)';
+  }
+  function rest(el){ el.style.transition='transform .5s cubic-bezier(.2,.9,.25,1.1)'; el.style.transform='perspective(420px) rotateX(0deg) rotateY(0deg)'; }
+  function active(el){ el.style.transition='transform .12s ease-out'; }
+  document.querySelectorAll('.lk-tile').forEach(function(tile){
+    var icn = tile.querySelector('.icn'); if (!icn) return;
+    tile.addEventListener('pointermove', function(e){ active(icn); tilt(icn, e.clientX, e.clientY); }, {passive:true});
+    tile.addEventListener('pointerdown', function(e){ active(icn); tilt(icn, e.clientX, e.clientY); }, {passive:true});
+    tile.addEventListener('pointerleave', function(){ rest(icn); }, {passive:true});
+    tile.addEventListener('pointerup', function(){ rest(icn); }, {passive:true});
+    tile.addEventListener('pointercancel', function(){ rest(icn); }, {passive:true});
+  });
+})();
+</script></body>
 </html>
