@@ -41,3 +41,26 @@
     tick();
   } catch (e) {}
 })();
+
+/* pricing card details */
+(function () {
+  var btns = document.querySelectorAll('.price-more');
+  if (!btns.length) return;
+  function panel(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+  function closeOthers(except) {
+    btns.forEach(function (b) {
+      if (b === except) return;
+      var p = panel(b); if (p) p.hidden = true;
+      b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = panel(b); if (!p) return;
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeOthers(b);
+      p.hidden = open;
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+})();
