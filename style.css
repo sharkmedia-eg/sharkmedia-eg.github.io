@@ -803,9 +803,10 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 }
 
 /* ---------- pricing card details ---------- */
-.price-more { position: absolute; top: 12px; inset-inline-start: 12px; width: 32px; height: 32px; display: grid; place-items: center;
+.price-more { position: absolute; top: 12px; left: 12px; right: auto; width: 32px; height: 32px; display: grid; place-items: center;
   padding: 0; border-radius: 999px; background: rgba(75, 171, 187, .10); border: 1px solid var(--line); color: var(--sky); cursor: pointer;
   transition: background .3s ease, border-color .3s ease, color .3s ease; }
+.price-more::after { content: ''; position: absolute; inset: -7px; border-radius: 999px; }
 .price-more:hover, .price-more:focus-visible { background: rgba(75, 171, 187, .20); border-color: rgba(147, 205, 214, .45); color: var(--white); }
 .price-more svg { width: 16px; height: 16px; display: block; transition: transform .3s ease; }
 .price-more[aria-expanded="true"] svg { transform: rotate(180deg); }
