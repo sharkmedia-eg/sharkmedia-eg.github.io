@@ -37,16 +37,16 @@
   .lk-wa {
     display: flex; align-items: center; gap: 14px; margin: 30px 0 0;
     padding: 13px 16px; border-radius: 18px;
-    background: linear-gradient(180deg, #0C8BFF 0%, var(--blue) 62%, #0074E8 100%);
-    color: var(--white); font-weight: 700; font-size: 16.5px; line-height: 1.35;
-    box-shadow: 0 10px 26px -14px rgba(0, 128, 255, .85);
+    background: linear-gradient(180deg, #56B0BF 0%, var(--blue) 62%, #2C81A0 100%);
+    color: #0B1A24; font-weight: 700; font-size: 16.5px; line-height: 1.35;
+    box-shadow: 0 10px 26px -14px rgba(75, 171, 187, .85);
     transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s;
   }
-  .lk-wa .lk-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,.18); color: var(--white); }
+  .lk-wa .lk-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(11,26,36,.16); color: #0B1A24; }
   .lk-wa .lk-ico svg { width: 21px; height: 21px; }
-  .lk-wa small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.82); }
-  .lk-wa .lk-arrow { width: 18px; height: 18px; margin-inline-start: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
-  .lk-wa:hover, .lk-wa:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0, 128, 255, .95); }
+  .lk-wa small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: rgba(11,26,36,.75); }
+  .lk-wa .lk-arrow { width: 18px; height: 18px; margin-inline-start: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+  .lk-wa:hover, .lk-wa:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(75, 171, 187, .95); }
 
   /* --- icon grid --- */
   .lk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 0; }
@@ -64,9 +64,9 @@
   .lk-tile small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--muted); transition: color .4s ease; }
   .lk-tile:hover, .lk-tile:focus-visible, .lk-tile.is-touched {
     background: rgba(16, 27, 114, .95);
-    border-color: rgba(0, 128, 255, .55);
+    border-color: rgba(75, 171, 187, .55);
     transform: translateY(-3px);
-    box-shadow: 0 14px 26px -18px rgba(0, 128, 255, .9);
+    box-shadow: 0 14px 26px -18px rgba(75, 171, 187, .9);
   }
   .lk-tile:hover svg.ico, .lk-tile:focus-visible svg.ico, .lk-tile.is-touched svg.ico { fill: var(--white); transform: scale(1.06); }
   .lk-tile:hover small, .lk-tile:focus-visible small, .lk-tile.is-touched small { color: var(--ice); }
@@ -76,18 +76,18 @@
   .lk-lane { position: relative; height: 92px; margin-top: 10px; overflow: hidden; }
   .lk-lane::before {
     content: ""; position: absolute; inset-inline: -20px; bottom: 22px; height: 1px;
-    background: linear-gradient(90deg, rgba(102,179,255,0) 0%, rgba(102,179,255,.28) 22%, rgba(102,179,255,.42) 50%, rgba(102,179,255,.28) 78%, rgba(102,179,255,0) 100%);
+    background: linear-gradient(90deg, rgba(147,205,214,0) 0%, rgba(147,205,214,.28) 22%, rgba(147,205,214,.42) 50%, rgba(147,205,214,.28) 78%, rgba(147,205,214,0) 100%);
   }
   .lk-lane::after {
     content: ""; position: absolute; inset-inline: 0; bottom: 22px; height: 46px;
-    background: radial-gradient(60% 100% at 50% 100%, rgba(0,128,255,.14) 0%, rgba(0,128,255,0) 70%);
+    background: radial-gradient(60% 100% at 50% 100%, rgba(75,171,187,.14) 0%, rgba(75,171,187,0) 70%);
     opacity: 0; transition: opacity .6s ease;
   }
   .lk-lane.is-swimming::after { opacity: 1; }
   .lk-shark {
     position: absolute; bottom: 16px; left: 0; width: 132px; height: auto;
     direction: ltr; opacity: 0; will-change: transform;
-    filter: drop-shadow(0 8px 20px rgba(0, 128, 255, .45));
+    filter: drop-shadow(0 8px 20px rgba(75, 171, 187, .45));
   }
   .lk-shark .bob { display: block; transform-origin: 50% 60%; }
   .lk-lane.is-swimming .lk-shark {
@@ -135,9 +135,9 @@
   .lk-bot { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform; }
   .lk-bot svg { display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
   .lk-bot em { position: absolute; top: 22px; left: 16px; font: 700 11px/1 "Montserrat", system-ui, sans-serif; font-style: normal; padding: 4px 8px; border-radius: 6px; white-space: nowrap; direction: ltr; }
-  .lk-frame { position: absolute; width: 0; height: 0; border: 1.5px dashed var(--fc, #0080FF); border-radius: 14px; background: rgba(0, 128, 255, .07); transition: width .85s cubic-bezier(.65,0,.25,1), height .85s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
-  .lk-frame span { position: absolute; top: -20px; left: 0; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #66B3FF); white-space: nowrap; direction: ltr; }
-  .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #030542; border: 1.5px solid var(--fc, #66B3FF); }
+  .lk-frame { position: absolute; width: 0; height: 0; border: 1.5px dashed var(--fc, #4BABBB); border-radius: 14px; background: rgba(75, 171, 187, .07); transition: width .85s cubic-bezier(.65,0,.25,1), height .85s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
+  .lk-frame span { position: absolute; top: -20px; left: 0; font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fc, #93CDD6); white-space: nowrap; direction: ltr; }
+  .lk-frame::before, .lk-frame::after { content: ""; position: absolute; width: 7px; height: 7px; background: #030542; border: 1.5px solid var(--fc, #93CDD6); }
   .lk-frame::before { top: -4px; left: -4px; }
   .lk-frame::after { bottom: -4px; right: -4px; }
   @media (prefers-reduced-motion: reduce) { .lk-bots { display: none; } }
@@ -205,8 +205,8 @@
   </nav>
 
   <div class="lk-lane" aria-hidden="true">
-    <svg class="lk-shark" viewBox="0 0 302.2 171.4" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lkSharkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CBCFF"/><stop offset=".55" stop-color="#1E96FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient></defs>
-      <g class="bob"><g transform="translate(-19,-25)"><path d="M 321.2,96.6 C 320.2,100.4 316.2,108 310.4,113 C 307.4,115.8 304.4,117.6 301.4,119.2 C 298,120.8 294.6,122.6 291.4,123.6 C 286,121.4 281,119.6 275,118.4 C 268,117 259,115.4 250,114.6 C 242,114.2 234,114 226,115.2 C 217,116.6 208,119.2 200,122.4 C 196,124 192.6,126 190,128.4 C 189.2,124 189.4,117 189.9,111.4 C 190.1,108.4 190.3,106.4 190.4,105.2 C 189.6,109 188,119 185.8,126.4 C 185,129 184.2,131.2 183.2,132.6 C 180.4,135 177.4,137.4 175,138.8 C 174.2,139.3 173.8,139.5 174.2,138.6 C 174.8,134 175.6,122 176.2,114.4 C 176.4,112.4 176.5,111.6 176.6,110.8 C 174.6,115.6 171.4,124 168.8,131.6 C 166.8,137.6 164.6,144.4 163.2,150 C 159,157.6 151.6,165.4 143.4,172.2 C 134.4,179.6 126,184.4 118,187.6 C 108,191.6 96,194.6 86.6,196.2 C 89,190 94,181.4 100,173.4 C 105.4,166 111,157.6 115.8,148.4 C 103,144 87,139.6 75,136.4 C 84.6,129 95.4,121 105.4,114.2 C 78,122.6 45,130.6 19,140.4 C 27,133 36,126.6 47,119.6 C 66,106.6 88,94.4 105,89.4 C 118,85.4 130,80.4 141.2,78.2 L 120.4,76.6 L 114.6,79.8 C 116.4,71.6 116.6,60 115.4,50 C 114,38 112,30 110,25 C 122,27.4 140,34.4 158,46 C 172,55 180.5,61 187,66.6 C 200,66.8 214,66.8 228,70 C 250,74 275,80 295,87 C 305,90.6 315,94 321.2,96.6 Z M 251.5,90.6 C 254.6,89.9 258.8,91 262.6,93.2 C 265.4,94.8 267.3,96.1 268.3,96.9 C 267,98.6 264,99.6 260.4,99.7 C 256.6,99.8 253.4,97.6 252.1,94.6 C 251.6,93.4 251.4,92 251.5,90.6 Z" fill="url(#lkSharkGrad)" fill-rule="evenodd"/> <path d="M 214,141 L 220,134.4 L 230,118 L 237.5,133.6 L 245,117.4 L 252.5,133.2 L 260,118.4 L 267.5,132.8 L 275,119.4 L 282,132.4 L 289,121 L 291.5,135.6 L 214,141.8 Z" fill="#0080FF"/> <path d="M 152.6,168.4 C 153.4,165 156.2,163.4 160.6,163.2 C 178,162.8 198,162.4 212,160.8 C 230,158.4 246,153.8 258,148.2 C 266,144.4 270.4,142.4 273.6,142.2 C 277.4,142 278.6,144.4 276.4,146.8 C 274.6,148.8 271.4,150.4 267.4,152.4 C 255,158.4 238,164.4 218,168.4 C 198,172.4 174,175.2 160,175.4 C 155,175.4 152.4,173.4 152.6,170.4 C 152.7,169.8 152.6,169 152.6,168.4 Z" fill="#0080FF"/> <path d="M 51.4,144 L 96,151.4 C 101.4,152.4 105.2,154.4 104.8,157.2 C 104.4,160 101.2,161.4 99.4,160.2 C 98.2,159.4 98.6,157.8 100.4,157.4 L 51.4,146.2 Z" fill="#0080FF"/></g></g>
+    <svg class="lk-shark" viewBox="0 0 302.2 171.4" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lkSharkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AED9E0"/><stop offset=".55" stop-color="#78C0CC"/><stop offset="1" stop-color="#4BABBB"/></linearGradient></defs>
+      <g class="bob"><g transform="translate(-19,-25)"><path d="M 321.2,96.6 C 320.2,100.4 316.2,108 310.4,113 C 307.4,115.8 304.4,117.6 301.4,119.2 C 298,120.8 294.6,122.6 291.4,123.6 C 286,121.4 281,119.6 275,118.4 C 268,117 259,115.4 250,114.6 C 242,114.2 234,114 226,115.2 C 217,116.6 208,119.2 200,122.4 C 196,124 192.6,126 190,128.4 C 189.2,124 189.4,117 189.9,111.4 C 190.1,108.4 190.3,106.4 190.4,105.2 C 189.6,109 188,119 185.8,126.4 C 185,129 184.2,131.2 183.2,132.6 C 180.4,135 177.4,137.4 175,138.8 C 174.2,139.3 173.8,139.5 174.2,138.6 C 174.8,134 175.6,122 176.2,114.4 C 176.4,112.4 176.5,111.6 176.6,110.8 C 174.6,115.6 171.4,124 168.8,131.6 C 166.8,137.6 164.6,144.4 163.2,150 C 159,157.6 151.6,165.4 143.4,172.2 C 134.4,179.6 126,184.4 118,187.6 C 108,191.6 96,194.6 86.6,196.2 C 89,190 94,181.4 100,173.4 C 105.4,166 111,157.6 115.8,148.4 C 103,144 87,139.6 75,136.4 C 84.6,129 95.4,121 105.4,114.2 C 78,122.6 45,130.6 19,140.4 C 27,133 36,126.6 47,119.6 C 66,106.6 88,94.4 105,89.4 C 118,85.4 130,80.4 141.2,78.2 L 120.4,76.6 L 114.6,79.8 C 116.4,71.6 116.6,60 115.4,50 C 114,38 112,30 110,25 C 122,27.4 140,34.4 158,46 C 172,55 180.5,61 187,66.6 C 200,66.8 214,66.8 228,70 C 250,74 275,80 295,87 C 305,90.6 315,94 321.2,96.6 Z M 251.5,90.6 C 254.6,89.9 258.8,91 262.6,93.2 C 265.4,94.8 267.3,96.1 268.3,96.9 C 267,98.6 264,99.6 260.4,99.7 C 256.6,99.8 253.4,97.6 252.1,94.6 C 251.6,93.4 251.4,92 251.5,90.6 Z" fill="url(#lkSharkGrad)" fill-rule="evenodd"/> <path d="M 214,141 L 220,134.4 L 230,118 L 237.5,133.6 L 245,117.4 L 252.5,133.2 L 260,118.4 L 267.5,132.8 L 275,119.4 L 282,132.4 L 289,121 L 291.5,135.6 L 214,141.8 Z" fill="#4BABBB"/> <path d="M 152.6,168.4 C 153.4,165 156.2,163.4 160.6,163.2 C 178,162.8 198,162.4 212,160.8 C 230,158.4 246,153.8 258,148.2 C 266,144.4 270.4,142.4 273.6,142.2 C 277.4,142 278.6,144.4 276.4,146.8 C 274.6,148.8 271.4,150.4 267.4,152.4 C 255,158.4 238,164.4 218,168.4 C 198,172.4 174,175.2 160,175.4 C 155,175.4 152.4,173.4 152.6,170.4 C 152.7,169.8 152.6,169 152.6,168.4 Z" fill="#4BABBB"/> <path d="M 51.4,144 L 96,151.4 C 101.4,152.4 105.2,154.4 104.8,157.2 C 104.4,160 101.2,161.4 99.4,160.2 C 98.2,159.4 98.6,157.8 100.4,157.4 L 51.4,146.2 Z" fill="#4BABBB"/></g></g>
     </svg>
   </div>
 
@@ -271,10 +271,10 @@
   function show(el, d) { setTimeout(function () { el.classList.add('is-in'); }, d); }
 
   var BOTS = [
-    { n: 'Shark',  c: '#0080FF', tc: '#fff' },
-    { n: 'Video',  c: '#66B3FF', tc: '#030542' },
+    { n: 'Shark',  c: '#4BABBB', tc: '#fff' },
+    { n: 'Video',  c: '#93CDD6', tc: '#030542' },
     { n: 'Design', c: '#CCE6FF', tc: '#030542' },
-    { n: 'Ads',    c: '#0080FF', tc: '#fff' }
+    { n: 'Ads',    c: '#4BABBB', tc: '#fff' }
   ];
   function tagOf(el) {
     if (el.classList.contains('lk-word')) return 'logo';
@@ -316,7 +316,7 @@
           var fr = document.createElement('div');
           fr.className = 'lk-frame';
           fr.dataset.k = tagOf(el);
-          fr.style.cssText = '--fc:' + (b.c === '#CCE6FF' ? '#66B3FF' : b.c) + ';left:' + r.left + 'px;top:' + r.top + 'px';
+          fr.style.cssText = '--fc:' + (b.c === '#CCE6FF' ? '#93CDD6' : b.c) + ';left:' + r.left + 'px;top:' + r.top + 'px';
           fr.innerHTML = '<span>' + tagOf(el) + ' ' + Math.round(r.width) + '\u00d7' + Math.round(r.height) + '</span>';
           layer.appendChild(fr);
           requestAnimationFrame(function () { fr.style.width = r.width + 'px'; fr.style.height = r.height + 'px'; });
