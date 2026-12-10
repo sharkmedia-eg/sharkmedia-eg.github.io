@@ -288,83 +288,9 @@
     </a>
   </div>
 </div>
+<script src="basket.js" defer></script>
 <script>
 (function () {
-  var WA = 'https://wa.me/201555033384';
-  var basket = document.getElementById('svcBasket');
-  var list = document.getElementById('svcList');
-  var countEl = document.getElementById('svcCount');
-  var sendEl = document.getElementById('svcSend');
-  var clearEl = document.getElementById('svcClear');
-  var btns = [].slice.call(document.querySelectorAll('.svc-add'));
-  if (!basket || !btns.length) return;
-  var picked = [];
-
-  function baseLabel(btn) {
-    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent.trim());
-    return btn.getAttribute('data-label');
-  }
-  function serviceName(btn) {
-    var card = btn.closest('.svc-card');
-    var h = card ? card.querySelector('h3') : null;
-    return h ? h.textContent.trim() : '';
-  }
-  function find(btn) {
-    for (var i = 0; i < picked.length; i++) { if (picked[i].btn === btn) return i; }
-    return -1;
-  }
-  function message() {
-    var lines = picked.map(function (p, i) { return (i + 1) + ') ' + p.name; });
-    var head = picked.length > 1 ? 'أهلاً شارك ميديا، عايز أطلب الخدمات دي:' : 'أهلاً شارك ميديا، عايز أطلب الخدمة دي:';
-    return head + '\n' + lines.join('\n') + '\nمن صفحة الخدمات على الموقع.';
-  }
-  function render() {
-    countEl.textContent = String(picked.length);
-    while (list.firstChild) { list.removeChild(list.firstChild); }
-    picked.forEach(function (p) {
-      var li = document.createElement('li');
-      li.className = 'basket-chip';
-      var span = document.createElement('span');
-      span.textContent = p.name;
-      var x = document.createElement('button');
-      x.type = 'button';
-      x.setAttribute('aria-label', 'شيل ' + p.name);
-      x.textContent = '\u00d7';
-      x.addEventListener('click', function () { toggle(p.btn, false); });
-      li.appendChild(span);
-      li.appendChild(x);
-      list.appendChild(li);
-    });
-    if (picked.length) {
-      sendEl.setAttribute('href', WA + '?text=' + encodeURIComponent(message()));
-      basket.classList.add('is-open');
-      document.body.classList.add('has-basket');
-    } else {
-      sendEl.setAttribute('href', WA);
-      basket.classList.remove('is-open');
-      document.body.classList.remove('has-basket');
-    }
-  }
-  function toggle(btn, on) {
-    var i = find(btn);
-    if (typeof on !== 'boolean') { on = i < 0; }
-    if (on && i < 0) { picked.push({ name: serviceName(btn), btn: btn }); }
-    if (!on && i >= 0) { picked.splice(i, 1); }
-    var now = find(btn) >= 0;
-    btn.setAttribute('aria-pressed', now ? 'true' : 'false');
-    btn.textContent = now ? 'تمت الإضافة' : baseLabel(btn);
-    render();
-  }
-  btns.forEach(function (btn) {
-    baseLabel(btn);
-    btn.addEventListener('click', function () { toggle(btn); });
-  });
-  clearEl.addEventListener('click', function () {
-    picked.slice().forEach(function (p) { toggle(p.btn, false); });
-    if (btns[0]) { btns[0].focus({ preventScroll: true }); }
-  });
-  render();
-
   var more = [].slice.call(document.querySelectorAll('.price-more'));
   more.forEach(function (btn) {
     btn.addEventListener('click', function () {
