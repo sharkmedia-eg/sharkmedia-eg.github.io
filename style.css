@@ -51,7 +51,7 @@ body::before {
   50%  { transform: translate3d(7vw, 11vh, 0); }
   100% { transform: translate3d(0, 0, 0); }
 }
-body::before { translate: 0 var(--d1); }
+body::before { translate: var(--x1, 0px) var(--d1); }
 /* suspended particles: the middle depth */
 body::after {
   content: ""; position: fixed; inset: -10% 0; z-index: -1; pointer-events: none;
@@ -60,7 +60,7 @@ body::after {
     radial-gradient(circle, rgba(147,205,214,.10) 1.5px, rgba(147,205,214,0) 2.5px);
   background-size: 46px 46px, 92px 92px;
   background-position: 0 0, 23px 31px;
-  translate: 0 var(--d2);
+  translate: var(--x2, 0px) var(--d2);
   animation: sea-particles 90s linear infinite;
   will-change: transform, translate;
 }
@@ -72,7 +72,7 @@ body::after {
 html::before {
   content: ""; position: fixed; inset: -8% 0; z-index: -1; pointer-events: none;
   background: radial-gradient(120% 68% at 50% 106%, rgba(32,101,132,.20) 0%, rgba(32,101,132,0) 62%);
-  translate: 0 var(--d3);
+  translate: var(--x3, 0px) var(--d3);
   will-change: translate;
 }
 @media (prefers-reduced-motion: reduce) {
