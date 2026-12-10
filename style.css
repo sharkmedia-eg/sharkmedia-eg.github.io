@@ -283,7 +283,7 @@ form.wa textarea { min-height: 120px; resize: vertical; }
 
 /* services grid cards */
 .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.svc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+.svc-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .svc-card .service-icon { width: 74px; height: 74px; border-radius: 20px; }
 .svc-card .service-icon img { width: 50px; height: 50px; }
 .svc-card h3 { margin: 4px 0 0; font-size: 21px; font-weight: 800; color: #fff; }
@@ -813,6 +813,12 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-detail { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.85; }
 .price-detail[hidden] { display: none; }
 .price-detail p { margin: 0; }
+.price-line { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.price-line s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(195, 212, 222, 0.75); }
+.price-detail ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.price-detail li { position: relative; padding-inline-start: 16px; }
+.price-detail li::before { content: ''; position: absolute; inset-inline-start: 0; top: 10px; width: 6px; height: 6px; border-radius: 999px; background: var(--sky); opacity: .85; }
+.price-detail .pd-note { margin-top: 10px; color: var(--white); opacity: .92; }
 
 /* services basket: pick services, send them in one WhatsApp message */
 button.btn { font: inherit; cursor: pointer; }
