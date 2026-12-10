@@ -10,7 +10,7 @@
 /* SHARK MEDIA — dark layout modelled on the reference site, in brand blues */
 :root {
   --navy: #0B1A24;
-  --navy-2: #061050;
+  --navy-2: #0E2433;
   --card: #12293A;
   --card-2: #17334A;
   --blue: #4BABBB;
@@ -189,7 +189,7 @@ a { color: inherit; text-decoration: none; }
 .pillar h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--white); }
 .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
 .why-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.why-stat { background: var(--navy-2); border-radius: 14px; padding: 18px 12px; text-align: center; }
+.why-stat { background: var(--card-2); border-radius: 14px; padding: 18px 12px; text-align: center; }
 
 /* logos strip */
 .logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
@@ -351,7 +351,7 @@ bdi { unicode-bidi: isolate; }
   -webkit-mask-image: linear-gradient(to left, #000 84%, rgba(0,0,0,0));
   mask-image: linear-gradient(to left, #000 84%, rgba(0,0,0,0)); }
 .ribbon.rb { width: 66%; margin-left: -6%; margin-right: auto; margin-top: 58px;
-  background: #081560; transform: rotate(2.6deg);
+  background: #12344A; transform: rotate(2.6deg);
   -webkit-mask-image: linear-gradient(to right, #000 84%, rgba(0,0,0,0));
   mask-image: linear-gradient(to right, #000 84%, rgba(0,0,0,0)); }
 .ribbon.rc { width: 112%; margin-left: -6%; margin-right: -6%; margin-top: 58px; background: #1B3A52; }
@@ -681,7 +681,7 @@ bdi { unicode-bidi: isolate; }
 /* ---------- v16: type behind the figure, figure in front, rising from the bottom ---------- */
 .bleed-top { position: relative; min-height: 100svh; overflow: hidden; background: #0B1A24; }
 .bleed-top::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(92% 66% at 50% 64%, #16323F 0%, #060a48 48%, #0B1A24 100%);
+  background: radial-gradient(92% 66% at 50% 64%, #16323F 0%, #10293A 48%, #0B1A24 100%);
   animation: sea-drift 48s ease-in-out infinite; will-change: transform; }
 .bleed-top .hero { position: relative; z-index: 1; background: none; min-height: 100svh; padding: 116px 0 26px; }
 .bleed-top .hero .wrap { position: relative; z-index: 1; }
@@ -781,7 +781,7 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .price-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .price-card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
-.price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; }
+.price-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; }
 .price-card.is-pack { border-color: rgba(147, 205, 214, 0.3); background: linear-gradient(180deg, rgba(75, 171, 187, 0.10), rgba(75, 171, 187, 0) 62%), var(--card); }
 .price-name { margin: 0; font-size: 17px; font-weight: 700; color: var(--white); }
 .price-value { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-family: "Minasans", "Montserrat", sans-serif; font-size: 30px; font-weight: 800; color: var(--white); line-height: 1.2; }
@@ -801,3 +801,14 @@ html.intro-on, html.intro-on body { overflow: hidden; }
   .price-foot { flex-direction: column; align-items: stretch; }
   .price-foot .btn { width: 100%; }
 }
+
+/* ---------- pricing card details ---------- */
+.price-more { position: absolute; top: 12px; inset-inline-start: 12px; width: 32px; height: 32px; display: grid; place-items: center;
+  padding: 0; border-radius: 999px; background: rgba(75, 171, 187, .10); border: 1px solid var(--line); color: var(--sky); cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease; }
+.price-more:hover, .price-more:focus-visible { background: rgba(75, 171, 187, .20); border-color: rgba(147, 205, 214, .45); color: var(--white); }
+.price-more svg { width: 16px; height: 16px; display: block; transition: transform .3s ease; }
+.price-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.price-detail { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.85; }
+.price-detail[hidden] { display: none; }
+.price-detail p { margin: 0; }
