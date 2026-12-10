@@ -21,24 +21,45 @@
 })();
 
 
-/* sea depth: the ground layers move at different rates while the page scrolls */
+/* the sea moves: the ground drifts like water while the page scrolls */
 (function () {
   try {
     var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (rm.matches) return;
-    var root = document.documentElement, raf = 0, last = -1;
-    function tick() {
-      raf = 0;
-      var y = window.pageYOffset || root.scrollTop || 0;
-      if (y === last) return;
-      last = y;
-      root.style.setProperty('--d1', (-y * 0.05).toFixed(1) + 'px');
-      root.style.setProperty('--d2', (-(y * 0.14) % 46).toFixed(1) + 'px');
-      root.style.setProperty('--d3', (-Math.min(y * 0.32, 260)).toFixed(1) + 'px');
+    var root = document.documentElement;
+    var keys = ['x1', 'y1', 'x2', 'y2', 'x3', 'y3'];
+    var cur = { x1: 0, y1: 0, x2: 0, y2: 0, x3: 0, y3: 0 };
+    var raf = 0;
+    function want(y) {
+      return {
+        x1: Math.sin(y / 820) * 26,
+        y1: -y * 0.05 + Math.sin(y / 900) * 7,
+        x2: Math.sin(y / 640 + 1.15) * 34,
+        y2: -((y * 0.14) % 46),
+        x3: Math.sin(y / 560 + 2.2) * 16,
+        y3: -Math.min(y * 0.32, 260) + Math.sin(y / 700 + 0.6) * 9
+      };
     }
-    function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    tick();
+    function frame() {
+      var y = window.pageYOffset || root.scrollTop || 0;
+      var t = want(y), moving = false;
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], d = t[k] - cur[k];
+        if (Math.abs(d) > 0.12) { moving = true; }
+        cur[k] += d * 0.085;
+      }
+      root.style.setProperty('--x1', cur.x1.toFixed(1) + 'px');
+      root.style.setProperty('--d1', cur.y1.toFixed(1) + 'px');
+      root.style.setProperty('--x2', cur.x2.toFixed(1) + 'px');
+      root.style.setProperty('--d2', cur.y2.toFixed(1) + 'px');
+      root.style.setProperty('--x3', cur.x3.toFixed(1) + 'px');
+      root.style.setProperty('--d3', cur.y3.toFixed(1) + 'px');
+      raf = moving ? requestAnimationFrame(frame) : 0;
+    }
+    function kick() { if (!raf) { raf = requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick, { passive: true });
+    kick();
   } catch (e) {}
 })();
 
