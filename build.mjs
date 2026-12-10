@@ -24,16 +24,22 @@ for (const f of readdirSync(join(root, 'content'))) {
 }
 
 const problems = [];
+const soft = [];
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
   const out = tpl.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => {
     if (key === 'base_url') return cfg.base_url;
     if (Object.prototype.hasOwnProperty.call(data, key)) return esc(data[key]);
+    // حقول اللينكات اختيارية: اللوحة بتحذف الحقل الفاضي، فبنعامله كـ فاضي بدل ما البيلد يقف.
+    if (key.startsWith('links.')) { soft.push(`${page}: {{${key}}}`); return ''; }
     problems.push(`${page}: لا توجد قيمة لـ {{${key}}}`);
     return m;
   });
   writeFileSync(join(root, page), out);
+}
+if (soft.length) {
+  console.warn('حقول لينكات فاضية (اتعاملت كـ فاضي):\n' + [...new Set(soft)].join('\n'));
 }
 if (problems.length) {
   console.error('قيم ناقصة:\n' + problems.slice(0, 40).join('\n'));
