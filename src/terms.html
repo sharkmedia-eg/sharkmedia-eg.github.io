@@ -24,6 +24,7 @@
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="pillbar">
   <div class="pill">
+    <a class="pill-back" href="index.html" data-back aria-label="رجوع" title="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="pill-mark" href="index.html" aria-label="شارك ميديا"><img src="img/shark-mark-white.svg" alt="" width="30" height="17"></a>
     <nav class="pill-links" aria-label="القائمة الرئيسية"><a href="index.html">{{shared.nav_home}}</a><a href="services.html">{{shared.foot_services}}</a><a href="about.html">{{shared.nav_about}}</a><a href="work.html">{{shared.nav_work}}</a><a href="contact.html">{{shared.foot_contact}}</a></nav>
     <a class="pill-cta" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a>
@@ -145,6 +146,17 @@
 })();
 </script>
 <script src="splash-combo.js"></script>
+<script>
+(function(){
+  var back = document.querySelector('[data-back]');
+  if (!back) return;
+  back.addEventListener('click', function (e) {
+    var ref = document.referrer, same = false;
+    try { same = !!ref && new URL(ref).origin === location.origin; } catch (err) {}
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+})();
+</script>
 </body>
 
 </html>
