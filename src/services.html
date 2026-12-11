@@ -93,17 +93,21 @@
     <article class="svc-card">
       <div class="service-icon"><img src="img/web.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
       <h3>{{shared.svc_web}}</h3>
-      <p>{{prices.byId.web-price.line}}</p>
-      <p class="price-line">{{prices.byId.web-price.price}} {{prices.byId.web-price.currency}} · {{prices.byId.web-price.old_label}} <s>{{prices.byId.web-price.old_price}}</s> {{prices.byId.web-price.old_currency}}</p>
+      {{#if prices.byId.web-price.line}}<p>{{prices.byId.web-price.line}}</p>{{/if}}
+      {{#if prices.byId.web-price.price}}
+      <p class="price-line">{{prices.byId.web-price.price}} {{prices.byId.web-price.currency}}{{#if prices.byId.web-price.old_price}} · {{prices.byId.web-price.old_label}} <s>{{prices.byId.web-price.old_price}}</s> {{prices.byId.web-price.old_currency}}{{/if}}</p>
+      {{/if}}
       <button class="btn btn-line btn-sm svc-add" type="button" aria-pressed="false">{{services_s2.svc-card7.btn}}</button>
       <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-web">
         <span class="sr-only">تفاصيل الخدمة</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
+      {{#if prices.byId.web-price}}
       <div class="price-detail" id="pd-web" hidden>
-        <ul>{{#each prices.byId.web-price.bullets}}<li>{{text}}</li>{{/each}}</ul>
-        <p class="pd-note">{{prices.byId.web-price.note}}</p>
+        {{#if prices.byId.web-price.bullets}}<ul>{{#each prices.byId.web-price.bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}
+        {{#if prices.byId.web-price.note}}<p class="pd-note">{{prices.byId.web-price.note}}</p>{{/if}}
       </div>
+      {{/if}}
     </article>
     </div>
     </div>

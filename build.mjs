@@ -28,18 +28,41 @@ for (const f of readdirSync(join(root, 'content'))) {
 
 // كروت الأسعار: بنعرّض كل كارت باسم معرّفه الثابت كمان (prices.byId.reel.price)
 // علشان صفحة الخدمات تقرا نفس النص من غير تكرار.
+const problems = [];
+
+// الحقول الاختيارية: لو اللوحة شالت الحقل وهو فاضي، بنعامله كـ فاضي بدل ما البيلد يقف.
+const OPTIONAL_CARD_FIELDS = ['currency', 'unit', 'old_label', 'old_price', 'old_currency', 'line', 'detail', 'note'];
+
 // الباكات بتتعلّم لوحدها (مش حقل في اللوحة)
 for (const card of data['prices.packs'] || []) card.is_pack = true;
 
 if (Array.isArray(data['prices.single']) || Array.isArray(data['prices.packs'])) {
   const cards = [].concat(data['prices.single'] || [], data['prices.packs'] || []);
-  for (const card of cards) {
-    if (!card || !card.id) continue;
-    for (const [k, v] of Object.entries(card)) {
-      data[`prices.byId.${card.id}.${k}`] = v;
+  const seen = new Set();
+  cards.forEach((card, i) => {
+    if (!card || typeof card !== 'object') { problems.push(`كارت سعر رقم ${i + 1} مش مظبوط`); return; }
+    for (const k of OPTIONAL_CARD_FIELDS) {
+      if (card[k] === undefined || card[k] === null) card[k] = '';
     }
-    data[`prices.byId.${card.id}.is_number`] = isNumber(card.price);
-  }
+    if (!Array.isArray(card.bullets)) card.bullets = [];
+    const id = String(card.id == null ? '' : card.id).trim();
+    card.id = id;
+    const name = String(card.name == null ? '' : card.name).trim();
+    if (!id) problems.push(`كارت "${name || 'من غير اسم'}" من غير معرّف ثابت`);
+    else {
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) problems.push(`معرّف الكارت "${id}" لازم حروف إنجليزي صغيرة وأرقام وشرطة بس`);
+      if (seen.has(id)) problems.push(`معرّف الكارت "${id}" مكرر — كل كارت لازم معرّف مختلف`);
+      seen.add(id);
+    }
+    if (!name) problems.push(`الكارت "${id || i + 1}" من غير اسم خدمة`);
+    if (!String(card.price == null ? '' : card.price).trim()) problems.push(`الكارت "${name || id}" من غير سعر`);
+    if (!id) return;
+    data[`prices.byId.${id}`] = true;
+    for (const [k, v] of Object.entries(card)) {
+      data[`prices.byId.${id}.${k}`] = v;
+    }
+    data[`prices.byId.${id}.is_number`] = isNumber(card.price);
+  });
 }
 
 function isNumber(v) {
@@ -158,7 +181,6 @@ function render(tpl, scopes, page, problems) {
   return out;
 }
 
-const problems = [];
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
