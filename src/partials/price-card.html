@@ -1,0 +1,27 @@
+        <article class="price-card{{#if is_pack}} is-pack{{/if}}" data-item-id="{{id}}">
+          <h4 class="price-name">{{name}}</h4>
+          {{#if is_number}}
+          <p class="price-value"><bdi dir="ltr">{{price}}</bdi><span class="price-cur">{{currency}}</span>{{#if unit}}<span class="price-suffix">{{unit}}</span>{{/if}}</p>
+          {{/if}}
+          {{#unless is_number}}
+          <p class="price-value is-text">{{price}}{{#if unit}}<span class="price-suffix">{{unit}}</span>{{/if}}</p>
+          {{/unless}}
+          {{#if old_price}}
+          <p class="price-was">{{old_label}} <s><bdi dir="ltr">{{old_price}}</bdi></s> <span class="cur-sm">{{old_currency}}</span></p>
+          {{/if}}
+          {{#if line}}
+          <p class="price-line">{{line}}</p>
+          {{/if}}
+          <button class="price-add" type="button" aria-pressed="false">
+            <span class="sr-only">ضيف للطلب</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-{{id}}">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-{{id}}" hidden>{{#if detail}}<p>{{detail}}</p>{{/if}}{{#if bullets}}<ul>{{#each bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}{{#if note}}<p class="pd-note">{{note}}</p>{{/if}}</div>
+        </article>
