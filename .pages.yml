@@ -610,6 +610,18 @@ content:
                 - name: "note"
                   label: "ملاحظة تحت النقاط — اختياري"
                   type: text
+                - name: "work_label"
+                  label: "مثال شغل: الكلمة اللي قبل اللينك (شغلنا)"
+                  type: string
+                - name: "work_text"
+                  label: "مثال شغل: نص اللينك"
+                  type: string
+                - name: "work_url"
+                  label: "مثال شغل: اللينك (فاضي = مفيش سطر شغل)"
+                  type: string
+                - name: "work_domain"
+                  label: "مثال شغل: الدومين اللي يظهر تحت اللينك"
+                  type: string
             - name: "group2_title"
               label: "عنوان المجموعة التانية (باقات شهرية)"
               type: string
@@ -661,6 +673,18 @@ content:
                 - name: "note"
                   label: "ملاحظة تحت النقاط — اختياري"
                   type: text
+                - name: "work_label"
+                  label: "مثال شغل: الكلمة اللي قبل اللينك (شغلنا)"
+                  type: string
+                - name: "work_text"
+                  label: "مثال شغل: نص اللينك"
+                  type: string
+                - name: "work_url"
+                  label: "مثال شغل: اللينك (فاضي = مفيش سطر شغل)"
+                  type: string
+                - name: "work_domain"
+                  label: "مثال شغل: الدومين اللي يظهر تحت اللينك"
+                  type: string
             - name: "note"
               label: "سطر تحت الأسعار"
               type: string

@@ -23,5 +23,5 @@
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-{{id}}" hidden>{{#if detail}}<p>{{detail}}</p>{{/if}}{{#if bullets}}<ul>{{#each bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}{{#if note}}<p class="pd-note">{{note}}</p>{{/if}}</div>
+          <div class="price-detail" id="pd-{{id}}" hidden>{{#if work_url}}<p class="pd-work"><span>{{work_label}}</span><a href="{{work_url}}" target="_blank" rel="noopener">{{work_text}}{{#if work_domain}}<span class="pd-work-url" dir="ltr">{{work_domain}}</span>{{/if}}</a></p>{{/if}}{{#if detail}}<p>{{detail}}</p>{{/if}}{{#if bullets}}<ul>{{#each bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}{{#if note}}<p class="pd-note">{{note}}</p>{{/if}}</div>
         </article>
