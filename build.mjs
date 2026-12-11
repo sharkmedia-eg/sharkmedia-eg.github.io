@@ -31,7 +31,7 @@ for (const f of readdirSync(join(root, 'content'))) {
 const problems = [];
 
 // الحقول الاختيارية: لو اللوحة شالت الحقل وهو فاضي، بنعامله كـ فاضي بدل ما البيلد يقف.
-const OPTIONAL_CARD_FIELDS = ['currency', 'unit', 'old_label', 'old_price', 'old_currency', 'line', 'detail', 'note'];
+const OPTIONAL_CARD_FIELDS = ['currency', 'unit', 'old_label', 'old_price', 'old_currency', 'line', 'detail', 'note', 'work_label', 'work_text', 'work_url', 'work_domain'];
 
 // الباكات بتتعلّم لوحدها (مش حقل في اللوحة)
 for (const card of data['prices.packs'] || []) card.is_pack = true;
