@@ -291,6 +291,11 @@
 <script>
 (function () {
   var more = [].slice.call(document.querySelectorAll('.price-more'));
+  [].slice.call(document.querySelectorAll('.faq summary')).forEach(function (s) {
+    s.addEventListener('click', function () {
+      s.classList.remove('is-nudge'); void s.offsetWidth; s.classList.add('is-nudge');
+    });
+  });
   more.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
