@@ -901,3 +901,34 @@ button.btn { font: inherit; cursor: pointer; }
 body.has-basket { padding-bottom: 190px; }
 body.has-basket .wa-float { display: none; }
 @media (prefers-reduced-motion: reduce) { .basket { transition: none; } .basket.is-open { transition: none; } }
+
+/* pv-lift-marker */
+/* card lift: hover grow + open-focus grow (apply to style.css on approval) */
+.price-card { transition: transform .34s cubic-bezier(.22,.72,.2,1), box-shadow .34s ease, border-color .34s ease; }
+@media (hover: hover) {
+  .price-card:hover { transform: scale(1.085); box-shadow: 0 26px 56px rgba(0,0,0,.55), 0 0 0 1px rgba(147,205,214,.34); z-index: 3; }
+}
+/* grow only where there is a real pointer; touch devices use the open state below */
+@media (hover: none) { .price-card:has(.price-more[aria-expanded="true"]) { transform: scale(1.03); box-shadow: 0 26px 56px rgba(0,0,0,.55), 0 0 0 1px rgba(147,205,214,.34); z-index: 3; } }
+@media (prefers-reduced-motion: reduce) {
+  .price-card { transition: none; }
+  .price-card:hover, .price-card:has(.price-more[aria-expanded="true"]) { transform: none; box-shadow: 0 18px 40px rgba(0,0,0,.45); border-color: rgba(147,205,214,.5); }
+}
+/* five-pack grid: 3 across + 2 centred */
+.price-grid.packs-5 { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.price-grid.packs-5 > .price-card { grid-column: span 2; }
+.price-grid.packs-5 > .price-card:nth-child(4) { grid-column: 2 / span 2; }
+.price-grid.packs-5 > .price-card:nth-child(5) { grid-column: 4 / span 2; }
+@media (max-width: 720px) { .price-grid.packs-5 { grid-template-columns: 1fr; }
+  .price-grid.packs-5 > .price-card, .price-grid.packs-5 > .price-card:nth-child(4), .price-grid.packs-5 > .price-card:nth-child(5) { grid-column: auto; } }
+
+/* arrow nudge on click */
+@keyframes pm-nudge {
+  0% { transform: translateX(0) rotate(0deg); }
+  22% { transform: translateX(-3px) rotate(-5deg); }
+  48% { transform: translateX(3px) rotate(5deg); }
+  72% { transform: translateX(-2px) rotate(-3deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+.price-more.is-nudge { animation: pm-nudge .36s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .price-more.is-nudge { animation: none; } }

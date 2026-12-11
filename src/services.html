@@ -298,6 +298,7 @@
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       panel.hidden = open;
+      btn.classList.remove('is-nudge'); void btn.offsetWidth; btn.classList.add('is-nudge');
     });
   });
 })();

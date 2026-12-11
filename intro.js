@@ -74,6 +74,7 @@
       var open = b.getAttribute('aria-expanded') === 'true';
       p.hidden = open;
       b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      b.classList.remove('is-nudge'); void b.offsetWidth; b.classList.add('is-nudge');
     });
   });
 })();
