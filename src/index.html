@@ -147,179 +147,30 @@
       <p class="kicker">{{prices.kicker}}</p>
       <h2>{{prices.h2}}</h2>
       <p>{{prices.p}}</p>
-      <p class="price-offer"><span class="offer-dot"></span>{{prices.price-offer}}</p>
+      <p class="price-offer"><span class="offer-dot"></span>{{prices.offer}}</p>
     </div>
 
     <div class="price-group">
-      <h3 class="price-group-title"><span>{{prices.price-group1.span}}</span></h3>
+      <h3 class="price-group-title"><span>{{prices.group1_title}}</span></h3>
       <div class="price-grid cols-3">
-        <article class="price-card">
-          <h4 class="price-name">{{prices.price-card1.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card1.bdi}}</bdi><span class="price-cur">{{prices.price-card1.price-cur}}</span></p>
-          <p class="price-was">{{prices.price-card1.price-was}}<s><bdi dir="ltr">{{prices.price-card1.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card1.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-reel">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-reel" hidden><p>ساعة تصوير تقريبًا ومونتاج. ده حد أدنى لشغل صغير، مش سعر يوم.</p></div>
-        </article>
-        <article class="price-card">
-          <h4 class="price-name">{{prices.price-card2.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card2.bdi}}</bdi><span class="price-cur">{{prices.price-card2.price-cur}}</span></p>
-          <p class="price-was">{{prices.price-card2.price-was}}<s><bdi dir="ltr">{{prices.price-card2.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card2.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-day">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-day" hidden><p>اليوم 8 ساعات، والعميل بياخد اللي اتصوّر فيه. مفيش عدد فيديوهات محدد، ومفيش مونتاج في السعر ده.</p></div>
-        </article>
-        <article class="price-card">
-          <h4 class="price-name">{{prices.price-card3.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card3.bdi}}</bdi><span class="price-cur">{{prices.price-card3.price-cur}}</span></p>
-          <p class="price-was">{{prices.price-card3.price-was}}<s><bdi dir="ltr">{{prices.price-card3.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card3.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-edit">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-edit" hidden><p>250 للريل، من غير حد أقصى للعدد. على مادة التصوير أو على مادة العميل.</p></div>
-        </article>
-        <article class="price-card">
-          <h4 class="price-name">{{prices.price-card4.price-name}}</h4>
-          <p class="price-value is-text">{{prices.price-card4.price-value}}<span class="price-suffix">{{prices.price-card4.price-suffix}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-long">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-long" hidden><p>بيتسعّر لوحده: يوم تصوير زايد مونتاج أطول. مش داخل في أي سعر فوق.</p></div>
-        </article>
-                <article class="price-card">
-          <h4 class="price-name">{{prices.price-web.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-web.bdi}}</bdi><span class="price-cur">{{prices.price-web.price-cur}}</span></p>
-          <p class="price-was">{{prices.price-web.price-was}}<s><bdi dir="ltr">{{prices.price-web.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-web.cur-sm}}</span></p>
-          <p class="price-line">{{prices.price-web.p}}</p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-web-price">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-web-price" hidden>
-            <ul><li>{{prices.price-web.li1}}</li><li>{{prices.price-web.li2}}</li><li>{{prices.price-web.li3}}</li><li>{{prices.price-web.li4}}</li><li>{{prices.price-web.li5}}</li></ul>
-            <p class="pd-note">{{prices.price-web.note}}</p>
-          </div>
-        </article>
-<article class="price-card">
-          <h4 class="price-name">{{shared.svc_buying}}</h4>
-          <p class="price-value is-text">{{prices.price-card5.price-value}}</p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-media">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-media" hidden><p>نسبة من ميزانية الإعلان، بنتفق عليها قبل ما نبدأ. مفيش رقم ثابت ومفيش نسبة معلنة، وميزانية الإعلان نفسها بتتدفع لميتا من حسابك انت.</p></div>
-        </article>
+{{#each prices.single}}
+{{> price-card}}
+{{/each}}
       </div>
     </div>
 
     <div class="price-group">
-      <h3 class="price-group-title"><span>{{prices.price-group2.span}}</span></h3>
+      <h3 class="price-group-title"><span>{{prices.group2_title}}</span></h3>
       <div class="price-grid cols-3">
-        <article class="price-card is-pack">
-          <h4 class="price-name">{{prices.price-card6.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card6.bdi}}</bdi><span class="price-cur">{{prices.price-card6.price-cur}}</span><span class="price-suffix">{{prices.price-card6.price-suffix}}</span></p>
-          <p class="price-was">{{prices.price-card6.price-was}}<s><bdi dir="ltr">{{prices.price-card6.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card6.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-content">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-content" hidden><p>8 تصاميم، 4 ريلز مونتاج على مادة العميل من غير تصوير، جدول نشر، والرد على الرسايل. للعميل اللي عنده مادة يصوّرها بنفسه.</p></div>
-        </article>
-        <article class="price-card is-pack">
-          <h4 class="price-name">{{prices.price-card7.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card7.bdi}}</bdi><span class="price-cur">{{prices.price-card7.price-cur}}</span><span class="price-suffix">{{prices.price-card7.price-suffix}}</span></p>
-          <p class="price-was">{{prices.price-card7.price-was}}<s><bdi dir="ltr">{{prices.price-card7.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card7.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-growth">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-growth" hidden><p>12 تصميم، 8 ريلز من يوم تصوير ومونتاجهم، إدارة الرسايل، وإدارة الإعلانات.</p></div>
-        </article>
-        <article class="price-card is-pack">
-          <h4 class="price-name">{{prices.price-card8.price-name}}</h4>
-          <p class="price-value"><bdi dir="ltr">{{prices.price-card8.bdi}}</bdi><span class="price-cur">{{prices.price-card8.price-cur}}</span><span class="price-suffix">{{prices.price-card8.price-suffix}}</span></p>
-          <p class="price-was">{{prices.price-card8.price-was}}<s><bdi dir="ltr">{{prices.price-card8.bdi_2}}</bdi></s> <span class="cur-sm">{{prices.price-card8.cur-sm}}</span></p>
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-partner">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-partner" hidden><p>زي النمو، ومعاها 12 ريلز من يومين تصوير وتقرير كل أسبوع وسكريبت لكل فيديو. لعميل واحد كبير أو مطعم شغال بإعلانات.</p></div>
-        </article>
+{{#each prices.packs}}
+{{> price-card}}
+{{/each}}
       </div>
     </div>
 
     <div class="price-foot">
-      <p class="price-note">{{prices.price-foot1.price-note}}</p>
-      <a class="btn btn-white" href="https://wa.me/201555033384">{{prices.price-foot1.btn}}</a>
+      <p class="price-note">{{prices.note}}</p>
+      <a class="btn btn-white" href="https://wa.me/201555033384">{{prices.btn}}</a>
     </div>
   </div>
 </section>
