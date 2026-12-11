@@ -581,6 +581,12 @@ content:
                 - name: "currency"
                   label: "العملة (ج.م) — سيبها فاضية لو السعر نص"
                   type: string
+                - name: "price_lead"
+                  label: "لو السعر نص: الجزء اللي بيلمع (مثال: 20%) — اختياري"
+                  type: string
+                - name: "price_tail"
+                  label: "لو السعر نص: باقي السطر بعد الجزء اللامع — اختياري"
+                  type: string
                 - name: "unit"
                   label: "كلمة بعد السعر (في الشهر / حسب الطول) — اختياري"
                   type: string

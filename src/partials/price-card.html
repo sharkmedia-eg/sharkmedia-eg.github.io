@@ -4,7 +4,7 @@
           <p class="price-value"><bdi dir="ltr">{{price}}</bdi><span class="price-cur">{{currency}}</span>{{#if unit}}<span class="price-suffix">{{unit}}</span>{{/if}}</p>
           {{/if}}
           {{#unless is_number}}
-          <p class="price-value is-text">{{price}}{{#if unit}}<span class="price-suffix">{{unit}}</span>{{/if}}</p>
+          <p class="price-value is-text">{{#if price_lead}}<bdi dir="ltr">{{price_lead}}</bdi> {{price_tail}}{{/if}}{{#unless price_lead}}{{price}}{{/unless}}{{#if unit}}<span class="price-suffix">{{unit}}</span>{{/if}}</p>
           {{/unless}}
           {{#if old_price}}
           <p class="price-was">{{old_label}} <s><bdi dir="ltr">{{old_price}}</bdi></s> <span class="cur-sm">{{old_currency}}</span></p>

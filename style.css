@@ -795,20 +795,26 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
 .price-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; padding-inline-end: 62px; display: flex; flex-direction: column; gap: 8px; }
 .price-card.is-pack { border-color: rgba(147, 205, 214, 0.3); background: linear-gradient(180deg, rgba(75, 171, 187, 0.10), rgba(75, 171, 187, 0) 62%), var(--card); }
-/* soft glow behind the pack price figures */
-.price-card.is-pack .price-value { position: relative; isolation: isolate; }
-.price-card.is-pack .price-value::before { content: ""; position: absolute; z-index: -1; inset: -26% -6% -30% -6%; border-radius: 999px;
+/* soft glow behind every price figure in the pricing grid */
+.price-card .price-value { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
+.price-card .price-value::before { content: ""; position: absolute; z-index: -1; inset: -26% -6% -30% -6%; border-radius: 999px;
   background: radial-gradient(50% 56% at 50% 50%, rgba(75, 171, 187, 0.46), rgba(75, 171, 187, 0) 70%); filter: blur(9px); pointer-events: none;
   animation: pack-glow-bloom 3.6s ease-in-out infinite; }
-.price-card.is-pack .price-value bdi { text-shadow: 0 0 12px rgba(147, 205, 214, 0.40), 0 0 34px rgba(75, 171, 187, 0.30);
+.price-card .price-value.is-text::before { inset-block: -34%; inset-inline: -2% 60%; }
+.price-card .price-value bdi { text-shadow: 0 0 12px rgba(147, 205, 214, 0.40), 0 0 34px rgba(75, 171, 187, 0.30);
   animation: pack-glow-text 3.6s ease-in-out infinite; }
+.price-card .price-value.is-text::before { display: none; }
+.price-card .price-value.is-text bdi { position: relative; isolation: isolate; }
+.price-card .price-value.is-text bdi::before { content: ""; position: absolute; z-index: -1; inset: -46% -18% -50% -18%; border-radius: 999px;
+  background: radial-gradient(50% 56% at 50% 50%, rgba(75, 171, 187, 0.46), rgba(75, 171, 187, 0) 70%); filter: blur(9px); pointer-events: none;
+  animation: pack-glow-bloom 3.6s ease-in-out infinite; }
 @keyframes pack-glow-bloom { 0%, 100% { opacity: 0.62; } 50% { opacity: 1; } }
 @keyframes pack-glow-text {
   0%, 100% { text-shadow: 0 0 10px rgba(147, 205, 214, 0.26), 0 0 28px rgba(75, 171, 187, 0.19); }
   50% { text-shadow: 0 0 12px rgba(147, 205, 214, 0.40), 0 0 34px rgba(75, 171, 187, 0.30); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .price-card.is-pack .price-value::before, .price-card.is-pack .price-value bdi { animation: none; }
+  .price-card .price-value::before, .price-card .price-value bdi, .price-card .price-value.is-text bdi::before { animation: none; }
 }
 .price-name { margin: 0; font-size: 17px; font-weight: 700; color: var(--white); }
 .price-value { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: "Montserrat", "Montserrat Arabic", sans-serif; font-size: 38px; font-weight: 800; color: var(--white); line-height: 1.15; font-variant-numeric: tabular-nums; }

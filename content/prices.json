@@ -88,6 +88,8 @@
       "id": "media",
       "name": "ميديا بايينج",
       "price": "20% من ميزانية الإعلان",
+      "price_lead": "20%",
+      "price_tail": "من ميزانية الإعلان",
       "currency": "",
       "unit": "",
       "old_label": "",
