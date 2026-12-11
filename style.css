@@ -837,6 +837,14 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-detail li { position: relative; padding-inline-start: 16px; }
 .price-detail li::before { content: ''; position: absolute; inset-inline-start: 0; top: 10px; width: 6px; height: 6px; border-radius: 999px; background: var(--sky); opacity: .85; }
 .price-detail .pd-note { margin-top: 10px; color: var(--white); opacity: .92; }
+.price-detail .pd-work { margin: 0 0 12px; display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.price-detail .pd-work > span { flex: none; color: var(--muted); opacity: .85; }
+.price-detail .pd-work a { color: var(--sky); text-decoration: none; display: inline-flex; flex-direction: column; gap: 2px;
+  transition: color .3s ease; }
+.price-detail .pd-work a .pd-work-url { font-size: 12.5px; color: var(--muted); opacity: .8; letter-spacing: .2px;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(147, 205, 214, .35); }
+.price-detail .pd-work a:hover, .price-detail .pd-work a:focus-visible { color: var(--white); }
+.price-detail .pd-work a:hover .pd-work-url, .price-detail .pd-work a:focus-visible .pd-work-url { text-decoration-color: var(--white); }
 
 /* services basket: pick services, send them in one WhatsApp message */
 button.btn { font: inherit; cursor: pointer; }
