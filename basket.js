@@ -48,11 +48,12 @@
   function itemInfo(btn) {
     var card = btn.closest('.svc-card');
     if (card) {
-      return { name: text(card.querySelector('h3')), price: '', fromServices: true };
+      return { id: card.getAttribute('data-item-id') || '', name: text(card.querySelector('h3')), price: '', fromServices: true };
     }
     card = btn.closest('.price-card');
-    if (!card) return { name: '', price: '', fromServices: false };
-    return { name: text(card.querySelector('.price-name')), price: priceText(card), fromServices: false };
+    if (!card) return { id: '', name: '', price: '', fromServices: false };
+    // المعرّف الثابت للخدمة: لو الكروت اترتبت تاني، الطلب اللي في السلة بيفضل على نفس الخدمة.
+    return { id: card.getAttribute('data-item-id') || '', name: text(card.querySelector('.price-name')), price: priceText(card), fromServices: false };
   }
 
   function label(info) {
