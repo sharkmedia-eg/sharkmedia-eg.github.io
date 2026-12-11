@@ -566,6 +566,8 @@ content:
               label: "كروت الخدمة الواحدة"
               type: object
               list: true
+              collapsible:
+                summary: "{name}"
               fields:
                 - name: "id"
                   label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
@@ -615,6 +617,8 @@ content:
               label: "الباقات الشهرية"
               type: object
               list: true
+              collapsible:
+                summary: "{name}"
               fields:
                 - name: "id"
                   label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
