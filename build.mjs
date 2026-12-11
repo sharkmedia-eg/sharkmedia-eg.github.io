@@ -1,5 +1,8 @@
 // يبني صفحات الموقع من src/*.html + content/*.json.
 // بدون أي مكتبات: node build.mjs
+//
+// اللوپ: {{#each prices.single}} ... {{/each}} — جوه اللوپ تقدر تستخدم {{name}} أو {{prices.kicker}}
+// الشرط: {{#if old_price}} ... {{/if}} و{{#unless old_price}} ... {{/unless}}
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 
@@ -23,26 +26,153 @@ for (const f of readdirSync(join(root, 'content'))) {
   flatten(JSON.parse(readFileSync(join(root, 'content', f), 'utf8')), basename(f, '.json'), data);
 }
 
+// كروت الأسعار: بنعرّض كل كارت باسم معرّفه الثابت كمان (prices.byId.reel.price)
+// علشان صفحة الخدمات تقرا نفس النص من غير تكرار.
+// الباكات بتتعلّم لوحدها (مش حقل في اللوحة)
+for (const card of data['prices.packs'] || []) card.is_pack = true;
+
+if (Array.isArray(data['prices.single']) || Array.isArray(data['prices.packs'])) {
+  const cards = [].concat(data['prices.single'] || [], data['prices.packs'] || []);
+  for (const card of cards) {
+    if (!card || !card.id) continue;
+    for (const [k, v] of Object.entries(card)) {
+      data[`prices.byId.${card.id}.${k}`] = v;
+    }
+    data[`prices.byId.${card.id}.is_number`] = isNumber(card.price);
+  }
+}
+
+function isNumber(v) {
+  return /^[0-9][0-9,.\u0660-\u0669]*$/.test(String(v == null ? '' : v).trim());
+}
+
+function truthy(v) {
+  if (v === undefined || v === null || v === false || v === '') return false;
+  if (Array.isArray(v)) return v.length > 0;
+  return true;
+}
+
+function lookup(key, scopes) {
+  if (key === '.' || key === 'this') return scopes[scopes.length - 1];
+  for (let i = scopes.length - 1; i >= 0; i--) {
+    const s = scopes[i];
+    if (s && typeof s === 'object' && !Array.isArray(s) && Object.prototype.hasOwnProperty.call(s, key)) return s[key];
+  }
+  return undefined;
+}
+
+function findBlockEnd(tpl, from, name) {
+  const re = /\{\{([#/])\s*([a-zA-Z]+)\b/g;
+  re.lastIndex = from;
+  const stack = [name];
+  let m;
+  while ((m = re.exec(tpl))) {
+    if (m[1] === '#') { stack.push(m[2]); continue; }
+    const top = stack.pop();
+    if (top !== m[2]) throw new Error(`بلوك متقفل غلط: متوقع ${top} ولاقى ${m[2]}`);
+    if (!stack.length) {
+      return { innerEnd: m.index, after: tpl.indexOf('}}', m.index) + 2 };
+    }
+  }
+  throw new Error('بلوك مش مقفول: ' + name);
+}
+
+function itemScope(item) {
+  if (item && typeof item === 'object' && !Array.isArray(item)) {
+    const sc = Object.assign({}, item);
+    sc.is_number = isNumber(item.price);
+    return sc;
+  }
+  return item;
+}
+
+const partials = {};
+function partial(name) {
+  if (!(name in partials)) {
+    partials[name] = readFileSync(join(root, 'src', 'partials', name + '.html'), 'utf8');
+  }
+  return partials[name];
+}
+
+function render(tpl, scopes, page, problems) {
+  let out = '';
+  let i = 0;
+  while (i < tpl.length) {
+    const open = tpl.indexOf('{{', i);
+    if (open < 0) { out += tpl.slice(i); break; }
+    out += tpl.slice(i, open);
+    const close = tpl.indexOf('}}', open);
+    if (close < 0) { out += tpl.slice(open); break; }
+    const tag = tpl.slice(open + 2, close).trim();
+
+    if (tag.startsWith('#each ')) {
+      const key = tag.slice(6).trim();
+      const { innerEnd, after } = findBlockEnd(tpl, close + 2, 'each');
+      const inner = tpl.slice(close + 2, innerEnd);
+      const list = lookup(key, scopes);
+      if (Array.isArray(list)) {
+        for (const item of list) out += render(inner, scopes.concat([itemScope(item)]), page, problems);
+      } else if (list && typeof list === 'object') {
+        for (const k of Object.keys(list)) out += render(inner, scopes.concat([itemScope(list[k])]), page, problems);
+      } else if (list !== undefined) {
+        problems.push(`${page}: {{#each ${key}}} مش ليستة`);
+      }
+      i = after;
+      continue;
+    }
+
+    if (tag.startsWith('#if ') || tag.startsWith('#unless ')) {
+      const neg = tag.startsWith('#unless ');
+      const name = neg ? 'unless' : 'if';
+      const key = tag.slice(neg ? 8 : 4).trim();
+      const { innerEnd, after } = findBlockEnd(tpl, close + 2, name);
+      const inner = tpl.slice(close + 2, innerEnd);
+      const ok = truthy(lookup(key, scopes));
+      if (neg ? !ok : ok) out += render(inner, scopes, page, problems);
+      i = after;
+      continue;
+    }
+
+    if (tag.startsWith('/')) { i = close + 2; continue; } // مقفول من غير فتح: نتخطاه
+
+    if (tag.startsWith('>')) {
+      // {{> price-card}} — بلوك جاهز من src/partials/
+      out += render(partial(tag.slice(1).trim()), scopes, page, problems);
+      i = close + 2;
+      continue;
+    }
+
+    if (tag === 'base_url') { out += cfg.base_url; i = close + 2; continue; }
+    const val = lookup(tag, scopes);
+    if (val !== undefined) {
+      out += esc(val);
+    } else if (tag.startsWith('links.')) {
+      // حقول اللينكات اختيارية: اللوحة بتحذف الحقل الفاضي، فبنعامله كـ فاضي بدل ما البيلد يقف.
+      problems.push(`SOFT ${page}: {{${tag}}}`);
+    } else {
+      problems.push(`${page}: لا توجد قيمة لـ {{${tag}}}`);
+      out += '{{' + tag + '}}';
+    }
+    i = close + 2;
+  }
+  return out;
+}
+
 const problems = [];
-const soft = [];
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
-  const out = tpl.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => {
-    if (key === 'base_url') return cfg.base_url;
-    if (Object.prototype.hasOwnProperty.call(data, key)) return esc(data[key]);
-    // حقول اللينكات اختيارية: اللوحة بتحذف الحقل الفاضي، فبنعامله كـ فاضي بدل ما البيلد يقف.
-    if (key.startsWith('links.')) { soft.push(`${page}: {{${key}}}`); return ''; }
-    problems.push(`${page}: لا توجد قيمة لـ {{${key}}}`);
-    return m;
-  });
+  const out = render(tpl, [data], page, problems);
   writeFileSync(join(root, page), out);
 }
+
+const hard = problems.filter((p) => !p.startsWith('SOFT '));
+const soft = problems.filter((p) => p.startsWith('SOFT ')).map((p) => p.slice(5));
 if (soft.length) {
   console.warn('حقول لينكات فاضية (اتعاملت كـ فاضي):\n' + [...new Set(soft)].join('\n'));
 }
-if (problems.length) {
-  console.error('قيم ناقصة:\n' + problems.slice(0, 40).join('\n'));
+if (hard.length) {
+  console.error('قيم ناقصة:\n' + hard.slice(0, 40).join('\n'));
   process.exit(1);
 }
 console.log(`تم بناء ${pages.length} صفحات`);

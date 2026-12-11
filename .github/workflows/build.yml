@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: build-pages
   cancel-in-progress: true
@@ -22,7 +23,40 @@ jobs:
         with:
           node-version: '20'
       - name: Build
-        run: node build.mjs
+        run: |
+          set -o pipefail
+          node build.mjs 2>&1 | tee /tmp/build.log
+      - name: افتح إيشو لو البيلد وقع
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "البيلد وقع، والصفحات ما اتحدّثتش. الحقول اللي ناقصة أو غلط في content/:"
+            echo
+            echo '```'
+            sed -n '1,60p' /tmp/build.log
+            echo '```'
+            echo
+            echo "الملف اللي فيه المشكلة مكتوب في أول كل سطر فوق. صلّح الحقل من لوحة المحتوى وبعدها اعمل حفظ تاني."
+          } > /tmp/issue.md
+          num=$(gh issue list --state open --search 'in:title "البيلد وقع"' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file /tmp/issue.md
+          else
+            gh issue create --title "البيلد وقع: حقل ناقص في المحتوى" --body-file /tmp/issue.md
+          fi
+
+      - name: اقفل إيشو البيلد لما يرجع تمام
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          num=$(gh issue list --state open --search 'in:title "البيلد وقع"' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "البيلد رجع تمام."
+          fi
+
       - name: Commit rebuilt pages
         run: |
           git config user.name "sharkmedia-bot"
