@@ -919,6 +919,17 @@ body.has-basket .wa-float { display: none; }
 .price-grid.packs-5 > .price-card { grid-column: span 2; }
 .price-grid.packs-5 > .price-card:nth-child(4) { grid-column: 2 / span 2; }
 .price-grid.packs-5 > .price-card:nth-child(5) { grid-column: 4 / span 2; }
+/* عروض المدرسين: كارتين بعرض كروت «خدمة واحدة» في النص */
+.price-grid.lectures-2 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.price-grid.lectures-2 > .price-card { grid-column: span 2; }
+.price-grid.lectures-2 > .price-card:nth-child(1) { grid-column: 2 / span 2; }
+.price-grid.lectures-2 > .price-card:nth-child(2) { grid-column: 4 / span 2; }
+@media (max-width: 720px) {
+  .price-grid.lectures-2 { grid-template-columns: 1fr; }
+  .price-grid.lectures-2 > .price-card,
+  .price-grid.lectures-2 > .price-card:nth-child(1),
+  .price-grid.lectures-2 > .price-card:nth-child(2) { grid-column: auto; }
+}
 @media (max-width: 720px) { .price-grid.packs-5 { grid-template-columns: 1fr; }
   .price-grid.packs-5 > .price-card, .price-grid.packs-5 > .price-card:nth-child(4), .price-grid.packs-5 > .price-card:nth-child(5) { grid-column: auto; } }
 

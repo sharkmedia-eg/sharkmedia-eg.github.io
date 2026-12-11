@@ -160,6 +160,15 @@
     </div>
 
     <div class="price-group">
+      <h3 class="price-group-title"><span>{{prices.group3_title}}</span></h3>
+      <div class="price-grid lectures-2">
+{{#each prices.lectures}}
+{{> price-card}}
+{{/each}}
+      </div>
+    </div>
+
+    <div class="price-group">
       <h3 class="price-group-title"><span>{{prices.group2_title}}</span></h3>
       <div class="price-grid cols-3 packs-5">
 {{#each prices.packs}}

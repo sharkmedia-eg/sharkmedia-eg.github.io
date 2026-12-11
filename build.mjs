@@ -36,8 +36,8 @@ const OPTIONAL_CARD_FIELDS = ['currency', 'unit', 'old_label', 'old_price', 'old
 // الباكات بتتعلّم لوحدها (مش حقل في اللوحة)
 for (const card of data['prices.packs'] || []) card.is_pack = true;
 
-if (Array.isArray(data['prices.single']) || Array.isArray(data['prices.packs'])) {
-  const cards = [].concat(data['prices.single'] || [], data['prices.packs'] || []);
+if (Array.isArray(data['prices.single']) || Array.isArray(data['prices.packs']) || Array.isArray(data['prices.lectures'])) {
+  const cards = [].concat(data['prices.single'] || [], data['prices.lectures'] || [], data['prices.packs'] || []);
   const seen = new Set();
   cards.forEach((card, i) => {
     if (!card || typeof card !== 'object') { problems.push(`كارت سعر رقم ${i + 1} مش مظبوط`); return; }
