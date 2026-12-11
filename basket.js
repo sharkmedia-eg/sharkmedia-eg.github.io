@@ -168,7 +168,12 @@
       btn.setAttribute('aria-label', 'ضيف ' + label(itemInfo(btn)) + ' للطلب');
       if (!reduced) { addShine(btn, ++shineN); }
     }
-    btn.addEventListener('click', function () { toggle(btn); });
+    btn.addEventListener('click', function () {
+      if (!reduced && btn.classList.contains('svc-add')) {
+        btn.classList.remove('is-nudge'); void btn.offsetWidth; btn.classList.add('is-nudge');
+      }
+      toggle(btn);
+    });
   });
 
   if (sweeps.length) {
