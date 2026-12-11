@@ -332,12 +332,17 @@ bdi { unicode-bidi: isolate; }
 .prose a { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
 .prose .updated { margin: 6px 0 0; color: var(--sky); font-size: 14px; }
 
-/* ---------- footer social (off until the handles arrive) ---------- */
+/* ---------- social icons: footer + contact card ---------- */
 .foot ul.social, ul.social { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
 .social li { margin: 0; }
 .social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 11px; background: rgba(147, 205, 214, 0.06); color: var(--ice); }
 .social a:hover { border-color: var(--blue); background: rgba(75, 171, 187, 0.16); color: var(--white); }
 .social svg { width: 18px; height: 18px; display: block; fill: currentColor; }
+/* contact card: the same row, under a hairline so it reads as its own block */
+.card .social { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) {
+  .social a { width: 44px; height: 44px; }
+}
 
 /* ---------- small legal links next to the copyright ---------- */
 .copy-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

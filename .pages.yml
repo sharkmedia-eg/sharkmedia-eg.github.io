@@ -1986,6 +1986,18 @@ content:
           create: false
           delete: false
         fields:
+            - name: "social_wa"
+              label: "لينك واتساب"
+              type: string
+            - name: "social_ig"
+              label: "لينك إنستجرام"
+              type: string
+            - name: "social_fb"
+              label: "لينك فيسبوك"
+              type: string
+            - name: "social_mail"
+              label: "الإيميل (بتبدأ بـ mailto:)"
+              type: string
             - name: "nav_home"
               label: "nav_home"
               type: string
