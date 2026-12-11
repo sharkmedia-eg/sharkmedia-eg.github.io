@@ -301,12 +301,8 @@
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
       if (!panel) return;
       var open = btn.getAttribute('aria-expanded') === 'true';
-      more.forEach(function (b) {
-        var q = document.getElementById(b.getAttribute('aria-controls'));
-        b.setAttribute('aria-expanded', 'false');
-        if (q) { q.hidden = true; }
-      });
-      if (!open) { btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
     });
   });
 })();
