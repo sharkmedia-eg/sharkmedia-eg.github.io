@@ -610,6 +610,17 @@ content:
                 - name: "note"
                   label: "ملاحظة تحت النقاط — اختياري"
                   type: text
+                - name: "svc_line"
+                  label: "سطر صفحة الخدمات (تحت اسم الخدمة) — اختياري"
+                  type: string
+                - name: "svc_bullets"
+                  label: "نقاط صفحة الخدمات — اختياري"
+                  type: object
+                  list: true
+                  fields:
+                    - name: "text"
+                      label: "النقطة"
+                      type: string
                 - name: "work_label"
                   label: "مثال شغل: الكلمة اللي قبل اللينك (شغلنا)"
                   type: string

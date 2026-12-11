@@ -154,14 +154,14 @@
       <h3 class="price-group-title"><span>خدمة واحدة</span></h3>
       <div class="price-grid cols-3">
 
-        <article class="price-card" data-item-id="reel">
-          <h4 class="price-name">ريل واحد</h4>
+        <article class="price-card" data-item-id="reel-edit">
+          <h4 class="price-name">مونتاج ريل</h4>
           
-          <p class="price-value"><bdi dir="ltr">1,500</bdi><span class="price-cur">ج.م</span></p>
+          <p class="price-value"><bdi dir="ltr">800</bdi><span class="price-cur">ج.م</span></p>
           
           
           
-          <p class="price-was">كان <s><bdi dir="ltr">3,000</bdi></s> <span class="cur-sm">ج.م</span></p>
+          <p class="price-was">كان <s><bdi dir="ltr">1,600</bdi></s> <span class="cur-sm">ج.م</span></p>
           
           
           <button class="price-add" type="button" aria-pressed="false">
@@ -171,11 +171,36 @@
               <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-reel">
+          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-reel-edit">
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-reel" hidden><p>ساعة تصوير تقريبًا ومونتاج. ده حد أدنى لشغل صغير، مش سعر يوم.</p></div>
+          <div class="price-detail" id="pd-reel-edit" hidden><p>الريل: مونتاج على مادة العميل، من غير تصوير.</p></div>
+        </article>
+
+
+        <article class="price-card" data-item-id="hour">
+          <h4 class="price-name">تصوير ساعتين</h4>
+          
+          <p class="price-value"><bdi dir="ltr">2,400</bdi><span class="price-cur">ج.م</span></p>
+          
+          
+          
+          <p class="price-was">كان <s><bdi dir="ltr">4,800</bdi></s> <span class="cur-sm">ج.م</span></p>
+          
+          
+          <button class="price-add" type="button" aria-pressed="false">
+            <span class="sr-only">ضيف للطلب</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-hour">
+            <span class="sr-only">تفاصيل الباقة</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="price-detail" id="pd-hour" hidden><p>الساعتين: تصوير بكاميرا وإضاءة وصوت، من غير مونتاج.</p></div>
         </article>
 
 
@@ -200,12 +225,12 @@
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-day" hidden><p>اليوم 8 ساعات، والعميل بياخد اللي اتصوّر فيه. مفيش عدد فيديوهات محدد، ومفيش مونتاج في السعر ده.</p></div>
+          <div class="price-detail" id="pd-day" hidden><p>اليوم: 8 ساعات تصوير، والعميل بياخد اللي اتصوّر من غير عدد فيديوهات محدد، ومفيش مونتاج في السعر.</p></div>
         </article>
 
 
         <article class="price-card" data-item-id="edit">
-          <h4 class="price-name">مونتاج بس</h4>
+          <h4 class="price-name">مونتاج فقط</h4>
           
           <p class="price-value"><bdi dir="ltr">400</bdi><span class="price-cur">ج.م</span></p>
           
@@ -225,30 +250,7 @@
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-edit" hidden><p>400 للدقيقة، من غير حد أقصى للعدد. على مادة التصوير أو على مادة العميل.</p></div>
-        </article>
-
-
-        <article class="price-card" data-item-id="long">
-          <h4 class="price-name">فيديو طويل</h4>
-          
-          
-          <p class="price-value is-text">عرض سعر<span class="price-suffix">حسب الطول</span></p>
-          
-          
-          
-          <button class="price-add" type="button" aria-pressed="false">
-            <span class="sr-only">ضيف للطلب</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="ico-plus" d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-              <path class="ico-check" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button class="price-more" type="button" aria-expanded="false" aria-controls="pd-long">
-            <span class="sr-only">تفاصيل الباقة</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="price-detail" id="pd-long" hidden><p>بيتسعّر لوحده: يوم تصوير زايد مونتاج أطول. مش داخل في أي سعر فوق.</p></div>
+          <div class="price-detail" id="pd-edit" hidden><p>الدقيقة: مونتاج على مادة التصوير أو مادة العميل، من غير حد أقصى للعدد.</p></div>
         </article>
 
 
@@ -262,8 +264,6 @@
           <p class="price-was">كان <s><bdi dir="ltr">30,000</bdi></s> <span class="cur-sm">ج.م</span></p>
           
           
-          <p class="price-line">موقع يخلي اللي بيدور على شغلك يلاقيك ويثق فيك.</p>
-          
           <button class="price-add" type="button" aria-pressed="false">
             <span class="sr-only">ضيف للطلب</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -275,7 +275,7 @@
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-web-price" hidden><p class="pd-work"><span>شغلنا</span><a href="https://sharkmedia-eg.github.io/" target="_blank" rel="noopener">موقعنا نفسه<span class="pd-work-url" dir="ltr">sharkmedia-eg.github.io</span></a></p><ul><li>تصميم على هوية شركتك، مش قالب جاهز</li><li>لحد 5 صفحات: الرئيسية، الخدمات، مين إحنا، شغلنا، تواصل</li><li>عربي الأول، ومظبوط على الموبايل</li><li>زرار واتساب ونموذج طلب يوصلك على طول</li><li>تسليم في أسبوعين، والدومين والاستضافة باسمك</li></ul><p class="pd-note">محتاج صفحات أكتر أو حركة وسلة طلبات زي موقعنا؟ الموقع الكامل من 25,000 ج.م.</p></div>
+          <div class="price-detail" id="pd-web-price" hidden><p class="pd-work"><span>شغلنا</span><a href="https://sharkmedia-eg.github.io/" target="_blank" rel="noopener">موقعنا نفسه<span class="pd-work-url" dir="ltr">sharkmedia-eg.github.io</span></a></p><p>الموقع: تصميم على هوية شركتك لحد 5 صفحات، تسليم في أسبوعين والدومين والاستضافة باسمك.</p><p class="pd-note">محتاج صفحات أكتر أو حركة وسلة طلبات زي موقعنا؟ الموقع الكامل من 25,000 ج.م.</p></div>
         </article>
 
 
@@ -298,7 +298,7 @@
             <span class="sr-only">تفاصيل الباقة</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="price-detail" id="pd-media" hidden><p>نسبتنا 20% من ميزانية الإعلان، وبنكتبها في العرض قبل ما نبدأ. ميزانية الإعلان نفسها بتتدفع لميتا من حسابك انت.</p></div>
+          <div class="price-detail" id="pd-media" hidden><p>الشهر: 20% من ميزانية الإعلان، بنكتبها في العرض قبل ما نبدأ، والميزانية بتتدفع لميتا من حسابك انت.</p></div>
         </article>
 
 

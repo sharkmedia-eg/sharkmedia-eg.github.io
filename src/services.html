@@ -93,7 +93,7 @@
     <article class="svc-card">
       <div class="service-icon"><img src="img/web.svg" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
       <h3>{{shared.svc_web}}</h3>
-      {{#if prices.byId.web-price.line}}<p>{{prices.byId.web-price.line}}</p>{{/if}}
+      {{#if prices.byId.web-price.svc_line}}<p>{{prices.byId.web-price.svc_line}}</p>{{/if}}
       {{#if prices.byId.web-price.price}}
       <p class="price-line">{{prices.byId.web-price.price}} {{prices.byId.web-price.currency}}{{#if prices.byId.web-price.old_price}} · {{prices.byId.web-price.old_label}} <s>{{prices.byId.web-price.old_price}}</s> {{prices.byId.web-price.old_currency}}{{/if}}</p>
       {{/if}}
@@ -105,7 +105,7 @@
       {{#if prices.byId.web-price}}
       <div class="price-detail" id="pd-web" hidden>
         {{#if prices.byId.web-price.work_url}}<p class="pd-work"><span>{{prices.byId.web-price.work_label}}</span><a href="{{prices.byId.web-price.work_url}}" target="_blank" rel="noopener">{{prices.byId.web-price.work_text}}{{#if prices.byId.web-price.work_domain}}<span class="pd-work-url" dir="ltr">{{prices.byId.web-price.work_domain}}</span>{{/if}}</a></p>{{/if}}
-        {{#if prices.byId.web-price.bullets}}<ul>{{#each prices.byId.web-price.bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}
+        {{#if prices.byId.web-price.svc_bullets}}<ul>{{#each prices.byId.web-price.svc_bullets}}<li>{{text}}</li>{{/each}}</ul>{{/if}}
         {{#if prices.byId.web-price.note}}<p class="pd-note">{{prices.byId.web-price.note}}</p>{{/if}}
       </div>
       {{/if}}

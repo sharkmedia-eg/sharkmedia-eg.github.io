@@ -788,6 +788,10 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .price-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.price-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.price-grid.cols-4 .price-value { font-size: 32px; gap: 8px; flex-wrap: nowrap; }
+.price-grid.cols-4 .price-value .price-cur { font-size: 15px; }
+.price-grid.cols-4 .price-value.is-text { font-size: 19px; gap: 6px; flex-wrap: wrap; }
 .price-card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
 .price-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; padding-inline-end: 62px; display: flex; flex-direction: column; gap: 8px; }
 .price-card.is-pack { border-color: rgba(147, 205, 214, 0.3); background: linear-gradient(180deg, rgba(75, 171, 187, 0.10), rgba(75, 171, 187, 0) 62%), var(--card); }
@@ -801,10 +805,10 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-was .cur-sm { font-size: 13.5px; }
 .price-foot { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .price-note { margin: 0; color: var(--muted); font-size: 14.5px; }
-@media (max-width: 1024px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .price-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .price-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .price-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .price-card.is-wide { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 720px) {
-  .price-grid, .price-grid.cols-3 { grid-template-columns: 1fr; }
+  .price-grid, .price-grid.cols-3, .price-grid.cols-4 { grid-template-columns: 1fr; }
   .price-value { font-size: 32px; gap: 8px; }
   .price-value .price-cur { font-size: 15px; }
   .price-was { font-size: 14px; }
