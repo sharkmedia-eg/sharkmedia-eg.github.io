@@ -1,6 +1,5 @@
 /* ---- brand fonts, self-hosted ---- */
 @font-face { font-family: "Minasans"; src: url("fonts/Minasans-Regular.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Minasans Price"; src: url("fonts/Minasans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Medium.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Bold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-ExtraBold.woff2") format("woff2"); font-weight: 800 900; font-style: normal; font-display: swap; }
@@ -793,7 +792,7 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .price-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; padding-inline-end: 62px; display: flex; flex-direction: column; gap: 8px; }
 .price-card.is-pack { border-color: rgba(147, 205, 214, 0.3); background: linear-gradient(180deg, rgba(75, 171, 187, 0.10), rgba(75, 171, 187, 0) 62%), var(--card); }
 .price-name { margin: 0; font-size: 17px; font-weight: 700; color: var(--white); }
-.price-value { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: "Minasans Price", "Minasans", "Montserrat", sans-serif; font-size: 38px; font-weight: 800; color: var(--white); line-height: 1.15; }
+.price-value { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: "Montserrat", "Montserrat Arabic", sans-serif; font-size: 38px; font-weight: 800; color: var(--white); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .price-value .price-cur { font-family: "Montserrat Arabic", sans-serif; font-size: 17px; font-weight: 700; color: var(--sky); }
 .price-value .price-suffix { font-family: "Montserrat Arabic", sans-serif; font-size: 14px; font-weight: 600; color: var(--muted); }
 .price-value.is-text { font-family: "Montserrat Arabic", sans-serif; font-size: 19px; font-weight: 800; line-height: 1.45; }
