@@ -554,196 +554,117 @@ content:
               label: "العنوان"
               type: string
             - name: "p"
-              label: "النص"
+              label: "النص تحت العنوان"
               type: text
-            - name: "price-offer"
-              label: "سطر العرض"
+            - name: "offer"
+              label: "سطر العرض (خصم 50% لأول 3 عملاء)"
               type: string
-            - name: "price-group1"
-              label: "مجموعة 1"
-              type: object
+            - name: "group1_title"
+              label: "عنوان المجموعة الأولى (خدمة واحدة)"
+              type: string
+            - name: "single"
+              label: "كروت الخدمة الواحدة"
+              type: list
               fields:
-                - name: "span"
-                  label: "نص"
+                - name: "id"
+                  label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
                   type: string
-            - name: "price-card1"
-              label: "بطاقة سعر 1"
-              type: object
-              fields:
-                - name: "price-name"
+                  required: true
+                - name: "name"
                   label: "اسم الخدمة"
                   type: string
-                - name: "bdi"
-                  label: "الرقم"
+                  required: true
+                - name: "price"
+                  label: "السعر — أرقام بس (1,500)، أو نص زي: عرض سعر"
                   type: string
-                - name: "price-cur"
-                  label: "العملة"
+                  required: true
+                - name: "currency"
+                  label: "العملة (ج.م) — سيبها فاضية لو السعر نص"
                   type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
+                - name: "unit"
+                  label: "كلمة بعد السعر (في الشهر / حسب الطول) — اختياري"
                   type: string
-                - name: "bdi_2"
-                  label: "الرقم"
+                - name: "old_label"
+                  label: "كلمة قبل السعر القديم (كان) — فاضية = مفيش سعر مشطوب"
                   type: string
-                - name: "cur-sm"
-                  label: "العملة"
+                - name: "old_price"
+                  label: "السعر القديم المشطوب"
                   type: string
-            - name: "price-card2"
-              label: "بطاقة سعر 2"
-              type: object
+                - name: "old_currency"
+                  label: "عملة السعر القديم"
+                  type: string
+                - name: "line"
+                  label: "سطر تحت السعر — اختياري"
+                  type: string
+                - name: "detail"
+                  label: "نص التفاصيل اللي بتظهر تحت السهم"
+                  type: text
+                - name: "bullets"
+                  label: "نقاط التفاصيل — اختياري"
+                  type: list
+                  fields:
+                    - name: "text"
+                      label: "النقطة"
+                      type: string
+                - name: "note"
+                  label: "ملاحظة تحت النقاط — اختياري"
+                  type: text
+            - name: "group2_title"
+              label: "عنوان المجموعة التانية (باقات شهرية)"
+              type: string
+            - name: "packs"
+              label: "الباقات الشهرية"
+              type: list
               fields:
-                - name: "price-name"
+                - name: "id"
+                  label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
+                  type: string
+                  required: true
+                - name: "name"
                   label: "اسم الخدمة"
                   type: string
-                - name: "bdi"
-                  label: "الرقم"
+                  required: true
+                - name: "price"
+                  label: "السعر — أرقام بس (1,500)، أو نص زي: عرض سعر"
                   type: string
-                - name: "price-cur"
-                  label: "العملة"
+                  required: true
+                - name: "currency"
+                  label: "العملة (ج.م) — سيبها فاضية لو السعر نص"
                   type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
+                - name: "unit"
+                  label: "كلمة بعد السعر (في الشهر / حسب الطول) — اختياري"
                   type: string
-                - name: "bdi_2"
-                  label: "الرقم"
+                - name: "old_label"
+                  label: "كلمة قبل السعر القديم (كان) — فاضية = مفيش سعر مشطوب"
                   type: string
-                - name: "cur-sm"
-                  label: "العملة"
+                - name: "old_price"
+                  label: "السعر القديم المشطوب"
                   type: string
-            - name: "price-card3"
-              label: "بطاقة سعر 3"
-              type: object
-              fields:
-                - name: "price-name"
-                  label: "اسم الخدمة"
+                - name: "old_currency"
+                  label: "عملة السعر القديم"
                   type: string
-                - name: "bdi"
-                  label: "الرقم"
+                - name: "line"
+                  label: "سطر تحت السعر — اختياري"
                   type: string
-                - name: "price-cur"
-                  label: "العملة"
-                  type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
-                  type: string
-                - name: "bdi_2"
-                  label: "الرقم"
-                  type: string
-                - name: "cur-sm"
-                  label: "العملة"
-                  type: string
-            - name: "price-card4"
-              label: "بطاقة سعر 4"
-              type: object
-              fields:
-                - name: "price-name"
-                  label: "اسم الخدمة"
-                  type: string
-                - name: "price-value"
-                  label: "السعر"
-                  type: string
-                - name: "price-suffix"
-                  label: "بعد السعر"
-                  type: string
-            - name: "price-card5"
-              label: "بطاقة سعر 5"
-              type: object
-              fields:
-                - name: "price-value"
-                  label: "السعر"
-                  type: string
-            - name: "price-group2"
-              label: "مجموعة 2"
-              type: object
-              fields:
-                - name: "span"
-                  label: "نص"
-                  type: string
-            - name: "price-card6"
-              label: "بطاقة سعر 6"
-              type: object
-              fields:
-                - name: "price-name"
-                  label: "اسم الخدمة"
-                  type: string
-                - name: "bdi"
-                  label: "الرقم"
-                  type: string
-                - name: "price-cur"
-                  label: "العملة"
-                  type: string
-                - name: "price-suffix"
-                  label: "بعد السعر"
-                  type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
-                  type: string
-                - name: "bdi_2"
-                  label: "الرقم"
-                  type: string
-                - name: "cur-sm"
-                  label: "العملة"
-                  type: string
-            - name: "price-card7"
-              label: "بطاقة سعر 7"
-              type: object
-              fields:
-                - name: "price-name"
-                  label: "اسم الخدمة"
-                  type: string
-                - name: "bdi"
-                  label: "الرقم"
-                  type: string
-                - name: "price-cur"
-                  label: "العملة"
-                  type: string
-                - name: "price-suffix"
-                  label: "بعد السعر"
-                  type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
-                  type: string
-                - name: "bdi_2"
-                  label: "الرقم"
-                  type: string
-                - name: "cur-sm"
-                  label: "العملة"
-                  type: string
-            - name: "price-card8"
-              label: "بطاقة سعر 8"
-              type: object
-              fields:
-                - name: "price-name"
-                  label: "اسم الخدمة"
-                  type: string
-                - name: "bdi"
-                  label: "الرقم"
-                  type: string
-                - name: "price-cur"
-                  label: "العملة"
-                  type: string
-                - name: "price-suffix"
-                  label: "بعد السعر"
-                  type: string
-                - name: "price-was"
-                  label: "السعر قبل الخصم"
-                  type: string
-                - name: "bdi_2"
-                  label: "الرقم"
-                  type: string
-                - name: "cur-sm"
-                  label: "العملة"
-                  type: string
-            - name: "price-foot1"
-              label: "price-foot1"
-              type: object
-              fields:
-                - name: "price-note"
-                  label: "ملاحظة الأسعار"
-                  type: string
-                - name: "btn"
-                  label: "نص الزر"
-                  type: string
+                - name: "detail"
+                  label: "نص التفاصيل اللي بتظهر تحت السهم"
+                  type: text
+                - name: "bullets"
+                  label: "نقاط التفاصيل — اختياري"
+                  type: list
+                  fields:
+                    - name: "text"
+                      label: "النقطة"
+                      type: string
+                - name: "note"
+                  label: "ملاحظة تحت النقاط — اختياري"
+                  type: text
+            - name: "note"
+              label: "سطر تحت الأسعار"
+              type: string
+            - name: "btn"
+              label: "نص زرار واتساب"
+              type: string
       - name: "index-index_s7"
         label: "عملاء بنشتغل معاهم"
         type: file
