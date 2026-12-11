@@ -564,7 +564,8 @@ content:
               type: string
             - name: "single"
               label: "كروت الخدمة الواحدة"
-              type: list
+              type: object
+              list: true
               fields:
                 - name: "id"
                   label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
@@ -598,7 +599,8 @@ content:
                   type: text
                 - name: "bullets"
                   label: "نقاط التفاصيل — اختياري"
-                  type: list
+                  type: object
+                  list: true
                   fields:
                     - name: "text"
                       label: "النقطة"
@@ -611,7 +613,8 @@ content:
               type: string
             - name: "packs"
               label: "الباقات الشهرية"
-              type: list
+              type: object
+              list: true
               fields:
                 - name: "id"
                   label: "المعرّف الثابت — ما تغيروش بعد ما الكارت اتعمل"
@@ -645,7 +648,8 @@ content:
                   type: text
                 - name: "bullets"
                   label: "نقاط التفاصيل — اختياري"
-                  type: list
+                  type: object
+                  list: true
                   fields:
                     - name: "text"
                       label: "النقطة"
