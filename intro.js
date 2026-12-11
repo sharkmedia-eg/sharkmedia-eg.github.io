@@ -78,3 +78,21 @@
     });
   });
 })();
+
+/* service cards: same nudge as the price arrows, then follow the link */
+(function () {
+  var links = document.querySelectorAll('.service .more');
+  if (!links.length) return;
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var href = a.getAttribute('href');
+      if (!href) return;
+      e.preventDefault();
+      a.classList.remove('is-nudge'); void a.offsetWidth; a.classList.add('is-nudge');
+      var go = function () { window.location.href = href; };
+      a.addEventListener('animationend', go, { once: true });
+      setTimeout(go, 600);
+    });
+  });
+})();
