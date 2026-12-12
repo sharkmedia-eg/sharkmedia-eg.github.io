@@ -2,7 +2,7 @@
 var SHARK_CURSOR = {
   variant: 'b',                     /* 'b' = the shark IS the cursor, 'a' = the shark rides beside the normal cursor */
   size: 40,                         /* px, the width of the shark */
-  img: 'img/shark-mark-white.svg'
+  img: '/img/shark-mark-white.svg'   /* من جذر الموقع، علشان يشتغل من أي عمق زي /en/ */
 };
 
 (function () {
