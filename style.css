@@ -1070,3 +1070,6 @@ a.lang-off:hover, a.lang-off:focus-visible { color: var(--white); }
 /* ---------- English (LTR) pages ---------- */
 html[lang="en"] body { font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; }
 html[lang="en"] .hero-slogan { display: none; }
+
+.price-grid.cols-4 .price-value { font-size: 30px; }
+.price-grid.cols-4 .price-value .price-suffix { font-size: 13px; font-weight: 600; white-space: nowrap; opacity: .85; }
