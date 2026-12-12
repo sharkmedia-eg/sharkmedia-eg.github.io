@@ -4,9 +4,53 @@
 // اللوپ: {{#each prices.single}} ... {{/each}} — جوه اللوپ تقدر تستخدم {{name}} أو {{prices.kicker}}
 // الشرط: {{#if old_price}} ... {{/if}} و{{#unless old_price}} ... {{/unless}}
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, basename } from 'node:path';
 
 const root = dirname(new URL(import.meta.url).pathname);
+
+// ---------- بصمة الملفات (cache busting) ----------
+// بنحط ?v=<هاش المحتوى> على كل ملف محلي (CSS/JS/صور) في الـHTML،
+// علشان أي متصفح أو كاش عنده نسخة قديمة ياخد النسخة الجديدة على طول.
+const hashCache = new Map();
+function assetHash(rel) {
+  if (hashCache.has(rel)) return hashCache.get(rel);
+  let h = null;
+  try {
+    h = createHash('sha1').update(readFileSync(join(root, rel))).digest('hex').slice(0, 8);
+  } catch {
+    h = null; // ملف مش موجود: نسيبه زي ما هو
+  }
+  hashCache.set(rel, h);
+  return h;
+}
+
+const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico)$/i;
+const EXTERNAL = /^(?:[a-z]+:|\/\/|#)/i;
+
+function stampOne(url) {
+  const clean = url.trim();
+  if (!clean || EXTERNAL.test(clean) || clean.includes('?')) return url;
+  const path = clean.replace(/^\.?\//, '');
+  if (!ASSET_EXT.test(path)) return url;
+  const h = assetHash(decodeURIComponent(path));
+  return h ? url.replace(clean, `${clean}?v=${h}`) : url;
+}
+
+function stampUrls(html) {
+  return html.replace(/\b(href|src|srcset|poster)="([^"]*)"/g, (all, attr, value) => {
+    if (!value || EXTERNAL.test(value.trim())) return all;
+    const next = value
+      .split(',')
+      .map((part) => {
+        const m = part.match(/^(\s*)(\S+)([\s\S]*)$/);
+        if (!m) return part;
+        return `${m[1]}${stampOne(m[2])}${m[3]}`;
+      })
+      .join(',');
+    return `${attr}="${next}"`;
+  });
+}
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -185,7 +229,7 @@ const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
   const out = render(tpl, [data], page, problems);
-  writeFileSync(join(root, page), out);
+  writeFileSync(join(root, page), stampUrls(out));
 }
 
 const hard = problems.filter((p) => !p.startsWith('SOFT '));

@@ -1032,7 +1032,7 @@ body.has-basket .wa-float { display: none; }
     radial-gradient(74% 44% at 50% 38%, rgba(8,20,28,.80) 0%, rgba(8,20,28,.45) 58%, rgba(8,20,28,0) 80%),
     linear-gradient(180deg, rgba(11,26,36,.86) 0%, rgba(11,26,36,.52) 26%, rgba(11,26,36,.30) 52%, rgba(11,26,36,.66) 80%, rgba(11,26,36,.94) 100%),
     linear-gradient(90deg, rgba(11,26,36,.52) 0%, rgba(11,26,36,0) 15%, rgba(11,26,36,0) 85%, rgba(11,26,36,.52) 100%); }
-.hero--bleed .wrap, .hero--bleed > p.lead, .hero--bleed .hero-actions { position: relative; z-index: 2; }
+.hero--bleed .wrap, .hero--bleed > p.lead, .hero--bleed > p.hero-slogan, .hero--bleed .hero-actions { position: relative; z-index: 2; }
 .hero--bleed h1.hero-h1, .hero--bleed p.lead.lead-split { text-shadow: 0 2px 20px rgba(6,15,22,.72); }
 @media (max-width: 720px) {
   /* phone: the illustration is its own block under the bar, the type sits under it */
@@ -1043,14 +1043,16 @@ body.has-basket .wa-float { display: none; }
   .hero--bleed .hero-bg::after { background: linear-gradient(180deg, rgba(11,26,36,0) 72%, rgba(11,26,36,.92) 100%); }
   .hero-shark { animation-name: sharkDriftSm; animation-duration: 20s; }
   .hero--bleed .wrap { order: 1; }
+  .hero--bleed > p.lead { order: 2; }
+  .hero--bleed > p.hero-slogan { order: 3; }
   /* headline: two balanced lines (كل الميديا / في مكان واحد) instead of the split grid */
   .hero--bleed h1.hero-h1 { --c-gap: 0.3em; padding-left: 0; row-gap: 2px; }
 }
 
 /* hero slogan: the approved English line under the Arabic headline */
-.hero-slogan { margin: 16px auto 0; color: #A9C2CF; font-weight: 700; font-size: clamp(11px, 1.05vw, 13.5px);
-  letter-spacing: 0.26em; text-transform: uppercase; direction: ltr; unicode-bidi: isolate; text-align: center; }
+.hero-slogan { margin: 30px auto 0; color: #E4F4F9; font-weight: 800; font-size: clamp(16px, 2.05vw, 27px);
+  letter-spacing: 0.24em; text-transform: uppercase; direction: ltr; unicode-bidi: isolate; text-align: center; }
 .hero--bleed .hero-slogan { text-shadow: 0 2px 16px rgba(6,15,22,.7); }
 @media (max-width: 720px) {
-  .hero-slogan { margin-top: 12px; font-size: 11px; letter-spacing: 0.2em; white-space: nowrap; }
+  .hero-slogan { margin-top: 22px; font-size: 17px; letter-spacing: 0.16em; white-space: nowrap; }
 }
