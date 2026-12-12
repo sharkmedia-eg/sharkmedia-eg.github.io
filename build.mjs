@@ -25,7 +25,7 @@ function assetHash(rel) {
   return h;
 }
 
-const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico|woff2?|ttf|otf)$/i;
+const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico)$/i;
 const EXTERNAL = /^(?:[a-z]+:|\/\/|#)/i;
 
 function stampOne(url) {
@@ -308,7 +308,6 @@ function pageVars(lang, page) {
     'page.alt_label': lang === 'en' ? 'AR' : 'EN',
     'page.alt_lang': lang === 'en' ? 'ar' : 'en',
     'page.alt_href': lang === 'en' ? '../' + page : 'en/' + page,
-    'page.body_font': lang === 'en' ? 'fonts/Montserrat-Medium.woff2' : 'fonts/Montserrat-Arabic-Regular.woff2',
   };
 }
 
