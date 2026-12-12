@@ -126,7 +126,13 @@
 
 <main>
   <div class="bleed-top">
-  <section class="hero">
+  <section class="hero hero--bleed">
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px)" srcset="img/hero-b-mobile.webp" width="1200" height="1500">
+        <img src="img/hero-b-wide.webp" alt="" width="2000" height="1000" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
     <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
     <div class="wrap">
       <picture class="hero-logo"><source srcset="img/logo-horizontal-white.svg" type="image/svg+xml"><img src="img/logo-horizontal-white.png" alt="SHARK MEDIA" width="453" height="100"></picture>
@@ -136,7 +142,6 @@
       </h1>
     </div>
     <p class="lead lead-split"><span class="lr">اسكربت، تصوير، مونتاج، جرافيك، سوشيال ميديا،</span> <span class="ll">وميديا بايينج. فريق واحد من أول الفكرة لحد آخر نسخة.</span></p>
-    <div class="hero-figure" aria-hidden="true"><img src="img/hero-cut.webp" alt=""></div>
       <div class="hero-actions">
         <a class="btn btn-white" href="https://wa.me/201555033384">كلمنا على واتساب ←</a>
         <a class="btn btn-line" href="services.html">شوف خدماتنا</a>
