@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{page.lang}}" dir="{{page.dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{meta_index.title}}</title>
 <style>html,body{background:#0B1A24}</style>
 <meta name="description" content="{{meta_index.description}}">
+<link rel="alternate" hreflang="ar" href="{{base_url}}/{{page.slug}}">
+<link rel="alternate" hreflang="en" href="{{base_url}}/en/{{page.slug}}">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:title" content="{{meta_index.og_title}}">
@@ -108,6 +110,7 @@
 </script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="shark-cursor.css">
+<script>(function(){var K="sm-lang";try{var p=localStorage.getItem(K);if(p){var en=document.documentElement.lang==="en";var f=location.pathname.split("/").pop()||"index.html";if(p==="en"&&!en)location.replace("en/"+f+location.search+location.hash);else if(p==="ar"&&en)location.replace("../"+f+location.search+location.hash);}}catch(e){}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.lang-off,a.lang-mini"):null;if(a){try{localStorage.setItem(K,a.getAttribute("hreflang")||"");}catch(e2){}}},true);})();</script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -116,8 +119,9 @@
     <a class="pill-mark" href="index.html" aria-label="شارك ميديا"><img src="img/shark-mark-white.svg" alt="" width="30" height="17"></a>
     <nav class="pill-links" aria-label="القائمة الرئيسية"><a href="index.html" class="active">{{shared.nav_home}}</a><a href="services.html">{{shared.foot_services}}</a><a href="about.html">{{shared.nav_about}}</a><a href="work.html">{{shared.nav_work}}</a><a href="contact.html">{{shared.foot_contact}}</a></nav>
     <a class="pill-cta" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a>
-    <span class="lang" aria-label="اللغة"><span class="lang-on" aria-current="true">{{shared.lang_ar}}</span><span class="lang-sep">{{shared.lang_sep}}</span><span class="lang-off" title="English version soon">{{shared.lang_en}}</span></span>
+    <span class="lang" aria-label="اللغة"><b class="lang-on" aria-current="true">{{page.self_label}}</b><span class="lang-sep">|</span><a class="lang-off" href="{{page.alt_href}}" hreflang="{{page.alt_lang}}">{{page.alt_label}}</a></span>
     <a class="pill-wa" href="https://wa.me/201555033384" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-2.6-1.6 9.9 9.9 0 0 1-1.8-2.3c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.5l-1-2.3c-.2-.5-.4-.5-.6-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 13.7 13.7 0 0 0 5.3 4.7 6.2 6.2 0 0 0 3.8.6 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+    <a class="lang-mini" href="{{page.alt_href}}" hreflang="{{page.alt_lang}}" aria-label="اللغة">{{page.alt_label}}</a>
     <input type="checkbox" id="pillMenu" class="pill-toggle">
     <label for="pillMenu" class="pill-btn" aria-label="القائمة"><span></span></label>
     <div class="pill-panel"><a href="index.html" class="active">{{shared.nav_home}}</a><a href="services.html">{{shared.foot_services}}</a><a href="about.html">{{shared.nav_about}}</a><a href="work.html">{{shared.nav_work}}</a><a href="contact.html">{{shared.foot_contact}}</a><a class="pill-cta" href="https://wa.me/201555033384">{{shared.cta_whatsapp}}</a></div>
@@ -239,7 +243,7 @@
 
     <div class="price-group">
       <h3 class="price-group-title"><span>{{prices.group3_title}}</span></h3>
-      <div class="price-grid lectures-2">
+      <div class="price-grid cols-3">
 {{#each prices.lectures}}
 {{> price-card}}
 {{/each}}
@@ -248,7 +252,7 @@
 
     <div class="price-group">
       <h3 class="price-group-title"><span>{{prices.group2_title}}</span></h3>
-      <div class="price-grid cols-3 packs-5">
+      <div class="price-grid cols-4">
 {{#each prices.packs}}
 {{> price-card}}
 {{/each}}
@@ -531,7 +535,7 @@
 <script src="shark-cursor.js" defer></script>
 <script src="intro.js" defer></script>
 <script src="basket.js" defer></script>
-<script>window.SHARK_BOT={endpoint:"https://shark-media-bot.sharkmedia.workers.dev/api/chat"};</script>
+<script>window.SHARK_BOT={endpoint:"https://shark-media-bot.sharkmedia.workers.dev/api/chat",lang:"{{page.lang}}"};</script>
 <script src="https://shark-media-bot.sharkmedia.workers.dev/widget.js?v=20261212a" defer></script>
 </body>
 </html>

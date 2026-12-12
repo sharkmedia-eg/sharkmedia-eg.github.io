@@ -1056,3 +1056,17 @@ body.has-basket .wa-float { display: none; }
 @media (max-width: 720px) {
   .hero-slogan { margin-top: 22px; font-size: 17px; letter-spacing: 0.16em; white-space: nowrap; }
 }
+
+/* ---------- language switch (AR/EN) ---------- */
+.lang-on { font-weight: 700; }
+a.lang-off { color: rgba(195, 212, 222, 0.55); text-decoration: none; transition: color .15s; }
+a.lang-off:hover, a.lang-off:focus-visible { color: var(--white); }
+.lang-mini { display: none; }
+@media (max-width: 900px) {
+  .lang-mini { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 34px;
+    padding: 0 9px; border-radius: 12px; border: 1px solid rgba(147, 205, 214, 0.24);
+    color: var(--ice); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+}
+/* ---------- English (LTR) pages ---------- */
+html[lang="en"] body { font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[lang="en"] .hero-slogan { display: none; }

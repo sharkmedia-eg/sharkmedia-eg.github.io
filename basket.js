@@ -1,6 +1,40 @@
 /* سلة الطلب: بتجمع الخدمات من صفحة الخدمات والباكات من صفحة الرئيسية، وبتبعتهم في رسالة واتساب واحدة. */
 (function () {
   var WA = 'https://wa.me/201555033384';
+  // اللغة بتتحدد من الصفحة نفسها: الصفحات الإنجليزية عليها lang="en".
+  var LANG = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
+  var T = {
+    ar: {
+      region: 'طلب الخدمات',
+      title: 'طلبك (',
+      clear: 'مسح الكل',
+      send: 'ابعت الطلب على واتساب',
+      headMany: 'أهلاً شارك ميديا، عايز أطلب الخدمات دي:',
+      headOne: 'أهلاً شارك ميديا، عايز أطلب الخدمة دي:',
+      tailServices: 'من صفحة الخدمات على الموقع.',
+      tailSite: 'من الموقع.',
+      remove: 'شيل ',
+      add: 'ضيف ',
+      fromOrder: ' من الطلب',
+      toOrder: ' للطلب',
+      added: 'تمت الإضافة'
+    },
+    en: {
+      region: 'Service order',
+      title: 'Your order (',
+      clear: 'Clear all',
+      send: 'Send the order on WhatsApp',
+      headMany: 'Hi Shark Media, I would like to order these services:',
+      headOne: 'Hi Shark Media, I would like to order this service:',
+      tailServices: 'From the services page on the website.',
+      tailSite: 'From the website.',
+      remove: 'Remove ',
+      add: 'Add ',
+      fromOrder: ' from the order',
+      toOrder: ' to the order',
+      added: 'Added'
+    }
+  }[LANG];
   var btns = [].slice.call(document.querySelectorAll('.svc-add, .price-add'));
   if (!btns.length) return;
 
@@ -10,17 +44,17 @@
     bar.className = 'basket';
     bar.id = 'svcBasket';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'طلب الخدمات');
+    bar.setAttribute('aria-label', T.region);
     bar.innerHTML =
       '<div class="basket-in">' +
         '<div class="basket-head">' +
-          '<b>طلبك (<span id="svcCount">0</span>)</b>' +
-          '<button class="basket-clear" type="button" id="svcClear">مسح الكل</button>' +
+          '<b>' + T.title + '<span id="svcCount">0</span>)</b>' +
+          '<button class="basket-clear" type="button" id="svcClear">' + T.clear + '</button>' +
         '</div>' +
         '<ul class="basket-list" id="svcList"></ul>' +
         '<a class="basket-send" id="svcSend" href="' + WA + '" rel="noopener">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-2.6-1.6 9.9 9.9 0 0 1-1.8-2.3c-.2-.3 0-.5.1-.6l.6-.7c.2-.2.2-.4.3-.6s0-.4 0-.5l-1-2.3c-.2-.5-.4-.5-.6-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 13.7 13.7 0 0 0 5.3 4.7 6.2 6.2 0 0 0 3.8.6 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>' +
-          '<span>ابعت الطلب على واتساب</span>' +
+          '<span>' + T.send + '</span>' +
         '</a>' +
       '</div>';
     document.body.appendChild(bar);
@@ -74,8 +108,8 @@
   function message() {
     var allServices = picked.every(function (p) { return p.info.fromServices; });
     var lines = picked.map(function (p, i) { return (i + 1) + ') ' + label(p.info); });
-    var head = picked.length > 1 ? 'أهلاً شارك ميديا، عايز أطلب الخدمات دي:' : 'أهلاً شارك ميديا، عايز أطلب الخدمة دي:';
-    var tail = allServices ? 'من صفحة الخدمات على الموقع.' : 'من الموقع.';
+    var head = picked.length > 1 ? T.headMany : T.headOne;
+    var tail = allServices ? T.tailServices : T.tailSite;
     return head + '\n' + lines.join('\n') + '\n' + tail;
   }
 
@@ -89,7 +123,7 @@
       span.textContent = label(p.info);
       var x = document.createElement('button');
       x.type = 'button';
-      x.setAttribute('aria-label', 'شيل ' + label(p.info));
+      x.setAttribute('aria-label', T.remove + label(p.info));
       x.textContent = '\u00d7';
       x.addEventListener('click', function () { toggle(p.btn, false); });
       li.appendChild(span);
@@ -115,9 +149,9 @@
     var now = find(btn) >= 0;
     btn.setAttribute('aria-pressed', now ? 'true' : 'false');
     if (!btn.classList.contains('price-add')) {
-      btn.textContent = now ? 'تمت الإضافة' : baseLabel(btn);
+      btn.textContent = now ? T.added : baseLabel(btn);
     } else {
-      btn.setAttribute('aria-label', (now ? 'شيل ' : 'ضيف ') + label(itemInfo(btn)) + (now ? ' من الطلب' : ' للطلب'));
+      btn.setAttribute('aria-label', (now ? T.remove : T.add) + label(itemInfo(btn)) + (now ? T.fromOrder : T.toOrder));
     }
     render();
   }
@@ -165,7 +199,7 @@
   btns.forEach(function (btn) {
     baseLabel(btn);
     if (btn.classList.contains('price-add')) {
-      btn.setAttribute('aria-label', 'ضيف ' + label(itemInfo(btn)) + ' للطلب');
+      btn.setAttribute('aria-label', T.add + label(itemInfo(btn)) + T.toOrder);
       if (!reduced) { addShine(btn, ++shineN); }
     }
     btn.addEventListener('click', function () {

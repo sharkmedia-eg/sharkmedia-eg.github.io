@@ -1,0 +1,539 @@
+{
+  "shared": {
+    "nav_home": "Home",
+    "foot_services": "Services",
+    "nav_about": "About",
+    "nav_work": "Work",
+    "foot_contact": "Contact",
+    "cta_whatsapp": "Chat on WhatsApp",
+    "foot_quick": "Quick links",
+    "svc_script": "Scriptwriting",
+    "svc_shoot": "Shooting",
+    "svc_edit": "Video editing",
+    "svc_graphic": "Graphics & motion",
+    "svc_social": "Social media management",
+    "svc_buying": "Media buying",
+    "svc_web": "Website",
+    "city": "Alexandria, Egypt",
+    "whatsapp": "WhatsApp",
+    "call": "Call us",
+    "tagline": "Media production in Alexandria. From the first idea to the final cut.",
+    "copyright": "© 2026 Shark Media",
+    "legal_privacy": "Privacy policy",
+    "legal_terms": "Terms & conditions",
+    "kicker_first": "First step"
+  },
+
+  "index_s1": {
+    "hr": "All media in",
+    "hl": "one place",
+    "hr_2": "All",
+    "hl_2": "media",
+    "hr_3": "in",
+    "hl_3": "one place",
+    "lr": "Script, shooting, editing, graphics, social media,",
+    "ll": "and media buying. One team from the first idea to the final cut.",
+    "btn": "Chat on WhatsApp ←",
+    "btn_2": "See our services"
+  },
+
+  "after-hero": {
+    "h2": "Seven services under one roof",
+    "p": "From the first script to the cut that goes out.",
+    "service1": { "p": "The idea turns into words that work on camera.", "more": "Learn more →" },
+    "service2": { "p": "Clean framing, the right light and clear sound.", "more": "Learn more →" },
+    "service3": { "p": "A pace that keeps people watching to the end.", "more": "Learn more →" },
+    "service4": { "p": "Brand and motion graphics that explain the idea in seconds.", "more": "Learn more →" },
+    "service5": { "p": "A plan, the posting, replies to people, and a report on what works.", "more": "Learn more →" },
+    "service6": { "p": "Your ad reaches the right people at the lowest cost.", "more": "Learn more →" },
+    "service7": { "p": "A website that lets people looking for your work find you and trust you.", "more": "Learn more →" }
+  },
+
+  "index_s5": {
+    "kicker": "Why Shark Media",
+    "h2": "Your content partner",
+    "pillar1": { "h3": "One accountable team", "p": "You talk to the same people from the first day to the last." },
+    "pillar2": { "h3": "Delivered on time", "p": "Clear schedules, and every promise kept." },
+    "pillar3": { "h3": "Content that performs", "p": "We build on what the audience actually responds to." },
+    "why-stat1": { "empty": "Number", "stat-label": "Years of experience" },
+    "why-stat2": { "empty": "Number", "stat-label": "Team size" },
+    "why-stat3": { "empty": "Number", "stat-label": "Awards" },
+    "why-stat4": { "empty": "Number", "stat-label": "Support hours" }
+  },
+
+  "index_s7": {
+    "kicker": "Clients we work with",
+    "logo-slot": "Client name",
+    "logo-slot_2": "Client name",
+    "logo-slot_3": "Client name",
+    "logo-slot_4": "Client name",
+    "logo-slot_5": "Client name"
+  },
+
+  "index_s8": {
+    "kicker": "Client reviews",
+    "h2": "We work with people who understand the value of the picture",
+    "empty": "Client quote",
+    "empty_2": "Name · Company",
+    "empty_3": "Client quote",
+    "empty_4": "Name · Company",
+    "empty_5": "Client quote",
+    "empty_6": "Name · Company"
+  },
+
+  "index_s9": {
+    "kicker": "Start a project",
+    "h2": "Got an idea?",
+    "p": "One message on WhatsApp and we will reply."
+  },
+
+  "about_s1": {
+    "h1": "Media production in Alexandria",
+    "p": "We work with brands, restaurants, lawyers and companies that understand the value of the picture."
+  },
+
+  "about_s2": {
+    "h2": "One team from the first idea to the final cut",
+    "p": "Shark Media is a media production company in Alexandria. We take the content from start to finish: the idea, the script, the shoot, the edit and the delivery.",
+    "p_2": "Every project runs through one pair of hands. You talk to the same people from the first day to the last, so nothing gets lost in the middle.",
+    "p_3": "And we build content on what the audience actually responds to, not only on what looks good.",
+    "card1": { "h3": "We work with", "h3_2": "How we work" },
+    "li1": { "li": "Brands" },
+    "li2": { "li": "Restaurants" },
+    "li3": { "li": "Lawyers" },
+    "li4": { "li": "Companies" },
+    "li5": { "b": "The idea", "span": "We get the work and the audience." },
+    "li6": { "b": "The script", "span": "Every word has a reason." },
+    "li7": { "b": "The shoot", "span": "Framing, light and sound." },
+    "li8": { "b": "The edit and delivery", "span": "A cut that is ready to publish." }
+  },
+
+  "about_s3": {
+    "kicker": "Mission and vision",
+    "h2": "What we work for",
+    "card1": { "h3": "Our mission", "p": "Content and campaigns built to move people. Close to our clients, quick to move, and accountable for every result we promise." },
+    "card2": { "h3": "Our vision", "p": "To be the most trusted creative agency in the market." }
+  },
+
+  "about_s4": {
+    "kicker": "Our values",
+    "h2": "Five values",
+    "value1": { "h3": "Bold", "p": "We break the familiar and pull brave ideas off with confidence." },
+    "value2": { "h3": "Creative", "p": "New ideas that catch the eye and move people." },
+    "value3": { "h3": "Precise", "p": "Clarity, detail and numbers. The bar is high." },
+    "value4": { "h3": "Reliable", "p": "We deliver on time and keep every promise." },
+    "value5": { "h3": "Collaborative", "p": "One team with the client, with transparency and respect." }
+  },
+
+  "about_s5": {
+    "kicker": "The team",
+    "h2": "The people who work on your project",
+    "empty": "Name · Role · Photo",
+    "empty_2": "Name · Role · Photo",
+    "empty_3": "Name · Role · Photo"
+  },
+
+  "about_s6": {
+    "h2": "Shall we talk about your work?",
+    "p": "Send us an idea or a question and we will get back to you."
+  },
+
+  "contact_s1": {
+    "h1": "Talk to us",
+    "p": "WhatsApp or phone, and we reply as fast as we can."
+  },
+
+  "contact_s2": {
+    "card1": {
+      "h3": "Send us a message",
+      "label": "Name",
+      "label_2": "Phone",
+      "label_3": "Email (optional)",
+      "label_4": "Message",
+      "btn": "Open WhatsApp and send",
+      "hint": "The message opens in your WhatsApp, and it is sent when you press send."
+    },
+    "card2": { "h3": "Contact details" },
+    "li1": { "span": "Phone" },
+    "li3": { "span": "Location" }
+  },
+
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "What people ask before we start",
+    "faq1": {
+      "summary": "How long does a project take?",
+      "p": "It depends on the type of work and its size. We understand the brief first, and we tell you what will be done and when before we start.",
+      "ph-line": "On average a project takes ",
+      "ph": "Timeline",
+      "summary_2": "How does the work start, and what do you need from me?",
+      "p_2": "You message us on WhatsApp or call the number. We start with the idea: we get the work and the audience, then the script, and you approve it before the shoot. What we need from you: the idea or what you want to get across, and any material you have, like the logo, photos and older videos.",
+      "summary_3": "Where does the shoot happen?",
+      "p_3": "The location depends on the project, and we lock it with you before the shoot day.",
+      "summary_4": "Who owns the final files?",
+      "p_4": "You get a final cut ready to publish, in the right sizes. The usage rights for the files are agreed with us before the work starts.",
+      "summary_5": "How do revisions work?",
+      "p_5": "You see the work as it happens and you make changes before delivery. Revisions happen at the editing stage.",
+      "ph-line_3": "Revisions per project: ",
+      "ph_2": "Revisions",
+      "summary_6": "How is payment split?",
+      "p_6": "We write the payment details into the quote before we start.",
+      "ph-line_4": "Payment is split in two stages: ",
+      "ph_3": "Share",
+      "ph-line_5": "% up front before the work starts, and ",
+      "ph_4": "Share",
+      "ph-line_6": "% on delivery."
+    }
+  },
+
+  "stats": {
+    "empty": "Number",
+    "stat-label": "Projects delivered",
+    "empty_2": "Number",
+    "stat-label_2": "Clients",
+    "empty_3": "Number",
+    "stat-label_3": "Views and reach",
+    "empty_4": "Number",
+    "stat-label_4": "Client retention"
+  },
+
+  "services_s1": {
+    "h1": "Seven services under one roof",
+    "p": "Each one on its own, or all of them together from the first idea to publishing."
+  },
+
+  "services_s2": {
+    "svc-card1": { "p": "The idea turns into words that work on camera.", "btn": "Order this service" },
+    "li1": { "li": "Idea and treatment" },
+    "li2": { "li": "Research and references" },
+    "li3": { "li": "Scripts for reels and ads" },
+    "li4": { "li": "Revisions up to the final cut" },
+    "svc-card2": { "p": "Clean framing, the right light and clear sound.", "btn": "Order this service" },
+    "li5": { "li": "Reels and short videos" },
+    "li6": { "li": "Products and food" },
+    "li7": { "li": "Interviews" },
+    "li8": { "li": "Phone or camera" },
+    "svc-card3": { "p": "A pace that keeps people watching to the end.", "btn": "Order this service" },
+    "li9": { "li": "Reels and video editing" },
+    "li10": { "li": "Colour grading" },
+    "li11": { "li": "Sound and music" },
+    "li12": { "li": "Subtitles and effects" },
+    "svc-card4": { "p": "Brand and motion graphics that explain the idea in seconds.", "btn": "Order this service" },
+    "li13": { "li": "Post design" },
+    "li14": { "li": "Visual identity" },
+    "li15": { "li": "Motion graphics" },
+    "li16": { "li": "Infographics" },
+    "svc-card5": { "p": "A plan, the posting, replies to people, and a report on what works.", "btn": "Order this service" },
+    "li17": { "li": "Monthly content plan" },
+    "li18": { "li": "Caption writing" },
+    "li19": { "li": "Posting and reply management" },
+    "li20": { "li": "Performance reports" },
+    "svc-card6": { "p": "Your ad reaches the right people at the lowest cost.", "btn": "Order this service" },
+    "li21": { "li": "Facebook and Instagram campaigns" },
+    "li22": { "li": "Audience targeting" },
+    "li23": { "li": "Ad testing" },
+    "li24": { "li": "Results tracking" },
+    "svc-card7": { "btn": "Order this service" }
+  },
+
+  "services_s3": {
+    "kicker": "How we work",
+    "h2": "Four steps",
+    "li1": { "h3": "The idea", "p": "We get the work and the audience." },
+    "li2": { "h3": "The script", "p": "Every word has a reason." },
+    "li3": { "h3": "The shoot", "p": "Framing, light and sound." },
+    "li4": { "h3": "The edit and delivery", "p": "A cut that is ready to publish." },
+    "kicker_2": "How we work",
+    "h2_2": "Clear from the start",
+    "p": "We tell you what will be done, when, and what we need from you.",
+    "p_2": "No surprises in the middle. You see the work as it happens and you make changes before delivery.",
+    "btn": "Start a project"
+  },
+
+  "services_s5": {
+    "kicker": "What sets us apart",
+    "h2": "Three things",
+    "value1": { "h3": "One accountable team", "p": "You talk to the same people from the first day to the last." },
+    "value2": { "h3": "Delivered on time", "p": "Clear schedules, and every promise kept." },
+    "value3": { "h3": "Ready to publish", "p": "You get a cut you can post right away, in the right sizes." },
+    "empty": "Percentage",
+    "stat-label": "Client satisfaction"
+  },
+
+  "services_s6": {
+    "h2": "Not sure what you need?",
+    "p": "Tell us about the work and we will tell you what fits it."
+  },
+
+  "work_s1": {
+    "h1": "Our work in editing, shooting and motion graphics",
+    "p": "We are putting the samples together. For now, message us on WhatsApp and we will send them right away."
+  },
+
+  "work_s2": {
+    "div": "Reels",
+    "div_2": "Ads",
+    "div_3": "Motion graphics",
+    "div_4": "Product shoots",
+    "div_5": "Interviews",
+    "div_6": "Social media",
+    "btn": "See samples on WhatsApp"
+  },
+
+  "work_s3": {
+    "h2": "Want work like this for your brand?",
+    "p": "Tell us about the project and we will tell you what fits it."
+  },
+
+  "privacy_s1": {
+    "kicker": "Legal",
+    "p": "In short: your details reach us on WhatsApp when you choose to send them, and we use them for nothing except replying to you."
+  },
+
+  "privacy_s2": {
+    "card1": {
+      "h2": "What happens when you send a message from the site",
+      "p": "The form on the",
+      "p_2": " page does not send your details to any server of ours. When you press \"Open WhatsApp and send\", the message opens in the WhatsApp app on your device, and you decide whether to send it. The site itself stores neither the name, nor the phone, nor the text of the message."
+    },
+    "card2": {
+      "h2": "Details that reach us on WhatsApp",
+      "p": "If you choose to send the message, it reaches us on WhatsApp: the name, the phone, the email if you wrote it, and the text of the message. We use these details only to reply to your enquiry, and we neither sell them nor share them with anyone."
+    },
+    "card3": { "h2": "No accounts and no payment", "p": "The site has no sign-in and no accounts, and there is no payment on the site." },
+    "card4": { "h2": "Cookies and analytics", "p": "The site uses no analytics tools and no ad tracking. The hosting server may log page requests in the ordinary technical way, to run the site and keep it secure." },
+    "card5": { "h2": "Contact numbers", "p": "The phone and WhatsApp numbers on the site are for contact about work." },
+    "card6": {
+      "h2": "If you want to see or delete your details",
+      "p": "Message us on ",
+      "p_2": " or on ",
+      "p_3": ", and we will tell you what we hold and delete it if you ask."
+    },
+    "updated": "Last updated: 9 December 2026"
+  },
+
+  "terms_s1": {
+    "kicker": "Legal",
+    "p": "These terms set out how you use the site and how you contact us."
+  },
+
+  "terms_s2": {
+    "card1": { "h2": "Using the site", "p": "The site presents Shark Media's services and is how you reach us. By using the site you agree to these terms." },
+    "card2": {
+      "h2": "The services",
+      "p": "We offer seven services: scriptwriting, shooting, video editing, graphics and motion graphics, social media management, media buying and websites. The details of each service are on the ",
+      "a": "services",
+      "p_2": " page."
+    },
+    "card3": { "h2": "Prices and schedules", "p": "No prices are listed on the site. The price and the timeline are agreed in a separate quote before any work starts." },
+    "card4": { "h2": "Content and ownership", "p": "The logo, the copy and the site design belong to Shark Media, and may not be copied or used without permission." },
+    "card5": { "h2": "Material you send us", "p": "If you send material such as photos, videos or a logo, you are responsible for owning it or having the right to use it." },
+    "card6": { "h2": "Contact and payment", "p": "Contact happens on WhatsApp or by phone. There is no payment on the site." },
+    "card7": { "h2": "Updates to the terms", "p": "We may update these terms from time to time, and the last update is written below." },
+    "updated": "Last updated: 9 December 2026"
+  },
+
+  "meta_index": {
+    "title": "Video editing and shooting in Alexandria | Shark Media",
+    "description": "Video editing in Alexandria, lecture and ad shoots, graphic design, social media management and scriptwriting. Shark Media, one team from idea to delivery.",
+    "og_title": "Video editing and shooting in Alexandria | Shark Media",
+    "og_description": "Video editing in Alexandria, lecture and ad shoots, graphic design, social media management and scriptwriting. Shark Media, one team from idea to delivery."
+  },
+  "meta_services": {
+    "title": "Services: video editing, shooting and graphic design | Shark Media",
+    "description": "Shark Media services in Alexandria: scriptwriting, lecture and ad shoots, video editing, graphics and motion graphics, social media management, media buying and websites.",
+    "og_title": "Services: video editing, shooting and graphic design | Shark Media",
+    "og_description": "Shark Media services in Alexandria: scriptwriting, lecture and ad shoots, video editing, graphics and motion graphics, social media management, media buying and websites."
+  },
+  "meta_about": {
+    "title": "About us: a media production team in Alexandria | Shark Media",
+    "description": "Shark Media is a media production team in Alexandria, accountable from the first draft of the script to the delivered video and design. Meet the way we work, our values and the team behind your project.",
+    "og_title": "About us: a media production team in Alexandria | Shark Media",
+    "og_description": "Shark Media is a media production team in Alexandria, accountable from the first draft of the script to the delivered video and design. Meet the way we work, our values and the team behind your project."
+  },
+  "meta_work": {
+    "title": "Our work: reels, ads and motion graphics from Alexandria | Shark Media",
+    "description": "Samples of Shark Media's work: reels, short ads, motion graphics and social media designs, with the same shooting and editing standards on every project, from idea to publishing.",
+    "og_title": "Our work: reels, ads and motion graphics from Alexandria | Shark Media",
+    "og_description": "Samples of Shark Media's work: reels, short ads, motion graphics and social media designs, with the same shooting and editing standards on every project, from idea to publishing."
+  },
+  "meta_contact": {
+    "title": "Contact Shark Media: WhatsApp and phone in Alexandria, Egypt",
+    "description": "Message us on WhatsApp or call, and tell us about your work in two lines. Shark Media is in Alexandria, and we answer requests for video editing, shooting and graphic design.",
+    "og_title": "Contact Shark Media: WhatsApp and phone in Alexandria, Egypt",
+    "og_description": "Message us on WhatsApp or call, and tell us about your work in two lines. Shark Media is in Alexandria, and we answer requests for video editing, shooting and graphic design."
+  },
+  "meta_privacy": {
+    "title": "Privacy policy: your data at Shark Media | Shark Media",
+    "description": "What happens to your data when you contact Shark Media: the messages you send on WhatsApp or from the site, the files that reach us, how we keep them and when we delete them.",
+    "og_title": "Privacy policy: your data at Shark Media | Shark Media",
+    "og_description": "What happens to your data when you contact Shark Media: the messages you send on WhatsApp or from the site, the files that reach us, how we keep them and when we delete them."
+  },
+  "meta_terms": {
+    "title": "Terms and conditions | Shark Media in Alexandria",
+    "description": "The terms for using the Shark Media site and services: prices and schedules, content and ownership, the material you send us, contact and payment, how we update the terms, and what you are entitled to.",
+    "og_title": "Terms and conditions | Shark Media in Alexandria",
+    "og_description": "The terms for using the Shark Media site and services: prices and schedules, content and ownership, the material you send us, contact and payment, how we update the terms, and what you are entitled to."
+  },
+
+  "prices": {
+    "kicker": "Prices",
+    "h2": "Clear prices from the start",
+    "p": "Each service with its own price, the monthly packages, and every price already discounted.",
+    "offer": "50% off for the first 3 clients",
+    "group1_title": "Single services",
+    "group3_title": "Teachers offers",
+    "group2_title": "Monthly packages",
+    "note": "Prices are in Egyptian pounds, and the offer is for the first 3 clients.",
+    "btn": "Chat on WhatsApp ←",
+    "single": [
+      {
+        "id": "reel-edit",
+        "name": "Reel edit",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "The reel: editing on the client's own footage, without shooting."
+      },
+      {
+        "id": "hour",
+        "name": "3-hour shoot",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "The three hours: shooting with camera, lighting and sound, without editing."
+      },
+      {
+        "id": "day",
+        "name": "Full shoot day",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "The day: 8 hours of shooting. The client takes all the footage, with no set number of videos, and editing is not included in the price."
+      },
+      {
+        "id": "script-reel",
+        "name": "Reel or short ad script",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "A hook in the first seconds that stops the scroll, plus alternative hooks to choose from. The full script runs 30 to 60 seconds, with shooting notes, a caption ready to publish and one revision."
+      },
+      {
+        "id": "script-video",
+        "name": "Explainer video script",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "An opening that introduces the project from the first seconds, plus alternative hooks to choose from. The full script runs up to 3 minutes with the scene order and shooting notes, with a caption ready to publish and one revision."
+      },
+      {
+        "id": "script-lecture",
+        "name": "Lecture script",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "An opening that gets students' attention from the first seconds, and the full script with breaks and questions. Shooting notes and a caption ready to publish, a short cut of the same lecture for social, and one revision."
+      },
+      {
+        "id": "web-price",
+        "name": "Professional website",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "The site: a design in your company's identity, up to 5 pages, delivered in two weeks, with the domain and hosting in your name.",
+        "note": "Need more pages, animation or an order basket like this site? The full site starts at EGP 25,000.",
+        "work_label": "Our work",
+        "work_text": "This website",
+        "svc_line": "A website that lets people looking for your work find you and trust you.",
+        "svc_bullets": [
+          { "text": "A design in your company's identity, not a ready-made template" },
+          { "text": "Up to 5 pages: home, services, about, work, contact" },
+          { "text": "Arabic first, and solid on mobile" },
+          { "text": "A WhatsApp button and an order form that reaches you right away" },
+          { "text": "Delivered in two weeks, with the domain and hosting in your name" }
+        ]
+      },
+      {
+        "id": "media",
+        "name": "Media buying",
+        "price": "20% of the ad budget",
+        "price_tail": "of the ad budget",
+        "detail": "The month: 20% of the ad budget, written into the quote before we start. The budget is paid to Meta from your own account."
+      },
+      {
+        "id": "graphic",
+        "name": "Graphic design",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "The design: any social media size, with no limit on the number."
+      }
+    ],
+    "lectures": [
+      {
+        "id": "lecture-hour",
+        "name": "One-hour lecture with editing",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "Shooting a full one-hour lecture in the centre or the hall, and the full edit with captions and breaks."
+      },
+      {
+        "id": "lecture-4h",
+        "name": "4-hour lecture with editing",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "Four hours of shooting and the edit of the full lecture, at a lower price than four hours booked separately."
+      },
+      {
+        "id": "teachers",
+        "name": "Teachers package",
+        "currency": "EGP",
+        "unit": "/ month",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "4 hours of shooting in the centre or the hall where you teach, 4 reels fully edited from the shoot, 4 designs, and a monthly posting schedule."
+      }
+    ],
+    "packs": [
+      {
+        "id": "starter",
+        "name": "Starter package",
+        "currency": "EGP",
+        "unit": "/ month",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "Two designs and two reels edited from the client's footage, without shooting, plus a posting schedule"
+      },
+      {
+        "id": "content",
+        "name": "Content package",
+        "currency": "EGP",
+        "unit": "/ month",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "4 designs, 4 reels edited from the client's footage without shooting, and a posting schedule"
+      },
+      {
+        "id": "growth",
+        "name": "Growth package",
+        "currency": "EGP",
+        "unit": "/ month",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "8 designs, 8 reels from one shoot day with the editing, message management and ad management."
+      },
+      {
+        "id": "partner",
+        "name": "Partner package",
+        "currency": "EGP",
+        "unit": "/ month",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "12 designs and 12 reels from two shoot days, a weekly report and a script for every video, for one large client or a restaurant running ads."
+      }
+    ]
+  }
+}

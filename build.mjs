@@ -3,7 +3,7 @@
 //
 // اللوپ: {{#each prices.single}} ... {{/each}} — جوه اللوپ تقدر تستخدم {{name}} أو {{prices.kicker}}
 // الشرط: {{#if old_price}} ... {{/if}} و{{#unless old_price}} ... {{/unless}}
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, basename } from 'node:path';
 
@@ -64,10 +64,33 @@ function flatten(obj, prefix, out) {
 }
 
 // كل ملف content/<name>.json بيبقى مساحة أسماء <name>.*
-const data = {};
+const rawContent = {};
 for (const f of readdirSync(join(root, 'content'))) {
   if (!f.endsWith('.json')) continue;
-  flatten(JSON.parse(readFileSync(join(root, 'content', f), 'utf8')), basename(f, '.json'), data);
+  rawContent[basename(f, '.json')] = JSON.parse(readFileSync(join(root, 'content', f), 'utf8'));
+}
+
+// النسخة الإنجليزية: content/en/overlay.json فيه نفس مساحات الأسماء، وبيتدمج فوق العربي.
+// المصفوفات بتتطابق بالـid لو موجود، وإلا بالترتيب.
+function deepMerge(base, over) {
+  if (Array.isArray(base) && Array.isArray(over)) {
+    const out = base.slice();
+    over.forEach((o, i) => {
+      let idx = i;
+      if (o && typeof o === 'object' && o.id != null) {
+        const found = out.findIndex((x) => x && typeof x === 'object' && x.id === o.id);
+        if (found >= 0) idx = found;
+      }
+      out[idx] = idx in out ? deepMerge(out[idx], o) : o;
+    });
+    return out;
+  }
+  if (base && typeof base === 'object' && over && typeof over === 'object') {
+    const out = Object.assign({}, base);
+    for (const [k, v] of Object.entries(over)) out[k] = k in base ? deepMerge(base[k], v) : v;
+    return out;
+  }
+  return over;
 }
 
 // كروت الأسعار: بنعرّض كل كارت باسم معرّفه الثابت كمان (prices.byId.reel.price)
@@ -77,6 +100,7 @@ const problems = [];
 // الحقول الاختيارية: لو اللوحة شالت الحقل وهو فاضي، بنعامله كـ فاضي بدل ما البيلد يقف.
 const OPTIONAL_CARD_FIELDS = ['currency', 'unit', 'old_label', 'old_price', 'old_currency', 'line', 'detail', 'note', 'work_label', 'work_text', 'work_url', 'work_domain'];
 
+function prepPrices(data) {
 // الباكات بتتعلّم لوحدها (مش حقل في اللوحة)
 for (const card of data['prices.packs'] || []) card.is_pack = true;
 
@@ -107,7 +131,24 @@ if (Array.isArray(data['prices.single']) || Array.isArray(data['prices.packs']) 
     }
     data[`prices.byId.${id}.is_number`] = isNumber(card.price);
   });
+  }
 }
+
+// ستور مستقل لكل لغة: العربي من غير overlay، والإنجليزي بالدمج.
+function loadStore(overlay) {
+  const store = {};
+  for (const [scope, obj] of Object.entries(rawContent)) {
+    const merged = overlay && overlay[scope] ? deepMerge(obj, overlay[scope]) : obj;
+    Object.assign(store, flatten(merged, scope, {}));
+  }
+  prepPrices(store);
+  return store;
+}
+
+const data = loadStore(null);
+const enOverlayPath = join(root, 'content', 'en', 'overlay.json');
+const enOverlay = existsSync(enOverlayPath) ? JSON.parse(readFileSync(enOverlayPath, 'utf8')) : {};
+const dataEn = loadStore(enOverlay);
 
 function isNumber(v) {
   return /^[0-9][0-9,.\u0660-\u0669]*$/.test(String(v == null ? '' : v).trim());
@@ -225,11 +266,60 @@ function render(tpl, scopes, page, problems) {
   return out;
 }
 
+// ---------- النسخة الإنجليزية: /en/<page>.html ----------
+const enDir = join(root, 'en');
+mkdirSync(enDir, { recursive: true });
+
+// نصوص الهيكل (الناف بار والفوتر والـaria) اللي مكتوبة عربي جوه القوالب.
+const chromePath = join(root, 'content', 'en', 'chrome.json');
+const chrome = existsSync(chromePath) ? JSON.parse(readFileSync(chromePath, 'utf8')) : {};
+const chromeKeys = Object.keys(chrome).sort((a, b) => b.length - a.length);
+
+function applyChrome(html) {
+  let out = html;
+  for (const ar of chromeKeys) {
+    if (out.includes(ar)) out = out.split(ar).join(chrome[ar]);
+  }
+  return out;
+}
+
+// مسارات الملفات المحلية (css/js/صور) في /en/ بتحتاج خطوة لفوق.
+function prefixAssets(html) {
+  return html.replace(/\b(href|src|srcset|poster)="([^"]*)"/g, (all, attr, value) => {
+    if (!value || EXTERNAL.test(value.trim())) return all;
+    const parts = value.split(',').map((part) => {
+      const m = part.match(/^(\s*)(\S+)([\s\S]*)$/);
+      if (!m) return part;
+      const bare = m[2].split('?')[0].replace(/^\.?\//, '');
+      return ASSET_EXT.test(bare) ? `${m[1]}../${m[2]}${m[3]}` : part;
+    });
+    return `${attr}="${parts.join(',')}"`;
+  });
+}
+
+const ARABIC = /[\u0600-\u06FF][^<]*/g;
+
+function pageVars(lang, page) {
+  return {
+    'page.lang': lang,
+    'page.dir': lang === 'en' ? 'ltr' : 'rtl',
+    'page.slug': page,
+    'page.self_label': lang === 'en' ? 'EN' : 'AR',
+    'page.alt_label': lang === 'en' ? 'AR' : 'EN',
+    'page.alt_lang': lang === 'en' ? 'ar' : 'en',
+    'page.alt_href': lang === 'en' ? '../' + page : 'en/' + page,
+  };
+}
+
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
-  const out = render(tpl, [data], page, problems);
-  writeFileSync(join(root, page), stampUrls(out));
+  writeFileSync(join(root, page), stampUrls(render(tpl, [data, pageVars('ar', page)], page, problems)));
+
+  const en = applyChrome(render(tpl, [dataEn, pageVars('en', page)], page, problems));
+  const left = en.match(ARABIC);
+  if (left) problems.push(`${page} (EN): عربي لسه في الصفحة: ${left.slice(0, 8).map((s) => s.trim().slice(0, 40)).join(' | ')}`);
+  writeFileSync(join(enDir, page), prefixAssets(stampUrls(en)));
 }
 
 const hard = problems.filter((p) => !p.startsWith('SOFT '));
