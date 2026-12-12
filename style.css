@@ -1073,3 +1073,13 @@ html[lang="en"] .hero-slogan { display: none; }
 
 .price-grid.cols-4 .price-value { font-size: 30px; }
 .price-grid.cols-4 .price-value .price-suffix { font-size: 13px; font-weight: 600; white-space: nowrap; opacity: .85; }
+
+/* ---------- English (LTR): زراير الكارت تتنقل يمين والنص ياخد مساحتها شمال ---------- */
+html[dir="ltr"] .price-more,
+html[dir="ltr"] .price-add { left: auto; right: 12px; }
+html[dir="ltr"] .price-card { padding-inline-end: 22px; padding-inline-start: 62px; }
+html[dir="ltr"] .price-card.is-wide { padding-inline-start: 22px; }
+
+html[dir="ltr"] .price-name { padding-inline-end: 40px; }
+.price-grid.cols-4 .price-value { font-size: 26px; gap: 6px; }
+.price-grid.cols-4 .price-value .price-suffix { font-size: 12px; }
