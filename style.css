@@ -995,7 +995,7 @@ body.has-basket .wa-float { display: none; }
 
 /* ---------- hero: full-bleed illustration (direction B) ---------- */
 .hero--bleed { background: #0B1A24; }
-.hero--bleed .hero-wave { display: none; }
+.hero--bleed .hero-wave { z-index: 1; opacity: .5; }
 .hero-bg { position: absolute; inset: -9% 0 0 0; z-index: 0; display: block; margin: 0; pointer-events: none; }
 .hero-bg picture { display: block; width: 100%; height: 100%; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
@@ -1007,9 +1007,21 @@ body.has-basket .wa-float { display: none; }
 .hero--bleed .wrap, .hero--bleed > p.lead, .hero--bleed .hero-actions { position: relative; z-index: 2; }
 .hero--bleed h1.hero-h1, .hero--bleed p.lead.lead-split { text-shadow: 0 2px 20px rgba(6,15,22,.72); }
 @media (max-width: 720px) {
-  .hero-bg { inset: -8% 0 0 0; }
-  .hero-bg img { object-position: 50% 50%; }
-  .hero-bg::after { background:
-    radial-gradient(128% 40% at 50% 30%, rgba(9,22,31,.92) 0%, rgba(9,22,31,.62) 58%, rgba(9,22,31,0) 86%),
-    linear-gradient(180deg, rgba(11,26,36,.58) 0%, rgba(11,26,36,.34) 38%, rgba(11,26,36,.58) 70%, rgba(11,26,36,.95) 100%); }
+  /* phone: the illustration is its own block under the bar, the type sits under it */
+  .hero--bleed { display: flex; flex-direction: column; }
+  .hero--bleed .hero-bg { position: relative; inset: auto; order: 0; width: 100%; }
+  .hero--bleed .hero-bg picture { height: auto; }
+  .hero--bleed .hero-bg img { height: auto; width: 100%; object-fit: contain; object-position: 50% 50%; }
+  .hero--bleed .hero-bg::after { background: linear-gradient(180deg, rgba(11,26,36,0) 72%, rgba(11,26,36,.92) 100%); }
+  .hero--bleed .wrap { order: 1; }
+  /* headline: two balanced lines (كل الميديا / في مكان واحد) instead of the split grid */
+  .hero--bleed h1.hero-h1 { --c-gap: 0.3em; padding-left: 0; row-gap: 2px; }
+}
+
+/* hero slogan: the approved English line under the Arabic headline */
+.hero-slogan { margin: 16px auto 0; color: #A9C2CF; font-weight: 700; font-size: clamp(11px, 1.05vw, 13.5px);
+  letter-spacing: 0.26em; text-transform: uppercase; direction: ltr; unicode-bidi: isolate; text-align: center; }
+.hero--bleed .hero-slogan { text-shadow: 0 2px 16px rgba(6,15,22,.7); }
+@media (max-width: 720px) {
+  .hero-slogan { margin-top: 12px; font-size: 11px; letter-spacing: 0.2em; white-space: nowrap; }
 }
