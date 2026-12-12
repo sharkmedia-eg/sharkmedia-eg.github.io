@@ -1006,12 +1006,7 @@ body.has-basket .wa-float { display: none; }
     linear-gradient(90deg, rgba(11,26,36,.52) 0%, rgba(11,26,36,0) 15%, rgba(11,26,36,0) 85%, rgba(11,26,36,.52) 100%); }
 .hero--bleed .wrap, .hero--bleed > p.lead, .hero--bleed .hero-actions { position: relative; z-index: 2; }
 .hero--bleed h1.hero-h1, .hero--bleed p.lead.lead-split { text-shadow: 0 2px 20px rgba(6,15,22,.72); }
-@media (min-width: 721px) {
-  .hero--bleed h1.hero-h1 { --c-gap: 0.5em; padding-left: 0; }
-  .hero--bleed p.lead.lead-split { --c-gap: 0.4em; padding-left: 0; }
-}
 @media (max-width: 720px) {
-  .hero--bleed h1.hero-h1 { --c-gap: 0.35em; padding-left: 0; }
   .hero-bg { inset: -8% 0 0 0; }
   .hero-bg img { object-position: 50% 50%; }
   .hero-bg::after { background:
