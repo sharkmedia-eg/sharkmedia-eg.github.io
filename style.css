@@ -776,6 +776,15 @@ html.intro-on, html.intro-on body { overflow: hidden; }
   .hero h1.hero-h1 .hx-m > span:nth-child(4) { grid-area: 2 / 3; justify-self: start; text-align: left; color: var(--sky); }
 }
 
+/* wide screens: the h1 box stops at 1100px while the centre gap keeps growing with the
+   viewport, so past ~1500px the two halves got narrower than their own words and the
+   headline broke into three lines. Let the box follow the gap above 1440; below that
+   max(1100px, 74vw) is still exactly 1100px, so the approved 1440 layout is untouched. */
+@media (min-width: 1200px) {
+  .hero--bleed .wrap { max-width: max(1140px, min(74vw, 1440px)); }
+  .hero h1.hero-h1, .hero p.lead.lead-split { max-width: max(1100px, min(calc(74vw - 40px), 1400px)); }
+}
+
 /* brand font metrics: keep the split hero lead balanced instead of orphaning a word */
 .hero p.lead.lead-split, .hero p.lead.lead-split .lr, .hero p.lead.lead-split .ll { text-wrap: balance; }
 
