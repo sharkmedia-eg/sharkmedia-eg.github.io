@@ -138,6 +138,32 @@
     </div>
   </section>
 
+  <section class="section promos promos--work" id="promos">
+    <div class="wrap">
+      <div class="promos-head">
+        <p class="kicker">{{work_promos.kicker}}</p>
+        <h2>{{work_promos.h2}}</h2>
+        <p>{{work_promos.p}}</p>
+      </div>
+      <div class="promos-grid">
+        {{#each work_promos.items}}
+        <article class="promo">
+          <button class="promo-frame" type="button" data-show-reel data-yt="{{yt}}" aria-label="{{title}}">
+            <img class="promo-cover" src="https://i.ytimg.com/vi/{{yt}}/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+            <span class="promo-badge">{{tag}}</span>
+            <span class="promo-len">{{len}}</span>
+            <span class="promo-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          </button>
+          <div class="promo-meta">
+            <h3>{{title}}</h3>
+            <p>{{text}}</p>
+          </div>
+        </article>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="reels-head">
@@ -268,6 +294,7 @@
   });
 })();
 </script>
+<script src="promo.js" defer></script>
 <script src="splash-combo.js"></script>
 <script>
 (function(){
@@ -284,4 +311,3 @@
 <script src="https://shark-media-bot.sharkmedia.workers.dev/widget.js?v=20261212a" defer></script>
 </body>
 </html>
-
