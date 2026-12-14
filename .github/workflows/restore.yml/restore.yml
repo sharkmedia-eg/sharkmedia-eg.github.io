@@ -1,0 +1,54 @@
+name: Restore assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Decode the payload
+        run: |
+          set -e
+          cat _restore/p01 _restore/p02 _restore/p03 _restore/p04 _restore/p05 _restore/p06 _restore/p07 _restore/p08 _restore/p09 _restore/p10 _restore/p11 > /tmp/all.b64
+          wc -c /tmp/all.b64
+          OFF=0
+          dec() {
+            slug=$1; target=$2; want=$3; n=$4
+            dd if=/tmp/all.b64 bs=1 skip=$OFF count=$n of=/tmp/$slug.b64 status=none
+            OFF=$((OFF+n))
+            mkdir -p "$(dirname "$target")"
+            base64 -d /tmp/$slug.b64 > "$target"
+            got=$(sha256sum "$target" | cut -d' ' -f1)
+            if [ "$got" != "$want" ]; then echo "MISMATCH $slug"; exit 1; fi
+            echo "ok $slug $(wc -c < "$target")"
+          }
+          dec work_home content/work_home.json 1c178a52fad04ca2ccf2b998b67fa01b73710bc85d94fbdd80d0c858b243ae1a 1504
+          dec work_promos content/work_promos.json 1dc091963bca97ef88afce9f7b3690badafd3429a065321126121771d8fd231e 1348
+          dec overlay content/en/overlay.json 077fc6b16662eaa5a8a0afd1ea9bc49c30aefbd664c7be50e86b743acb5d308e 37224
+          dec index_src src/index.html b8569f63db05affdb59f4fe3341d35759f60b078c7c7b325d3375e00fdbdc2aa 53420
+          dec work_src src/work.html f6302f8e24d1d05c39f1a4b4f36b5ace219eee4f937c2d965d8d71ea4d06b08a 48076
+          dec promo promo.js 6e6022e2f9eca28ffa8d104bf907994e9c9001b484b1e1e93ab95914aa079e25 2596
+          dec style style.css 76be442eb60a61c4999117b1c3c09b562bbb1495d49b5e7116939a515dddbdcc 118872
+          dec buildmjs build.mjs af088b8cf16f63c06bac058ce15692ddf8035035fb2b73f36d3dafc396e3b482 17984
+          dec v30 video/shark-promo-30s.mp4 e11d0a1cbeb55461dddee7b74105be757eff4e7a98accc53fd070e0efea91525 1431528
+          dec v15 video/shark-promo-15s.mp4 843dae0ee4df2b5fd0469cc86faa39b699bb604171a4f6953c1d14dec486d6de 736612
+          dec p30 img/promo-30s.jpg 2e6610ccd9876c96079d3ef5029f0e41bfff033fa0a42264a212a29763b17fbf 72120
+          dec p15 img/promo-15s.jpg fc96bf2e73858c6aee461702419e10db3a92c703229e845db5d89e197d973d5a 35476
+          echo "payload done"
+      - name: Build pages
+        run: node build.mjs
+      - name: Commit
+        run: |
+          set -e
+          rm -rf _restore
+          rm -f .github/workflows/restore.yml
+          git config user.name "sharkmedia-bot"
+          git config user.email "sharkmedia-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Portfolio section after the services, promo videos and posters"
+          git push
