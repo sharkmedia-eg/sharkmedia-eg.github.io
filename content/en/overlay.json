@@ -727,7 +727,7 @@
  "work_reels": {
   "kicker": "Reels",
   "h2": "Our work for lawyers",
-  "p": "Seven reels we worked on for lawyers: one legal question per reel, in Arabic with clear on-screen captions. Tap any card to play it right here.",
+  "p": "Nine pieces we worked on for lawyers: seven reels, one legal question per reel, plus a location promo and an office teaser. In Arabic with clear on-screen captions. Tap any card to play it right here.",
   "tag": "Legal reel",
   "cta_label": "First step",
   "cta_title": "Need a reel for your project?",
@@ -736,32 +736,50 @@
   "items": [
    {
     "id": "mufti",
-    "title": "Does the mufti's opinion matter to a judge's ruling?"
+    "title": "Does the mufti's opinion matter to a judge's ruling?",
+    "tag": "Legal reel"
    },
    {
     "id": "zawag-kasirat",
-    "title": "Child marriage"
+    "title": "Child marriage",
+    "tag": "Legal reel"
    },
    {
     "id": "taharosh",
-    "title": "Harassment"
+    "title": "Harassment",
+    "tag": "Legal reel"
    },
    {
     "id": "gawaz-kasirat",
-    "title": "Marriage of minors"
+    "title": "Marriage of minors",
+    "tag": "Legal reel"
    },
    {
     "id": "nasab",
-    "title": "Scammer or just clever? The law does not protect the gullible"
+    "title": "Scammer or just clever? The law does not protect the gullible",
+    "tag": "Legal reel"
    },
    {
     "id": "ebtezaz",
-    "title": "Online blackmail"
+    "title": "Online blackmail",
+    "tag": "Legal reel"
    },
    {
     "id": "dollar",
-    "title": "If you get caught with a dollar"
+    "title": "If you get caught with a dollar",
+    "tag": "Legal reel"
+   },
+   {
+    "id": "majd-location",
+    "title": "Location promo for Al-Majd law firm",
+    "tag": "Promo"
+   },
+   {
+    "id": "majd-teaser",
+    "title": "Law office teaser",
+    "tag": "Teaser"
    }
   ]
  }
 }
+
