@@ -1237,3 +1237,89 @@ html[dir="ltr"] .price-name { padding-inline-end: 40px; }
 @media (min-width: 1024px) {
   .reel-cta { grid-column: span 1; }
 }
+
+
+/* ---------- company promos (home + work) ---------- */
+.promos-head { max-width: 46em; margin: 0 0 34px; }
+.promos-head h2 { margin: 12px 0 0; font-size: clamp(24px, 5vw, 40px); font-weight: 800; color: var(--white); line-height: 1.28; }
+.promos-head p { margin: 14px 0 0; color: var(--muted); }
+
+.promos-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; justify-content: center; }
+.promo { min-width: 0; display: grid; gap: 16px; align-content: start; }
+.promo-frame {
+  position: relative; border-radius: 20px; overflow: hidden; background: #08141F;
+  border: 1px solid rgba(147, 205, 214, .22);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .45);
+  transition: transform .4s cubic-bezier(.22, .61, .36, 1), border-color .3s, box-shadow .4s;
+}
+.promo-frame::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 62% at 50% 118%, rgba(75, 171, 187, .34), rgba(75, 171, 187, 0) 72%);
+  opacity: 0; transition: opacity .45s;
+}
+.promo-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #08141F; }
+.promo-badge, .promo-len {
+  position: absolute; inset-block-start: 14px; z-index: 2;
+  padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  color: var(--sky); background: rgba(8, 20, 32, .66); border: 1px solid rgba(147, 205, 214, .42);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.promo-badge { inset-inline-start: 14px; }
+.promo-len { inset-inline-end: 14px; font-family: "Minasans", "Montserrat", sans-serif; letter-spacing: .1em; color: #fff; }
+.promo-play {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; z-index: 2;
+  translate: -50% -50%; width: 58px; height: 58px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #fff;
+  background: rgba(8, 20, 32, .44); border: 1px solid rgba(255, 255, 255, .58);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  transition: background .3s, color .3s, border-color .3s, box-shadow .35s;
+}
+.promo-play svg { width: 23px; height: 23px; fill: currentColor; display: block; margin-inline-start: 3px; }
+.promo-play[hidden] { display: none; }
+.promo-meta h3 { margin: 0; font-size: clamp(18px, 4.2vw, 21px); font-weight: 800; color: var(--white); line-height: 1.35; }
+.promo-meta p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+/* reels glimpse on the home page */
+/* the home showcase row: promos and reels as one ordered strip of cards */
+.showcase-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.show-card { flex: 0 1 calc(50% - 7px); min-width: 0; }
+.glance-btn { margin-block-start: 30px; }
+.showcase .promo-len { display: none; }
+button.show-frame { display: block; width: 100%; padding: 0; margin: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.promo-cover { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+
+@media (min-width: 760px) {
+  .promos-grid { grid-template-columns: repeat(2, minmax(0, 368px)); gap: 30px; }
+  .promos--work .promos-grid { grid-template-columns: repeat(2, minmax(0, 392px)); }
+  .promo-play { width: 72px; height: 72px; }
+  .promo-play svg { width: 30px; height: 30px; }
+  .promo-badge, .promo-len { inset-block-start: 16px; font-size: 11.5px; }
+  .promo-badge { inset-inline-start: 16px; }
+  .promo-len { inset-inline-end: 16px; }
+  .showcase-grid { gap: 18px; }
+  .show-card { flex: 0 0 240px; }
+  .promo:hover .promo-frame { transform: translateY(-6px); border-color: rgba(75, 171, 187, .5); box-shadow: 0 34px 70px rgba(0, 0, 0, .55); }
+  .promo:hover .promo-frame::after { opacity: 1; }
+  .promo:hover .promo-play { background: var(--blue); border-color: transparent; color: #08222B; box-shadow: 0 12px 30px rgba(75, 171, 187, .45); }
+}
+@media (max-width: 759px) {
+  .promo-badge { inset-block-start: 10px; inset-inline-start: 10px; font-size: 10px; padding: 3px 9px; }
+  .showcase .promo-meta h3 { font-size: 14px; line-height: 1.4; }
+  .showcase .promo-meta p { font-size: 12.5px; }
+}
+
+/* كارت البرومو من غير صورة: خلفية الهوية + لوجو الشركة في النص */
+.promo-frame--brand {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 50% 12%, rgba(75,171,187,.32), rgba(75,171,187,0) 60%),
+    linear-gradient(180deg, #103145 0%, #0B1A24 72%);
+}
+.promo-frame--brand .promo-brandmark {
+  position: absolute; inset: 0 0 22% 0; margin: auto; z-index: 1;
+  width: 58%; max-width: 220px; height: auto; opacity: .96;
+  filter: drop-shadow(0 10px 26px rgba(0,0,0,.45));
+  pointer-events: none;
+}
+@media (max-width: 719px) { .promo-frame--brand .promo-brandmark { width: 64%; max-width: 150px; } }
