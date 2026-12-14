@@ -140,15 +140,38 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="work-grid" hidden>
-        <div class="slot"><div><span>{{work_s2.span}}</span>{{work_s2.div}}</div></div>
-        <div class="slot"><div><span>{{work_s2.span_2}}</span>{{work_s2.div_2}}</div></div>
-        <div class="slot"><div><span>{{work_s2.span_3}}</span>{{work_s2.div_3}}</div></div>
-        <div class="slot"><div><span>{{work_s2.span_4}}</span>{{work_s2.div_4}}</div></div>
-        <div class="slot"><div><span>{{work_s2.span_5}}</span>{{work_s2.div_5}}</div></div>
-        <div class="slot"><div><span>{{work_s2.span_6}}</span>{{work_s2.div_6}}</div></div>
+      <div class="reels-head">
+        <p class="kicker">{{work_reels.kicker}}</p>
+        <h2>{{work_reels.h2}}</h2>
+        <p>{{work_reels.p}}</p>
       </div>
-      <p style="text-align:center;margin-top:30px"><a class="btn btn-solid" href="https://wa.me/201555033384">{{work_s2.btn}}</a></p>
+      <div class="reels">
+        {{#each work_reels.items}}
+        <article class="reel">
+          <button class="reel-hit" type="button" data-reel data-yt="{{yt}}" aria-label="{{title}}">
+            <img class="reel-cover" src="img/work/{{yt}}.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+            <span class="reel-veil" aria-hidden="true"></span>
+            <span class="reel-glow" aria-hidden="true"></span>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+            <span class="reel-num" aria-hidden="true">{{n}}</span>
+            <span class="reel-meta">
+              <span class="reel-tag">{{work_reels.tag}}</span>
+              <span class="reel-title">{{title}}</span>
+            </span>
+          </button>
+        </article>
+        {{/each}}
+        <article class="reel reel-cta">
+          <a class="reel-cta-in" href="https://wa.me/201555033384">
+            <span class="reel-cta-body">
+              <span class="reel-cta-label">{{work_reels.cta_label}}</span>
+              <strong class="reel-cta-title">{{work_reels.cta_title}}</strong>
+              <span class="reel-cta-text">{{work_reels.cta_text}}</span>
+            </span>
+            <span class="reel-cta-btn">{{work_reels.cta_btn}}</span>
+          </a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -221,6 +244,28 @@
   window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   window.addEventListener('resize', upd);
   upd();
+})();
+</script>
+<script>
+(function(){
+  var hits = document.querySelectorAll('[data-reel]');
+  Array.prototype.forEach.call(hits, function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-yt');
+      if (!id) return;
+      var frame = document.createElement('div');
+      frame.className = 'reel-frame';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      f.title = btn.getAttribute('aria-label') || '';
+      f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.appendChild(f);
+      var card = btn.closest('.reel') || btn.parentNode;
+      card.replaceChild(frame, btn);
+    });
+  });
 })();
 </script>
 <script src="splash-combo.js"></script>
