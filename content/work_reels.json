@@ -1,7 +1,7 @@
 {
   "kicker": "ريلز",
   "h2": "شغلنا لمحامين",
-  "p": "سبعة نماذج من ريلز اشتغلنا عليها لمحامين: مسألة قانونية واحدة في كل ريل، بالعربي وبسبتايتلز واضحة. دوس على أي كارت يتشغّل هنا على طول.",
+  "p": "تسعة نماذج اشتغلنا عليها لمحامين: سبعة ريلز، كل ريل مسألة قانونية واحدة، وكمان برومو موقع وتيزر مكتب. بالعربي وبسبتايتلز واضحة. دوس على أي كارت يتشغّل هنا على طول.",
   "tag": "ريل قانوني",
   "cta_label": "خطوة أولى",
   "cta_title": "عايز ريل لمشروعك؟",
@@ -12,43 +12,73 @@
       "id": "mufti",
       "n": "01",
       "yt": "CXK2DBV7lHQ",
-      "title": "راي المفتي مهم؟ في قرار القاضي"
+      "title": "راي المفتي مهم؟ في قرار القاضي",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/CXK2DBV7lHQ/oar2.jpg"
     },
     {
       "id": "zawag-kasirat",
       "n": "02",
       "yt": "Cf-89OuSCck",
-      "title": "زواج القاصرات"
+      "title": "زواج القاصرات",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/Cf-89OuSCck/oar2.jpg"
     },
     {
       "id": "taharosh",
       "n": "03",
       "yt": "GlSaoADKNns",
-      "title": "التحرش"
+      "title": "التحرش",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/GlSaoADKNns/oar2.jpg"
     },
     {
       "id": "gawaz-kasirat",
       "n": "04",
       "yt": "HoIR6H9Lspc",
-      "title": "جواز القاصرات"
+      "title": "جواز القاصرات",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/HoIR6H9Lspc/oar2.jpg"
     },
     {
       "id": "nasab",
       "n": "05",
       "yt": "dHmh1m3Bg5w",
-      "title": "نصاب ولا ذكي؟؟ القانون لا يحمي المغفلين"
+      "title": "نصاب ولا ذكي؟؟ القانون لا يحمي المغفلين",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/dHmh1m3Bg5w/oar2.jpg"
     },
     {
       "id": "ebtezaz",
       "n": "06",
       "yt": "rrCv8n2J4P0",
-      "title": "الابتزاز الالكتروني"
+      "title": "الابتزاز الالكتروني",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/rrCv8n2J4P0/oar2.jpg"
     },
     {
       "id": "dollar",
       "n": "07",
       "yt": "Wj0s5a1OKZc",
-      "title": "لو اتمسك بـــــــــدولار"
+      "title": "لو اتمسك بـــــــــدولار",
+      "tag": "ريل قانوني",
+      "cover": "https://i.ytimg.com/vi/Wj0s5a1OKZc/oar2.jpg"
+    },
+    {
+      "id": "majd-location",
+      "n": "08",
+      "yt": "SIs8aMHrUOU",
+      "title": "برومو موقع مؤسسة المجد للمحاماة",
+      "tag": "برومو",
+      "cover": "https://i.ytimg.com/vi/SIs8aMHrUOU/maxresdefault.jpg"
+    },
+    {
+      "id": "majd-teaser",
+      "n": "09",
+      "yt": "eeNv1nkeNyo",
+      "title": "تيزر مكتب محاماة",
+      "tag": "تيزر",
+      "cover": "https://i.ytimg.com/vi/eeNv1nkeNyo/maxresdefault.jpg"
     }
   ]
 }
