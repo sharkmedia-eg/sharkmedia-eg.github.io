@@ -311,15 +311,25 @@ function pageVars(lang, page) {
   };
 }
 
+// 2026-12-14: شات الموقع متوقف مؤقتًا لحد ما مفتاح الموديل يرجع.
+// بنعلّق سطر ويدجت البوت في كل صفحة مبنية، عشان أي rebuild ميرجّعهوش.
+const CHAT_WIDGET_TAG = /<script src="https:\/\/shark-media-bot\.sharkmedia\.workers\.dev\/widget\.js[^"]*"[^>]*><\/script>/g;
+function pauseChatWidget(html) {
+  return html.replace(
+    CHAT_WIDGET_TAG,
+    (m) => '<!-- chat widget paused 14 Dec 2026, restore before launch --><!-- ' + m + ' -->'
+  );
+}
+
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const tpl = readFileSync(join(root, 'src', page), 'utf8');
-  writeFileSync(join(root, page), stampUrls(render(tpl, [data, pageVars('ar', page)], page, problems)));
+  writeFileSync(join(root, page), pauseChatWidget(stampUrls(render(tpl, [data, pageVars('ar', page)], page, problems))));
 
   const en = applyChrome(render(tpl, [dataEn, pageVars('en', page)], page, problems));
   const left = en.match(ARABIC);
   if (left) problems.push(`${page} (EN): عربي لسه في الصفحة: ${left.slice(0, 8).map((s) => s.trim().slice(0, 40)).join(' | ')}`);
-  writeFileSync(join(enDir, page), prefixAssets(stampUrls(en)));
+  writeFileSync(join(enDir, page), pauseChatWidget(prefixAssets(stampUrls(en))));
 }
 
 const hard = problems.filter((p) => !p.startsWith('SOFT '));
