@@ -727,7 +727,7 @@
  "work_reels": {
   "kicker": "Reels",
   "h2": "Our work for lawyers",
-  "p": "Nine pieces we worked on for lawyers: seven reels, one legal question per reel, plus a location promo and an office teaser. In Arabic with clear on-screen captions. Tap any card to play it right here.",
+  "p": "Eight pieces we worked on for lawyers: six reels, one legal question per reel, plus a location promo and an office teaser. In Arabic with clear on-screen captions. Tap any card to play it right here.",
   "tag": "Legal reel",
   "cta_label": "First step",
   "cta_title": "Need a reel for your project?",
@@ -735,8 +735,13 @@
   "cta_btn": "Chat on WhatsApp",
   "items": [
    {
-    "id": "mufti",
-    "title": "Does the mufti's opinion matter to a judge's ruling?",
+    "id": "majd-teaser",
+    "title": "Law office teaser",
+    "tag": "Teaser"
+   },
+   {
+    "id": "dollar",
+    "title": "If you get caught with a dollar",
     "tag": "Legal reel"
    },
    {
@@ -745,13 +750,13 @@
     "tag": "Legal reel"
    },
    {
-    "id": "taharosh",
-    "title": "Harassment",
+    "id": "mufti",
+    "title": "Does the mufti's opinion matter to a judge's ruling?",
     "tag": "Legal reel"
    },
    {
-    "id": "gawaz-kasirat",
-    "title": "Marriage of minors",
+    "id": "taharosh",
+    "title": "Harassment",
     "tag": "Legal reel"
    },
    {
@@ -765,19 +770,9 @@
     "tag": "Legal reel"
    },
    {
-    "id": "dollar",
-    "title": "If you get caught with a dollar",
-    "tag": "Legal reel"
-   },
-   {
     "id": "majd-location",
     "title": "Location promo for Al-Majd law firm",
     "tag": "Promo"
-   },
-   {
-    "id": "majd-teaser",
-    "title": "Law office teaser",
-    "tag": "Teaser"
    }
   ]
  },
@@ -805,9 +800,9 @@
     "title": "Caught with dollars? What the law says"
    },
    {
-    "id": "gawaz",
+    "id": "zawag-kasirat",
     "tag": "Legal reel",
-    "title": "Marriage of minors"
+    "title": "Child marriage"
    }
   ]
  },
