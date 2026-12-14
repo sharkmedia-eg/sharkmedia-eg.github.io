@@ -780,6 +780,56 @@
     "tag": "Teaser"
    }
   ]
+ },
+ "work_home": {
+  "kicker": "Selected work",
+  "h2": "PORTFOLIO",
+  "p": "The company promo we made ourselves, plus reels from our work. Tap any card to play it right here.",
+  "fallback": "Download the video",
+  "all_label": "See all our work",
+  "all_arrow": "→",
+  "items": [
+   {
+    "id": "promo30",
+    "tag": "Shark Media promo",
+    "title": "The Shark Media promo, 30 seconds"
+   },
+   {
+    "id": "promo15",
+    "tag": "Shark Media promo",
+    "title": "The 15-second cut"
+   },
+   {
+    "id": "dollar",
+    "tag": "Legal reel",
+    "title": "Caught with dollars? What the law says"
+   },
+   {
+    "id": "gawaz",
+    "tag": "Legal reel",
+    "title": "Marriage of minors"
+   }
+  ]
+ },
+ "work_promos": {
+  "kicker": "Company promo",
+  "h2": "The Shark Media promo",
+  "p": "The ad we made for ourselves: the identity and the whole service list in 30 and 15 seconds. Tap a video to play it right here.",
+  "items": [
+   {
+    "id": "promo30",
+    "len": "30 seconds",
+    "tag": "Shark Media promo",
+    "title": "The Shark Media promo, 30 seconds",
+    "text": "The identity and all seven services, from script to media buying, in 30 seconds."
+   },
+   {
+    "id": "promo15",
+    "len": "15 seconds",
+    "tag": "Shark Media promo",
+    "title": "The 15-second cut",
+    "text": "The same idea condensed into 15 seconds, built for reels and stories."
+   }
+  ]
  }
 }
-
