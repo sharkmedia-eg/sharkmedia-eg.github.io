@@ -1219,3 +1219,21 @@ html[dir="ltr"] .price-card.is-wide { padding-inline-start: 22px; }
 html[dir="ltr"] .price-name { padding-inline-end: 40px; }
 .price-grid.cols-4 .price-value { font-size: 26px; gap: 6px; }
 .price-grid.cols-4 .price-value .price-suffix { font-size: 12px; }
+
+/* 2026-12-14: سبعة ريلز + كارت CTA — الصفوف بتفضل مكتملة على ٢ و٣ و٤ أعمدة.
+   على الموبايل (٢ أعمدة) الريل السابع بيقف لوحده في الصف، فبينزل في النص بنص العرض.
+   على ٣ أعمدة كارت الـCTA بياخد عمودين عشان الصف الأخير يكتمل، وعلى ٤ أعمدة بياخد عمود واحد.
+   لو اتزاد ريل تامن: امسح بلوك الموبايل ده، ورجّع span كارت الـCTA لعمود واحد على ٣ أعمدة كمان. */
+@media (max-width: 719px) {
+  .reels > .reel:nth-last-child(2):nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 6px);
+  }
+}
+@media (min-width: 720px) {
+  .reel-cta { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .reel-cta { grid-column: span 1; }
+}
