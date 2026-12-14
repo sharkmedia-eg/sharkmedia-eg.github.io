@@ -223,6 +223,46 @@
   </section>
 
 
+  <section class="section showcase" id="work">
+    <div class="wrap">
+      <div class="promos-head">
+        <p class="kicker">{{work_home.kicker}}</p>
+        <h2>{{work_home.h2}}</h2>
+        <p>{{work_home.p}}</p>
+      </div>
+      <div class="showcase-grid">
+        {{#each work_home.items}}
+        <article class="promo show-card">
+          {{#if yt}}
+          <button class="promo-frame show-frame" type="button" data-show-reel data-yt="{{yt}}" aria-label="{{title}}">
+            <img class="promo-cover" src="https://i.ytimg.com/vi/{{yt}}/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+            <span class="promo-badge">{{tag}}</span>
+            <span class="promo-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          </button>
+          {{/if}}
+          {{#unless yt}}
+          <div class="promo-frame{{#unless poster}} promo-frame--brand{{/unless}}">
+            {{#unless poster}}<img class="promo-brandmark" src="img/logo-horizontal-white.png" alt="Shark Media" width="240" height="60" loading="lazy">{{/unless}}
+            <video class="promo-video"{{#if poster}} poster="{{poster}}"{{/if}} width="720" height="1280" preload="none" playsinline webkit-playsinline aria-label="{{title}}">
+              <source src="{{file}}" type="video/mp4">
+              <a href="{{file}}">{{work_home.fallback}}</a>
+            </video>
+            <span class="promo-badge">{{badge}}</span>
+            <span class="promo-len">{{len}}</span>
+            <button class="promo-play" type="button" aria-label="{{title}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+          </div>
+          {{/unless}}
+          <div class="promo-meta">
+            <h3>{{title}}</h3>
+            {{#if text}}<p>{{text}}</p>{{/if}}
+          </div>
+        </article>
+        {{/each}}
+      </div>
+      <a class="btn btn-line glance-btn" href="work.html">{{work_home.all_label}} <span aria-hidden="true">{{work_home.all_arrow}}</span></a>
+    </div>
+  </section>
+
 <section class="section pricing" id="prices">
   <div class="wrap">
     <div class="section-head">
@@ -525,6 +565,7 @@
 })();
 </script>
 <script src="reveal.js"></script>
+<script src="promo.js" defer></script>
 <div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#0B1A24;z-index:9000">
   <div class="intro-glow"></div>
   <div class="intro-lock">
