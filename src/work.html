@@ -149,7 +149,7 @@
         {{#each work_promos.items}}
         <article class="promo">
           <button class="promo-frame" type="button" data-show-reel data-yt="{{yt}}" aria-label="{{title}}">
-            <img class="promo-cover" src="https://i.ytimg.com/vi/{{yt}}/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+            <img class="promo-cover" src="{{cover}}" alt="" width="720" height="1280" loading="eager" fetchpriority="high" decoding="async">
             <span class="promo-badge">{{tag}}</span>
             <span class="promo-len">{{len}}</span>
             <span class="promo-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
@@ -175,7 +175,7 @@
         {{#each work_reels.items}}
         <article class="reel">
           <button class="reel-hit" type="button" data-reel data-yt="{{yt}}" aria-label="{{title}}">
-            <img class="reel-cover" src="{{cover}}" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+            <img class="reel-cover" src="{{cover}}" alt="" width="720" height="1280" loading="lazy" decoding="async">
             <span class="reel-veil" aria-hidden="true"></span>
             <span class="reel-glow" aria-hidden="true"></span>
             <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
