@@ -234,7 +234,7 @@ a { color: inherit; text-decoration: none; }
 .reel-hit {
   position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; margin: 0;
   border: 1px solid rgba(147, 205, 214, 0.18); border-radius: 16px; overflow: hidden;
-  background: var(--card); color: inherit; font: inherit; text-align: start; cursor: pointer;
+  background: linear-gradient(155deg, #163743 0%, #0F2531 46%, #0B1A24 100%); color: inherit; font: inherit; text-align: start; cursor: pointer;
   -webkit-tap-highlight-color: transparent; isolation: isolate;
   transition: transform .38s cubic-bezier(.22, .61, .36, 1), border-color .3s, box-shadow .38s;
 }
@@ -1247,7 +1247,8 @@ html[dir="ltr"] .price-name { padding-inline-end: 40px; }
 .promos-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; justify-content: center; }
 .promo { min-width: 0; display: grid; gap: 16px; align-content: start; }
 .promo-frame {
-  position: relative; border-radius: 20px; overflow: hidden; background: #08141F;
+  position: relative; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(155deg, #163743 0%, #0F2531 46%, #0B1A24 100%);
   border: 1px solid rgba(147, 205, 214, .22);
   box-shadow: 0 26px 60px rgba(0, 0, 0, .45);
   transition: transform .4s cubic-bezier(.22, .61, .36, 1), border-color .3s, box-shadow .4s;
