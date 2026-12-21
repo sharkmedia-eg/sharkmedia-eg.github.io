@@ -313,8 +313,11 @@ function pageVars(lang, page) {
 
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
-  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://shark-media-bot.sharkmedia.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self' data:; connect-src 'self' https://shark-media-bot.sharkmedia.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">`;
+  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">`;
+  // شات الموقع اتشال (٢١ ديسمبر ٢٠٢٦) — بنشيل أي وسم للويدجت من الصفحات وقت البناء.
+  const WIDGET_RX = /<script>window\.SHARK_BOT=[\s\S]*?<\/script>\s*<script[^>]*workers\.dev\/widget\.js[^>]*><\/script>\s*/g;
   const tpl = readFileSync(join(root, 'src', page), 'utf8')
+    .replace(WIDGET_RX, '')
     .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP_META);
   writeFileSync(join(root, page), stampUrls(render(tpl, [data, pageVars('ar', page)], page, problems)));
 
