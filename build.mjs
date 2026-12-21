@@ -313,7 +313,9 @@ function pageVars(lang, page) {
 
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
-  const tpl = readFileSync(join(root, 'src', page), 'utf8');
+  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://shark-media-bot.sharkmedia.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self' data:; connect-src 'self' https://shark-media-bot.sharkmedia.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">`;
+  const tpl = readFileSync(join(root, 'src', page), 'utf8')
+    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP_META);
   writeFileSync(join(root, page), stampUrls(render(tpl, [data, pageVars('ar', page)], page, problems)));
 
   const en = applyChrome(render(tpl, [dataEn, pageVars('en', page)], page, problems));
