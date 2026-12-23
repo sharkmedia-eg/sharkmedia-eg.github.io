@@ -1,6 +1,6 @@
 /* سلة الطلب: بتجمع الخدمات من صفحة الخدمات والباكات من صفحة الرئيسية، وبتبعتهم في رسالة واتساب واحدة. */
 (function () {
-  var WA = 'https://wa.me/201555033384';
+  var WA = 'https://wa.me/201055798817';
   // اللغة بتتحدد من الصفحة نفسها: الصفحات الإنجليزية عليها lang="en".
   var LANG = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
   var T = {
