@@ -25,7 +25,7 @@ function assetHash(rel) {
   return h;
 }
 
-const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico)$/i;
+const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico|woff2?)$/i;
 const EXTERNAL = /^(?:[a-z]+:|\/\/|#)/i;
 
 function stampOne(url) {
@@ -336,4 +336,14 @@ if (hard.length) {
   console.error('قيم ناقصة:\n' + hard.slice(0, 40).join('\n'));
   process.exit(1);
 }
+// ---------- بصمة الخطوط جوه style.css ----------
+// الخطوط مش بتتبصم من الصفحات لأنها متكتوبة في الـCSS، فبنبصمها هنا.
+const cssPath = join(root, 'style.css');
+const cssBefore = readFileSync(cssPath, 'utf8');
+const cssAfter = cssBefore.replace(/url\("?(fonts\/[^"')?]+\.woff2)"?\)/g, (all, rel) => {
+  const h = assetHash(rel);
+  return h ? `url("${rel}?v=${h}")` : all;
+});
+if (cssAfter !== cssBefore) writeFileSync(cssPath, cssAfter);
+
 console.log(`تم بناء ${pages.length} صفحات`);
