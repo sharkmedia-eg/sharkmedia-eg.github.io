@@ -42,13 +42,19 @@ var SHARK_CURSOR = {
   measure();
   window.addEventListener('resize', measure);
 
+  var raf = 0;
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     tx = e.clientX; ty = e.clientY;
     if (!seen) { seen = true; x = tx; y = ty; el.classList.add('on'); }
+    start();
   }, { passive: true });
 
   function frame(now) {
+    raf = 0;
+    if (!seen) return;            /* nothing to follow until the pointer has moved once */
     var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
     last = now;
     if (seen) {
@@ -68,10 +74,12 @@ var SHARK_CURSOR = {
       var sway = Math.sin(phase * 5.2) * 2.6 * (sp > 60 ? 1 : 0.45);
       el.style.transform = 'translate3d(' + (x - W) + 'px,' + (y - H * AY) + 'px,0) rotate(' +
         (a + sway).toFixed(2) + 'deg) scaleY(' + flip + ')';
+      /* settled: park the loop until the pointer moves again (it used to run at 60fps forever) */
+      if (Math.abs(tx - x) < 0.15 && Math.abs(ty - y) < 0.15 && Math.abs(tAng - ang) < 0.15) { last = 0; return; }
     }
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  start();
 
   window.__sharkVariant = variant;
   window.__setSharkVariant = function (v) {

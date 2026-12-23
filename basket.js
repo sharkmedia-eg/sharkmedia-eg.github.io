@@ -212,19 +212,40 @@
 
   if (sweeps.length) {
     var CYCLE = 7500, DUR = 1200, STAG = 500, FROM = -10, TO = 26;
-    var place = function (ms) {
+    var t0 = performance.now(), last = 0, raf = 0, timer = 0, live = true;
+    function place(ms) {
       for (var i = 0; i < sweeps.length; i++) {
         var p = (ms % CYCLE) - i * STAG;
         var x = (p < 0 || p > DUR) ? FROM : (FROM + (p / DUR) * (TO - FROM));
         sweeps[i].setAttribute('x', x.toFixed(2));
       }
-    };
-    var t0 = performance.now(), last = 0;
-    var frame = function (now) {
-      if (now - last > 28) { last = now; place(now - t0); }
-      requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
+    }
+    function activeAt(ms) {
+      var m = ms % CYCLE;
+      for (var i = 0; i < sweeps.length; i++) { var p = m - i * STAG; if (p >= 0 && p <= DUR) return true; }
+      return false;
+    }
+    function schedule(ms) {
+      if (timer || raf) return;
+      timer = setTimeout(function () { timer = 0; last = 0; raf = requestAnimationFrame(frame); }, ms);
+    }
+    function frame(now) {
+      raf = 0;
+      if (!live || document.hidden) { schedule(700); return; }
+      var ms = now - t0;
+      if (ms - last > 28) { last = ms; place(ms); }
+      if (activeAt(ms)) raf = requestAnimationFrame(frame);
+      else schedule(Math.min(1000, CYCLE - (ms % CYCLE) + 20));
+    }
+    /* the sweep only runs while the cards that carry it are near the viewport */
+    var host = sweeps[0].ownerSVGElement && sweeps[0].ownerSVGElement.closest
+      ? sweeps[0].ownerSVGElement.closest('section') : null;
+    if (host && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { live = e.isIntersecting; if (live) schedule(0); });
+      }, { rootMargin: '200px' }).observe(host);
+    }
+    schedule(0);
   }
 
   if (clearEl) {

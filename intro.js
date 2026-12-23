@@ -3,6 +3,16 @@
   var el = document.getElementById('intro');
   var root = document.documentElement;
   if (!el) { root.classList.add('intro-done'); return; }
+  var seen = false;
+  try {
+    seen = sessionStorage.getItem('smIntro') === '1';
+    sessionStorage.setItem('smIntro', '1');
+  } catch (e) {}
+  if (seen || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    root.classList.add('intro-done');
+    return;
+  }
   root.classList.add('intro-on');
   var done = false;
   function out() {
@@ -27,6 +37,7 @@
     var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (rm.matches) return;
     var root = document.documentElement;
+    var sea = document.querySelector('.sea') || root;   /* vars land on the sea layer only */
     var keys = ['x1', 'y1', 'x2', 'y2', 'x3', 'y3'];
     var cur = { x1: 0, y1: 0, x2: 0, y2: 0, x3: 0, y3: 0 };
     var raf = 0;
@@ -40,7 +51,10 @@
         y3: -Math.min(y * 0.32, 260) + Math.sin(y / 700 + 0.6) * 9
       };
     }
-    function frame() {
+    var lastT = 0;
+    function frame(now) {
+      if (now && now - lastT < 32) { raf = requestAnimationFrame(frame); return; }
+      lastT = now || 0;
       var y = window.pageYOffset || root.scrollTop || 0;
       var t = want(y), moving = false;
       for (var i = 0; i < keys.length; i++) {
@@ -48,12 +62,12 @@
         if (Math.abs(d) > 0.12) { moving = true; }
         cur[k] += d * 0.085;
       }
-      root.style.setProperty('--x1', cur.x1.toFixed(1) + 'px');
-      root.style.setProperty('--d1', cur.y1.toFixed(1) + 'px');
-      root.style.setProperty('--x2', cur.x2.toFixed(1) + 'px');
-      root.style.setProperty('--d2', cur.y2.toFixed(1) + 'px');
-      root.style.setProperty('--x3', cur.x3.toFixed(1) + 'px');
-      root.style.setProperty('--d3', cur.y3.toFixed(1) + 'px');
+      sea.style.setProperty('--x1', cur.x1.toFixed(1) + 'px');
+      sea.style.setProperty('--d1', cur.y1.toFixed(1) + 'px');
+      sea.style.setProperty('--x2', cur.x2.toFixed(1) + 'px');
+      sea.style.setProperty('--d2', cur.y2.toFixed(1) + 'px');
+      sea.style.setProperty('--x3', cur.x3.toFixed(1) + 'px');
+      sea.style.setProperty('--d3', cur.y3.toFixed(1) + 'px');
       raf = moving ? requestAnimationFrame(frame) : 0;
     }
     function kick() { if (!raf) { raf = requestAnimationFrame(frame); } }
