@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{meta_index.title}}</title>
-<style>html,body{background:#0B1A24}</style>
+<style>html,body{background:#030542}</style>
 <meta name="description" content="{{meta_index.description}}">
 <link rel="alternate" hreflang="ar" href="{{base_url}}/{{page.slug}}">
 <link rel="alternate" hreflang="en" href="{{base_url}}/en/{{page.slug}}">
@@ -465,7 +465,7 @@
       }
       if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = 'rgba(147,205,214,' + alpha + ')';
+    ctx.strokeStyle = 'rgba(102,179,255,' + alpha + ')';
     ctx.lineWidth = width;
     ctx.stroke();
   }
@@ -488,7 +488,7 @@
     for (j = 0; j < stars.length; j++){
       var st = stars[j];
       ctx.globalAlpha = 0.30 + 0.45 * Math.abs(Math.sin(t * st.s + st.p));
-      ctx.fillStyle = '#EFF3F4';
+      ctx.fillStyle = '#EDF6FF';
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, 6.2832);
       ctx.fill();
@@ -566,7 +566,7 @@
 </script>
 <script src="reveal.js"></script>
 <script src="promo.js" defer></script>
-<div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#0B1A24;z-index:9000">
+<div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#030542;z-index:9000">
   <div class="intro-glow"></div>
   <div class="intro-lock">
     <img class="intro-mark" src="img/shark-mark-white.svg" alt="">
