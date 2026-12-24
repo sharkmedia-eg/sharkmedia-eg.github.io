@@ -5,7 +5,7 @@
   "nav_about": "About",
   "nav_work": "Work",
   "foot_contact": "Contact",
-  "cta_whatsapp": "Chat on WhatsApp",
+  "cta_whatsapp": "Ask for the details",
   "foot_quick": "Quick links",
   "svc_script": "Scriptwriting",
   "svc_shoot": "Shooting",
@@ -24,14 +24,14 @@
   "kicker_first": "First step"
  },
  "index_s1": {
-  "hr": "All media in",
-  "hl": "one place",
-  "hr_2": "All",
-  "hl_2": "media",
-  "hr_3": "in",
-  "hl_3": "one place",
-  "lr": "Script, shooting, editing, graphics, social media,",
-  "ll": "and media buying. One team from the first idea to the final cut.",
+  "hr": "Your work",
+  "hl": "at its best",
+  "hr_2": "Your",
+  "hl_2": "work",
+  "hr_3": "at its",
+  "hl_3": "best",
+  "lr": "Script, shooting, editing, graphics, social media and media buying.",
+  "ll": "One team that sharpens how your project looks, from the first idea to the final cut.",
   "btn": "Chat on WhatsApp ←",
   "btn_2": "See our services"
  },
@@ -120,7 +120,7 @@
  "index_s9": {
   "kicker": "Start a project",
   "h2": "Got an idea?",
-  "p": "One message on WhatsApp and we will reply."
+  "p": "Every project needs something different. Tell us about your business and your goal, and we will help you find the service or package that fits."
  },
  "about_s1": {
   "h1": "Media production in Alexandria",
@@ -240,7 +240,7 @@
   "h2": "What people ask before we start",
   "faq1": {
    "summary": "How long does a project take?",
-   "p": "It depends on the type of work and its size. We understand the brief first, and we tell you what will be done and when before we start.",
+   "p": "It depends on the type of work and its size. The professional website takes two weeks from design approval, and for everything else we write the timeline into the quote before we start.",
    "ph-line": "On average a project takes ",
    "ph": "Timeline",
    "summary_2": "How does the work start, and what do you need from me?",
@@ -250,16 +250,18 @@
    "summary_4": "Who owns the final files?",
    "p_4": "You get a final cut ready to publish, in the right sizes. The usage rights for the files are agreed with us before the work starts.",
    "summary_5": "How do revisions work?",
-   "p_5": "You see the work as it happens and you make changes before delivery. Revisions happen at the editing stage.",
+   "p_5": "You see the work as it happens and you make changes before delivery. Revisions happen at the editing stage, and we write how many are included into the quote before we start.",
    "ph-line_3": "Revisions per project: ",
    "ph_2": "Revisions",
    "summary_6": "How is payment split?",
-   "p_6": "We write the payment details into the quote before we start.",
+   "p_6": "Work starts with a 50% deposit of the project value, and the rest on delivery. The details go into the quote before we start.",
    "ph-line_4": "Payment is split in two stages: ",
    "ph_3": "Share",
    "ph-line_5": "% up front before the work starts, and ",
    "ph_4": "Share",
-   "ph-line_6": "% on delivery."
+   "ph-line_6": "% on delivery.",
+   "summary_7": "What is not included in the price?",
+   "p_7": "The ad budget itself is not included in any price, it is paid to Meta from your own account. Shooting is not included in the Starter and Content packages, since they work on your own footage, and editing is not included in the shooting price. Any work beyond what the offer lists is priced before we do it."
   }
  },
  "stats": {
@@ -562,8 +564,8 @@
   "group1_title": "Single services",
   "group3_title": "Offers for teachers",
   "group2_title": "Monthly packages",
-  "note": "Prices are in Egyptian pounds, and the offer is for the first 3 clients.",
-  "btn": "Chat on WhatsApp ←",
+  "note": "Prices in Egyptian pounds, and the offer is for the first 3 clients. Payment: 50% up front before the work starts, and 50% on delivery.",
+  "btn": "Book a project consultation ←",
   "single": [
    {
     "id": "reel-edit",
@@ -693,7 +695,18 @@
     "unit": "/ month",
     "old_label": "was",
     "old_currency": "EGP",
-    "detail": "Two designs and two reels edited from the client's footage, without shooting, plus a posting schedule"
+    "detail": "",
+    "bullets": [
+     {
+      "text": "2 designs and 2 edited reels on your own footage"
+     },
+     {
+      "text": "Monthly posting schedule"
+     },
+     {
+      "text": "No shooting included, shooting is priced separately"
+     }
+    ]
    },
    {
     "id": "content",
@@ -702,7 +715,18 @@
     "unit": "/ month",
     "old_label": "was",
     "old_currency": "EGP",
-    "detail": "4 designs, 4 reels edited from the client's footage without shooting, and a posting schedule"
+    "detail": "",
+    "bullets": [
+     {
+      "text": "4 designs and 4 edited reels on your own footage"
+     },
+     {
+      "text": "Monthly posting schedule"
+     },
+     {
+      "text": "No shooting included, shooting is priced separately"
+     }
+    ]
    },
    {
     "id": "growth",
@@ -711,7 +735,18 @@
     "unit": "/ month",
     "old_label": "was",
     "old_currency": "EGP",
-    "detail": "8 designs, 8 reels from one shoot day with the editing, message management and ad management."
+    "detail": "",
+    "bullets": [
+     {
+      "text": "8 designs and 8 edited reels from one shoot day"
+     },
+     {
+      "text": "Message management and ad management (ad budget not included)"
+     },
+     {
+      "text": "Any shooting beyond that day is priced separately"
+     }
+    ]
    },
    {
     "id": "partner",
@@ -720,7 +755,18 @@
     "unit": "/ month",
     "old_label": "was",
     "old_currency": "EGP",
-    "detail": "12 designs and 12 reels from two shoot days, a weekly report and a script for every video, for one large client or a restaurant running ads."
+    "detail": "",
+    "bullets": [
+     {
+      "text": "12 designs and 12 reels from two shoot days"
+     },
+     {
+      "text": "A script for every video and a weekly report"
+     },
+     {
+      "text": "One client, and the ad budget is not included"
+     }
+    ]
    }
   ]
  },
