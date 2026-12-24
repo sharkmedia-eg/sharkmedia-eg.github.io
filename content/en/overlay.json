@@ -573,7 +573,15 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The reel: editing, without shooting."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Editing"
+          },
+          {
+            "text": "No shooting included"
+          }
+        ]
       },
       {
         "id": "hour",
@@ -581,7 +589,15 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The three hours: shooting with camera, lighting and sound, without editing."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Shooting with camera, lighting and sound"
+          },
+          {
+            "text": "Editing not included"
+          }
+        ]
       },
       {
         "id": "day",
@@ -589,7 +605,18 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The day: 8 hours of shooting. The client takes all the footage, with no set number of videos, and editing is not included in the price."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "8 hours of shooting"
+          },
+          {
+            "text": "The client takes all the footage, with no set number of videos"
+          },
+          {
+            "text": "Editing not included in the price"
+          }
+        ]
       },
       {
         "id": "script-reel",
@@ -597,7 +624,24 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "A hook in the first seconds that stops the scroll, plus alternative hooks to choose from. The full script runs 30 to 60 seconds, with shooting notes, a caption ready to publish and one revision."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "A hook in the first seconds that stops the scroll"
+          },
+          {
+            "text": "Alternative hooks to choose from"
+          },
+          {
+            "text": "The full script runs 30 to 60 seconds"
+          },
+          {
+            "text": "Shooting notes and a caption ready to publish"
+          },
+          {
+            "text": "One revision"
+          }
+        ]
       },
       {
         "id": "script-video",
@@ -605,7 +649,24 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "An opening that introduces the project from the first seconds, plus alternative hooks to choose from. The full script runs up to 3 minutes with the scene order and shooting notes, with a caption ready to publish and one revision."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "An opening that introduces the project from the first seconds"
+          },
+          {
+            "text": "Alternative hooks to choose from"
+          },
+          {
+            "text": "The full script runs up to 3 minutes with the scene order"
+          },
+          {
+            "text": "Shooting notes and a caption ready to publish"
+          },
+          {
+            "text": "One revision"
+          }
+        ]
       },
       {
         "id": "script-lecture",
@@ -613,7 +674,24 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "An opening that gets students' attention from the first seconds, and the full script with breaks and questions. Shooting notes and a caption ready to publish, a short cut of the same lecture for social, and one revision."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "An opening that gets students' attention from the first seconds"
+          },
+          {
+            "text": "The full script with breaks and questions"
+          },
+          {
+            "text": "Shooting notes and a caption ready to publish"
+          },
+          {
+            "text": "A short cut of the same lecture for social"
+          },
+          {
+            "text": "One revision"
+          }
+        ]
       },
       {
         "id": "web-price",
@@ -621,8 +699,8 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The site: a design in your company's identity, up to 5 pages, delivered in two weeks, with the domain and hosting in your name.",
-        "note": "Need more pages, animation or an order basket like this site? The full site is EGP 25,000, was 50,000.",
+        "detail": "",
+        "note": "Need more pages, animation or an order basket like this site? The full site is EGP 15,000, was 30,000.",
         "work_label": "Our work",
         "work_text": "This website",
         "svc_line": "A website that lets people looking for your work find you and trust you.",
@@ -642,6 +720,17 @@
           {
             "text": "Delivered in two weeks, with the domain and hosting in your name"
           }
+        ],
+        "bullets": [
+          {
+            "text": "A design in your company's identity, up to 5 pages"
+          },
+          {
+            "text": "Delivered in two weeks"
+          },
+          {
+            "text": "The domain and hosting in your name"
+          }
         ]
       },
       {
@@ -649,7 +738,12 @@
         "name": "Media buying",
         "price": "20% of the ad budget",
         "price_tail": "of the ad budget",
-        "detail": "The month: 20% of the ad budget, with a minimum of EGP 5,000 a month. Written into the quote before we start. The budget is paid to Meta from your own account."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "20% of the ad budget, minimum EGP 3,000 a month"
+          }
+        ]
       },
       {
         "id": "graphic",
@@ -657,7 +751,18 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The design: any social media size. The number is set in the quote before we start, up to 10 designs a month."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Any social media size"
+          },
+          {
+            "text": "The number is set in the quote before we start"
+          },
+          {
+            "text": "Up to 10 designs a month"
+          }
+        ]
       },
       {
         "id": "social",
@@ -666,7 +771,21 @@
         "unit": "/ month",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The month: a content plan, caption writing, posting and replies to messages and comments, and a performance report."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "A content plan"
+          },
+          {
+            "text": "Caption writing"
+          },
+          {
+            "text": "Posting and replies to messages and comments"
+          },
+          {
+            "text": "A performance report"
+          }
+        ]
       }
     ],
     "lectures": [
@@ -676,7 +795,18 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "Shooting a full one-hour lecture in the centre or the hall, and the full edit of the lecture with captions and breaks (not reels)."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Shooting a full one-hour lecture in the centre or the hall"
+          },
+          {
+            "text": "The full edit of the lecture with captions and breaks"
+          },
+          {
+            "text": "Not reels"
+          }
+        ]
       },
       {
         "id": "lecture-4h",
@@ -684,7 +814,15 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "Four hours of shooting and the full lecture edits, cheaper than booking four one-hour lectures (EGP 10,000)."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Four hours of shooting and the full lecture edits"
+          },
+          {
+            "text": "Cheaper than booking four one-hour lectures (EGP 10,000)"
+          }
+        ]
       },
       {
         "id": "teachers",
