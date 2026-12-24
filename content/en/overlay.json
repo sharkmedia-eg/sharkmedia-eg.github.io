@@ -261,7 +261,7 @@
       "ph_4": "Share",
       "ph-line_6": "% on delivery.",
       "summary_7": "What is not included in the price?",
-      "p_7": "The ad budget itself is not included in any price, it is paid to Meta from your own account. Shooting is not included in the Starter and Content packages, since they work on your own footage, and editing is not included in the shooting price. Any work beyond what the offer lists is priced before we do it."
+      "p_7": "The ad budget itself is not included in any price, it is paid to Meta from your own account. Shooting is included in the Content and Growth packages, and editing is not included in the shooting price on its own. Any work beyond what the offer lists is priced before we do it."
     }
   },
   "stats": {
@@ -573,7 +573,7 @@
         "currency": "EGP",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "The reel: editing on the client's own footage, without shooting."
+        "detail": "The reel: editing, without shooting."
       },
       {
         "id": "hour",
@@ -698,26 +698,6 @@
     ],
     "packs": [
       {
-        "id": "starter",
-        "name": "Starter package",
-        "currency": "EGP",
-        "unit": "/ month",
-        "old_label": "was",
-        "old_currency": "EGP",
-        "detail": "",
-        "bullets": [
-          {
-            "text": "2 designs and 2 edited reels"
-          },
-          {
-            "text": "Monthly posting schedule"
-          },
-          {
-            "text": "No shooting included, shooting is priced separately"
-          }
-        ]
-      },
-      {
         "id": "content",
         "name": "Content package",
         "currency": "EGP",
@@ -730,10 +710,10 @@
             "text": "4 designs and 4 edited reels"
           },
           {
-            "text": "Monthly posting schedule"
+            "text": "Filming for the 4 reels"
           },
           {
-            "text": "No shooting included, shooting is priced separately"
+            "text": "Monthly posting schedule"
           }
         ]
       },
