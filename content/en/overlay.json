@@ -693,7 +693,21 @@
         "unit": "/ month",
         "old_label": "was",
         "old_currency": "EGP",
-        "detail": "4 hours of shooting in the centre or the hall where you teach, 4 reels fully edited from the shoot (not the full lecture edit), 4 designs, and a monthly posting schedule."
+        "detail": "",
+        "bullets": [
+          {
+            "text": "4 fully edited reels"
+          },
+          {
+            "text": "4 hours of shooting at the centre or the hall where you teach"
+          },
+          {
+            "text": "4 designs"
+          },
+          {
+            "text": "Monthly posting schedule"
+          }
+        ]
       }
     ],
     "packs": [
