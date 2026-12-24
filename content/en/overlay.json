@@ -600,6 +600,22 @@
         ]
       },
       {
+        "id": "studio",
+        "name": "Studio shoot — 3 hours",
+        "currency": "EGP",
+        "old_label": "was",
+        "old_currency": "EGP",
+        "detail": "",
+        "bullets": [
+          {
+            "text": "Shot in our studio with lighting and backdrop"
+          },
+          {
+            "text": "Editing not included"
+          }
+        ]
+      },
+      {
         "id": "day",
         "name": "Full shoot day",
         "currency": "EGP",
