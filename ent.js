@@ -49,6 +49,90 @@
   function lerp(a, b, p) { return a + (b - a) * p; }
   function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
 
+
+  /* ---------- the entrance's own full-screen background ---------- */
+  /* Built here, not in the page markup: one place to change it, and the page HTML stays as it was. */
+  var bgEl = document.getElementById('entBg');
+  if (!bgEl && ent) {
+    bgEl = document.createElement('div');
+    bgEl.className = 'ent-bg';
+    bgEl.id = 'entBg';
+    bgEl.innerHTML = '<div class="bg-base"></div>'
+      + '<div class="bg-rays" id="entRays">'
+      + '<i style="--a:-52deg;--w:9vw;--b:15px"></i><i style="--a:-40deg;--w:6vw;--b:12px"></i>'
+      + '<i style="--a:-30deg;--w:13vw;--b:17px"></i><i style="--a:-21deg;--w:5vw;--b:11px"></i>'
+      + '<i style="--a:-13deg;--w:10vw;--b:14px"></i><i style="--a:-5deg;--w:4vw;--b:10px"></i>'
+      + '<i style="--a:3deg;--w:15vw;--b:18px"></i><i style="--a:11deg;--w:6vw;--b:12px"></i>'
+      + '<i style="--a:19deg;--w:4vw;--b:10px"></i><i style="--a:27deg;--w:11vw;--b:15px"></i>'
+      + '<i style="--a:36deg;--w:5vw;--b:11px"></i><i style="--a:45deg;--w:9vw;--b:16px"></i>'
+      + '<i style="--a:54deg;--w:6vw;--b:13px"></i></div>'
+      + '<div class="bg-pat" id="entPat"><svg id="entPatSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg></div>'
+      + '<div class="bg-glow"></div><div class="bg-vig"></div>';
+    ent.insertBefore(bgEl, ent.firstChild);
+  }
+  var raysEl = document.getElementById('entRays');
+  var patEl = document.getElementById('entPat');
+  var patSvg = document.getElementById('entPatSvg');
+  var bv = /[?&]bg=(rays|pattern)/.exec(location.search);
+  var bgv = bv ? bv[1] : 'pattern';
+  if (bgEl) {
+    bgEl.setAttribute('data-v', bgv);
+    if (raysEl) raysEl.style.display = bgv === 'rays' ? '' : 'none';
+    if (patEl) patEl.style.display = bgv === 'pattern' ? '' : 'none';
+  }
+
+  function buildPattern() {
+    if (!patSvg || !shark) return;
+    var src = shark.querySelector('path');
+    if (!src) return;
+    var bb;
+    try { bb = src.getBBox(); } catch (e) { return; }
+    if (!bb || !bb.width) return;
+    var tw = 62;                        /* shark width inside one tile, px */
+    var sc = tw / bb.width;
+    var tileW = 196, tileH = 158;
+    var defs = document.createElementNS(NS, 'defs');
+    var p = document.createElementNS(NS, 'pattern');
+    p.setAttribute('id', 'entPatTile');
+    p.setAttribute('width', tileW);
+    p.setAttribute('height', tileH);
+    p.setAttribute('patternUnits', 'userSpaceOnUse');
+    p.setAttribute('patternTransform', 'rotate(-16)');
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('transform',
+      'translate(' + (tileW / 2 - tw / 2 - bb.x * sc).toFixed(2) + ',' +
+                    (tileH / 2 - bb.height * sc / 2 - bb.y * sc).toFixed(2) + ') scale(' + sc.toFixed(5) + ')');
+    var c = src.cloneNode(true);
+    c.removeAttribute('style');
+    c.setAttribute('fill', '#102a86');
+    c.setAttribute('fill-rule', 'evenodd');
+    g.appendChild(c);
+    p.appendChild(g);
+    defs.appendChild(p);
+    patSvg.appendChild(defs);
+    var rect = document.createElementNS(NS, 'rect');
+    rect.setAttribute('x', '0'); rect.setAttribute('y', '0');
+    rect.setAttribute('width', '100%'); rect.setAttribute('height', '100%');
+    rect.setAttribute('fill', 'url(#entPatTile)');
+    patSvg.appendChild(rect);
+  }
+  buildPattern();
+
+  function bgApply(t) {
+    if (!bgEl) return;
+    /* the face holds until the logo starts to travel, then dissolves into the site */
+    var out = clamp((t - 2.55) / 0.50);
+    bgEl.style.opacity = (1 - out).toFixed(3);
+    if (raysEl) {
+      raysEl.style.transform = 'rotate(' + (Math.sin(0.5 * t) * 1.0).toFixed(2) + 'deg) scale(' + (1 + 0.025 * Math.sin(0.85 * t)).toFixed(4) + ')';
+      raysEl.style.opacity = (0.92 + 0.08 * Math.sin(1.5 * t + 0.4)).toFixed(3);
+    }
+    if (patEl) {
+      patEl.style.transform = 'translate3d(' + (-9 * Math.sin(0.30 * t)).toFixed(2) + 'px,' + (13 * Math.sin(0.24 * t + 0.8)).toFixed(2) + 'px,0)';
+      patEl.style.opacity = (0.95 + 0.05 * Math.sin(1.1 * t)).toFixed(3);
+    }
+  }
+
   /* ---------- the living shark: the approved silhouette driven by a travelling wave ---------- */
   var rig = null;
   (function () {
@@ -187,6 +271,7 @@
 
   function apply(t) {
     var p, a;
+    bgApply(t);
 
     /* the light streak sweeps across the water */
     p = clamp((t - T.streak[0]) / (T.streak[1] - T.streak[0]));
@@ -257,7 +342,7 @@
     /* the page arrives */
     var pp = clamp((t - T.page[0]) / (T.page[1] - T.page[0]));
     for (var i = 0; i < pageEls.length; i++) pageEls[i].style.opacity = pp.toFixed(3);
-    scrim.style.opacity = (0.62 * (1 - clamp((t - 2.35) / 0.6))).toFixed(3);
+    scrim.style.opacity = (0.26 * (1 - clamp((t - 2.35) / 0.6))).toFixed(3);
 
     if (t >= T.swap) {
       lock.style.visibility = 'hidden';
@@ -290,7 +375,7 @@
     root.classList.add('ent-on');
     apply(window.__entSeek);
     /* a stray ?ent= in the address bar must never leave the page stuck */
-    setTimeout(finish, 6000);
+    setTimeout(finish, 900000);
     return;
   }
 

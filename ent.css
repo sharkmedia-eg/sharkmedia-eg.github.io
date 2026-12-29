@@ -6,7 +6,7 @@ html.ent-on { overflow: hidden; }
 
 .ent-scrim { position: absolute; inset: 0;
   background: radial-gradient(115% 85% at 50% 44%, rgba(3, 5, 66, .30) 0%, rgba(3, 5, 66, .58) 62%, rgba(3, 5, 66, .72) 100%);
-  opacity: .62; }
+  opacity: .26; }
 
 .ent-streak { position: absolute; inset: 0; overflow: hidden; }
 .ent-streak i { position: absolute; left: 0; top: 0; width: 52vw; height: 3px; opacity: 0;
@@ -44,3 +44,35 @@ html.ent-on { overflow: hidden; }
 }
 
 #entCopy { opacity: 0; }
+
+/* ===== the entrance's own background: a full-screen face, nothing to do with the site hero ===== */
+.ent-bg { position: absolute; inset: 0; overflow: hidden; background: #030542; }
+
+.bg-base { position: absolute; inset: 0;
+  background:
+    radial-gradient(110% 76% at 50% 3%, #0a1466 0%, #060c52 30%, #040647 58%, #030542 80%, #01022e 100%); }
+
+/* A — light rays from above the surface */
+.bg-rays { position: absolute; left: 50%; top: -14%; width: 0; height: 0; transform-origin: 50% 0; }
+.bg-rays i { position: absolute; left: 0; top: 0; height: 140vh;
+  width: var(--w, 8vw); margin-left: calc(var(--w, 8vw) / -2);
+  transform-origin: 50% 0; transform: rotate(var(--a, 0deg));
+  background: linear-gradient(to bottom,
+    rgba(186, 219, 255, .40) 0%, rgba(120, 186, 255, .19) 22%,
+    rgba(72, 150, 255, .06) 52%, rgba(3, 5, 66, 0) 86%);
+  filter: blur(var(--b, 13px));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.95) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,0) 80%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.95) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,0) 80%); }
+
+/* B — the shark-head pattern tile in navy */
+.bg-pat { position: absolute; inset: -12%;
+  -webkit-mask-image: radial-gradient(56% 60% at 50% 46%, rgba(0,0,0,.10) 0%, rgba(0,0,0,.42) 46%, rgba(0,0,0,1) 80%);
+  mask-image: radial-gradient(56% 60% at 50% 46%, rgba(0,0,0,.10) 0%, rgba(0,0,0,.42) 46%, rgba(0,0,0,1) 80%); }
+.bg-pat svg { display: block; width: 100%; height: 100%; }
+
+/* shared: a soft lift behind the lockup, and the vignette */
+.bg-glow { position: absolute; left: 50%; top: 45.5%; width: 78vw; height: 78vw;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(0, 128, 255, .16) 0%, rgba(0, 128, 255, .07) 42%, rgba(3, 5, 66, 0) 76%); }
+.bg-vig { position: absolute; inset: 0;
+  background: radial-gradient(88% 76% at 50% 46%, rgba(3, 5, 66, 0) 40%, rgba(2, 3, 40, .42) 76%, rgba(1, 2, 28, .78) 100%); }
