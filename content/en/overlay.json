@@ -985,21 +985,11 @@
   "work_home": {
     "kicker": "Selected work",
     "h2": "PORTFOLIO",
-    "p": "The company promo we made ourselves, plus reels from our work. Tap any card to play it right here.",
+    "p": "Reels from our work. Tap any card to play it right here.",
     "fallback": "Download the video",
     "all_label": "See all our work",
     "all_arrow": "→",
     "items": [
-      {
-        "id": "promo30",
-        "tag": "Shark Media promo",
-        "title": "The Shark Media promo, 30 seconds"
-      },
-      {
-        "id": "promo15",
-        "tag": "Shark Media promo",
-        "title": "The 15-second cut"
-      },
       {
         "id": "dollar",
         "tag": "Legal reel",
