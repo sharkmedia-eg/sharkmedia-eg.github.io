@@ -308,6 +308,11 @@ function pageVars(lang, page) {
     'page.alt_label': lang === 'en' ? 'AR' : 'EN',
     'page.alt_lang': lang === 'en' ? 'ar' : 'en',
     'page.alt_href': lang === 'en' ? '../' + page : 'en/' + page,
+    'page.self_url': lang === 'en'
+      ? cfg.base_url + '/en/' + (page === 'index.html' ? '' : page)
+      : cfg.base_url + '/' + (page === 'index.html' ? '' : page),
+    'page.url_ar': cfg.base_url + '/' + (page === 'index.html' ? '' : page),
+    'page.url_en': cfg.base_url + '/en/' + (page === 'index.html' ? '' : page),
   };
 }
 
