@@ -70,7 +70,7 @@
     audio = new Audio();
     audio.preload = 'auto';
     audio.src = audioSrc;
-    audio.volume = 0.55;
+    audio.volume = 0.7;
     var audioStarted = false;
     clip.addEventListener('playing', function () {
       if (audioStarted || done) return;
