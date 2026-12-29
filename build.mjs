@@ -25,7 +25,7 @@ function assetHash(rel) {
   return h;
 }
 
-const ASSET_EXT = /\.(?:css|js|mjs|mp4|webm|m4v|webp|png|jpe?g|gif|svg|avif|ico|woff2?)$/i;
+const ASSET_EXT = /\.(?:css|js|mjs|mp4|webm|m4v|webp|png|jpe?g|gif|svg|avif|ico|woff2?|webmanifest)$/i;
 const EXTERNAL = /^(?:[a-z]+:|\/\/|#)/i;
 
 function stampOne(url) {
