@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png?v=85976292">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=1a49d6cc">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=91cd9ec4">
-<link rel="manifest" href="site.webmanifest">
+<link rel="manifest" href="../site.webmanifest">
 <meta property="og:title" content="Video editing and shooting in Alexandria | Shark Media">
 <meta property="og:description" content="Video editing in Alexandria, lecture and ad shoots, graphic design, social media management and scriptwriting. Shark Media, one team from idea to delivery.">
 <meta property="og:type" content="website">
@@ -115,11 +115,18 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../style.css?v=8e527b07">
+<link rel="stylesheet" href="../style.css?v=ab9b79fd">
 <link rel="stylesheet" href="../shark-cursor.css?v=757b7c52">
 <script>(function(){var K="sm-lang";try{var p=localStorage.getItem(K);if(p){var en=document.documentElement.lang==="en";var f=location.pathname.split("/").pop()||"index.html";if(p==="en"&&!en)location.replace("en/"+f+location.search+location.hash);else if(p==="ar"&&en)location.replace("../"+f+location.search+location.hash);}}catch(e){}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.lang-off,a.lang-mini"):null;if(a){try{localStorage.setItem(K,a.getAttribute("hreflang")||"");}catch(e2){}}},true);})();</script>
 </head>
 <body>
+<div class="intro" id="intro">
+  <video class="intro-clip" id="introClip" muted playsinline preload="none" tabindex="-1" aria-hidden="true"
+    data-src="../video/intro-logo-1440.mp4?v=e51dd12d" data-src-small="../video/intro-logo-854.mp4?v=44461dcd"
+    data-poster="../video/intro-logo-poster.jpg?v=a22dbc51"></video>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+<noscript><style>#intro{display:none}</style></noscript>
 <div class="sea" aria-hidden="true"><i></i></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="pillbar">
@@ -1046,15 +1053,9 @@
 </script>
 <script src="../reveal.js?v=2213f3d3"></script>
 <script src="../promo.js?v=bf617622" defer></script>
-<div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#030542;z-index:9000">
-  <div class="intro-glow"></div>
-  <div class="intro-lock">
-    <img class="intro-mark" src="../img/shark-mark-white.svg?v=542901b3" alt="">
-    <span class="intro-word"><img src="../img/wordmark-white.svg?v=07fc67e4" alt=""></span>
-  </div>
-</div>
+
 <script src="../shark-cursor.js?v=aeff239b" defer></script>
-<script src="../intro.js?v=9991d962" defer></script>
+<script src="../intro.js?v=54006cb2" defer></script>
 <script src="../basket.js?v=c356d39d" defer></script>
 </body>
 </html>

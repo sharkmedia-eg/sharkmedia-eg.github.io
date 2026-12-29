@@ -25,7 +25,7 @@ function assetHash(rel) {
   return h;
 }
 
-const ASSET_EXT = /\.(?:css|js|mjs|webp|png|jpe?g|gif|svg|avif|ico|woff2?)$/i;
+const ASSET_EXT = /\.(?:css|js|mjs|mp4|webm|m4v|webp|png|jpe?g|gif|svg|avif|ico|woff2?)$/i;
 const EXTERNAL = /^(?:[a-z]+:|\/\/|#)/i;
 
 function stampOne(url) {
@@ -38,7 +38,7 @@ function stampOne(url) {
 }
 
 function stampUrls(html) {
-  return html.replace(/\b(href|src|srcset|poster)="([^"]*)"/g, (all, attr, value) => {
+  return html.replace(/\b(href|src|srcset|poster|data-src|data-src-small|data-poster)="([^"]*)"/g, (all, attr, value) => {
     if (!value || EXTERNAL.test(value.trim())) return all;
     const next = value
       .split(',')
@@ -285,7 +285,7 @@ function applyChrome(html) {
 
 // مسارات الملفات المحلية (css/js/صور) في /en/ بتحتاج خطوة لفوق.
 function prefixAssets(html) {
-  return html.replace(/\b(href|src|srcset|poster)="([^"]*)"/g, (all, attr, value) => {
+  return html.replace(/\b(href|src|srcset|poster|data-src|data-src-small|data-poster)="([^"]*)"/g, (all, attr, value) => {
     if (!value || EXTERNAL.test(value.trim())) return all;
     const parts = value.split(',').map((part) => {
       const m = part.match(/^(\s*)(\S+)([\s\S]*)$/);

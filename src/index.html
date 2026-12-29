@@ -119,6 +119,13 @@
 <script>(function(){var K="sm-lang";try{var p=localStorage.getItem(K);if(p){var en=document.documentElement.lang==="en";var f=location.pathname.split("/").pop()||"index.html";if(p==="en"&&!en)location.replace("en/"+f+location.search+location.hash);else if(p==="ar"&&en)location.replace("../"+f+location.search+location.hash);}}catch(e){}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.lang-off,a.lang-mini"):null;if(a){try{localStorage.setItem(K,a.getAttribute("hreflang")||"");}catch(e2){}}},true);})();</script>
 </head>
 <body>
+<div class="intro" id="intro">
+  <video class="intro-clip" id="introClip" muted playsinline preload="none" tabindex="-1" aria-hidden="true"
+    data-src="video/intro-logo-1440.mp4" data-src-small="video/intro-logo-854.mp4"
+    data-poster="video/intro-logo-poster.jpg"></video>
+  <button class="intro-skip" id="introSkip" type="button">تخطي</button>
+</div>
+<noscript><style>#intro{display:none}</style></noscript>
 <div class="sea" aria-hidden="true"><i></i></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="pillbar">
@@ -589,13 +596,7 @@
 </script>
 <script src="reveal.js"></script>
 <script src="promo.js" defer></script>
-<div class="intro" id="intro" aria-hidden="true" style="position:fixed;inset:0;background:#030542;z-index:9000">
-  <div class="intro-glow"></div>
-  <div class="intro-lock">
-    <img class="intro-mark" src="img/shark-mark-white.svg" alt="">
-    <span class="intro-word"><img src="img/wordmark-white.svg" alt=""></span>
-  </div>
-</div>
+
 <script src="shark-cursor.js" defer></script>
 <script src="intro.js" defer></script>
 <script src="basket.js" defer></script>
