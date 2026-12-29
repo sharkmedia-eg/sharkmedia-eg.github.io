@@ -289,6 +289,8 @@
     window.__entLayout = function () { layout(); window.__entApply(window.__entSeek); };
     root.classList.add('ent-on');
     apply(window.__entSeek);
+    /* a stray ?ent= in the address bar must never leave the page stuck */
+    setTimeout(finish, 6000);
     return;
   }
 
