@@ -15,6 +15,13 @@
   var clip = el.querySelector('video');
   var skip = el.querySelector('.intro-skip');
   var done = false, watch = 0, cap = 0;
+  var audio = null;
+
+  /* الصوت: بيتشغل مع الكليب. لو المتصفح رفض التشغيل بغير ضغطة، نسكت ونكمل عادي. */
+  function stopAudio() {
+    if (!audio) return;
+    try { audio.pause(); } catch (e) {}
+  }
 
   function remove() {
     root.classList.add('intro-done');
@@ -27,6 +34,7 @@
     done = true;
     clearTimeout(watch); clearTimeout(cap);
     if (clip) { try { clip.pause(); } catch (e) {} }
+    stopAudio();
     if (instant) { remove(); return; }
     el.classList.add('is-out');
     root.classList.add('intro-done');
@@ -56,6 +64,21 @@
     var ms = isFinite(clip.duration) && clip.duration > 0 ? clip.duration * 1000 + 1500 : 6000;
     cap = setTimeout(function () { finish(); }, ms);
   });
+
+  var audioSrc = clip.getAttribute('data-audio');
+  if (audioSrc) {
+    audio = new Audio();
+    audio.preload = 'auto';
+    audio.src = audioSrc;
+    audio.volume = 0.55;
+    var audioStarted = false;
+    clip.addEventListener('playing', function () {
+      if (audioStarted || done) return;
+      audioStarted = true;
+      var ap = audio.play();
+      if (ap && ap.catch) ap.catch(function () { stopAudio(); });
+    });
+  }
 
   clip.src = src;
   var p = clip.play();
