@@ -24,23 +24,36 @@
   for (var i = 0; i < triggers.length; i++) triggers[i].addEventListener('click', open);
 
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  form.addEventListener('change', function () {
+    if (err && err.classList.contains('is-on') && form.querySelector('input[name="service"]:checked')) err.classList.remove('is-on');
+  });
   var x = box.querySelector('.qr-x');
   if (x) x.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && box.classList.contains('is-on')) close();
   });
 
+  var err = document.getElementById('qrErr');
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form);
     var name = String(d.get('name') || '').trim();
     var phone = String(d.get('phone') || '').trim();
-    var svc = String(d.get('service') || '');
-    if (!name || !phone) return;
+    var svcs = d.getAll('service').filter(Boolean);
     var en = (document.documentElement.lang || 'ar').indexOf('en') === 0;
+    if (!name || !phone) return;
+    if (!svcs.length) {
+      if (err) err.classList.add('is-on');
+      var firstChip = box.querySelector('.qr-chip span');
+      if (firstChip) firstChip.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (err) err.classList.remove('is-on');
+    var list = svcs.join(en ? ', ' : '، ');
     var text = en
-      ? 'Hi Shark Media, I am ' + name + '. Service: ' + svc + '. My WhatsApp: ' + phone + '. Please send me the details.'
-      : 'مرحبا شارك ميديا، أنا ' + name + '. الخدمة: ' + svc + '. رقم الواتساب: ' + phone + '. ابعتولي التفاصيل.';
+      ? 'Hi Shark Media, I am ' + name + '. Services: ' + list + '. My WhatsApp: ' + phone + '. Please send me the details.'
+      : 'مرحبا شارك ميديا، أنا ' + name + '. الخدمات: ' + list + '. رقم الواتساب: ' + phone + '. ابعتولي التفاصيل.';
     window.open('https://wa.me/201055798817?text=' + encodeURIComponent(text), '_blank', 'noopener');
     close();
   });

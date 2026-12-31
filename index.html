@@ -115,7 +115,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="style.css?v=d37854ee">
+<link rel="stylesheet" href="style.css?v=55a4c749">
 <link rel="stylesheet" href="shark-cursor.css?v=757b7c52">
 <link rel="stylesheet" href="ent.css?v=f412809b">
 <script>(function(){var K="sm-lang";try{var p=localStorage.getItem(K);if(p){var en=document.documentElement.lang==="en";var f=location.pathname.split("/").pop()||"index.html";if(p==="en"&&!en)location.replace("en/"+f+location.search+location.hash);else if(p==="ar"&&en)location.replace("../"+f+location.search+location.hash);}}catch(e){}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.lang-off,a.lang-mini"):null;if(a){try{localStorage.setItem(K,a.getAttribute("hreflang")||"");}catch(e2){}}},true);})();</script>
@@ -1044,19 +1044,23 @@
     <form>
       <label>الاسم<input name="name" type="text" autocomplete="name" required></label>
       <label>رقم واتساب<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
-      <label>نوع الخدمة<select name="service">
-        <option>مونتاج</option>
-        <option>تصوير</option>
-        <option>كتابة الاسكربت</option>
-        <option>جرافيك وموشن جرافيك</option>
-        <option>إدارة سوشيال ميديا</option>
-        <option>ميديا بايينج</option>
-      </select></label>
+      <fieldset class="qr-field">
+        <legend>نوع الخدمة (ممكن تختار أكتر من واحدة)</legend>
+        <div class="qr-chips">
+          <label class="qr-chip"><input type="checkbox" name="service" value="مونتاج"><span>مونتاج</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="تصوير"><span>تصوير</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="كتابة الاسكربت"><span>كتابة الاسكربت</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="جرافيك وموشن جرافيك"><span>جرافيك وموشن جرافيك</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="إدارة سوشيال ميديا"><span>إدارة سوشيال ميديا</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="ميديا بايينج"><span>ميديا بايينج</span></label>
+        </div>
+        <p class="qr-err" id="qrErr">اختار خدمة واحدة على الأقل.</p>
+      </fieldset>
       <button class="qr-send" type="submit">ابعت على واتساب</button>
     </form>
   </div>
 </div>
 
-<script src="request.js?v=621c4a4b" defer></script>
+<script src="request.js?v=01775714" defer></script>
 </body>
 </html>

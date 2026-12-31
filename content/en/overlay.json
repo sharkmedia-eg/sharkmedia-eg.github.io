@@ -28,7 +28,9 @@
     "qr_phone": "WhatsApp number",
     "qr_service": "Service",
     "qr_send": "Send on WhatsApp",
-    "qr_close": "Close"
+    "qr_close": "Close",
+    "qr_service_multi": "Service (pick as many as you like)",
+    "qr_err": "Pick at least one service."
   },
   "index_s1": {
     "hr": "Your work",

@@ -6,14 +6,18 @@
     <form>
       <label>{{shared.qr_name}}<input name="name" type="text" autocomplete="name" required></label>
       <label>{{shared.qr_phone}}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
-      <label>{{shared.qr_service}}<select name="service">
-        <option>{{shared.svc_edit}}</option>
-        <option>{{shared.svc_shoot}}</option>
-        <option>{{shared.svc_script}}</option>
-        <option>{{shared.svc_graphic}}</option>
-        <option>{{shared.svc_social}}</option>
-        <option>{{shared.svc_buying}}</option>
-      </select></label>
+      <fieldset class="qr-field">
+        <legend>{{shared.qr_service_multi}}</legend>
+        <div class="qr-chips">
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_edit}}"><span>{{shared.svc_edit}}</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_shoot}}"><span>{{shared.svc_shoot}}</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_script}}"><span>{{shared.svc_script}}</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_graphic}}"><span>{{shared.svc_graphic}}</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_social}}"><span>{{shared.svc_social}}</span></label>
+          <label class="qr-chip"><input type="checkbox" name="service" value="{{shared.svc_buying}}"><span>{{shared.svc_buying}}</span></label>
+        </div>
+        <p class="qr-err" id="qrErr">{{shared.qr_err}}</p>
+      </fieldset>
       <button class="qr-send" type="submit">{{shared.qr_send}}</button>
     </form>
   </div>
