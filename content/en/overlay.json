@@ -21,7 +21,14 @@
     "copyright": "© 2026 Shark Media",
     "legal_privacy": "Privacy policy",
     "legal_terms": "Terms & conditions",
-    "kicker_first": "First step"
+    "kicker_first": "First step",
+    "qr_title": "Ask for the details",
+    "qr_sub": "Leave your details and we will send you the details on WhatsApp.",
+    "qr_name": "Your name",
+    "qr_phone": "WhatsApp number",
+    "qr_service": "Service",
+    "qr_send": "Send on WhatsApp",
+    "qr_close": "Close"
   },
   "index_s1": {
     "hr": "Your work",
@@ -33,7 +40,9 @@
     "lr": "Script, shooting, editing, graphics, social media and media buying.",
     "ll": "One team that sharpens how your project looks, from the first idea to the final cut.",
     "btn": "Chat on WhatsApp ←",
-    "btn_2": "See our services"
+    "btn_2": "See our services",
+    "value": "Content that sells, and a brand that looks the same everywhere.",
+    "see_work": "See past work"
   },
   "after-hero": {
     "h2": "Seven services under one roof",

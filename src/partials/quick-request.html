@@ -1,0 +1,20 @@
+<div class="qr" id="qr" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-box">
+    <button class="qr-x" type="button" aria-label="{{shared.qr_close}}">×</button>
+    <h2 id="qrTitle">{{shared.qr_title}}</h2>
+    <p class="qr-sub">{{shared.qr_sub}}</p>
+    <form>
+      <label>{{shared.qr_name}}<input name="name" type="text" autocomplete="name" required></label>
+      <label>{{shared.qr_phone}}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+      <label>{{shared.qr_service}}<select name="service">
+        <option>{{shared.svc_edit}}</option>
+        <option>{{shared.svc_shoot}}</option>
+        <option>{{shared.svc_script}}</option>
+        <option>{{shared.svc_graphic}}</option>
+        <option>{{shared.svc_social}}</option>
+        <option>{{shared.svc_buying}}</option>
+      </select></label>
+      <button class="qr-send" type="submit">{{shared.qr_send}}</button>
+    </form>
+  </div>
+</div>

@@ -28,5 +28,12 @@
   "social_wa": "https://wa.me/201055798817",
   "social_ig": "https://www.instagram.com/sharkmedia.eg/",
   "social_fb": "https://www.facebook.com/sharkmedia.eg/",
-  "social_mail": "mailto:sharkmedia.eg@gmail.com"
+  "social_mail": "mailto:sharkmedia.eg@gmail.com",
+  "qr_title": "اطلب تفاصيل الخدمة",
+  "qr_sub": "اكتب بياناتك، وهنبعتلك التفاصيل على واتساب.",
+  "qr_name": "الاسم",
+  "qr_phone": "رقم واتساب",
+  "qr_service": "نوع الخدمة",
+  "qr_send": "ابعت على واتساب",
+  "qr_close": "إغلاق"
 }
